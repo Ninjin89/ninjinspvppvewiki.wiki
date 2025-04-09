@@ -649,3 +649,242 @@ If enabled, items owned by AI will no longer have damage protection.
 
 ---
 
+---
+
+# Vehicle Damage & NoVehicleZone Settings  
+---
+
+## `VehicleZoneCheckInterval`  
+**Type: Float**  
+How often (in seconds) vehicles with running engines are checked for zone status.
+
+- If the engine is **off**, no checks are done until restart.  
+- Requires: `Ninjins-PvP-PvE-Vehicles` mod.
+
+---
+
+## `AllowVehicleDamagePvE`  
+**Type: Boolean (0 or 1)**  
+Controls if vehicles can be damaged in PvE Zones.
+
+---
+
+## `AllowVehicleDamagePvP`  
+**Type: Boolean (0 or 1)**  
+Controls if vehicles can be damaged in PvP Zones.
+
+---
+
+## `AllowVehicleDamageRaid`  
+**Type: Boolean (0 or 1)**  
+Controls if vehicles can be damaged in Raid Zones.
+
+---
+
+## `VehicleDamageLogging`  
+**Type: Boolean (0 or 1)**  
+Enables logging of vehicle damage caused by players.
+
+---
+
+## `NoVehicleZoneKillOrDestroyDelay`  
+**Type: Float**  
+Time (in seconds) before action is taken against a player/vehicle in a No Vehicle Zone.
+
+---
+
+## `NoVehicleKillPlayerOrDestroyVehicle`  
+**Type: Integer (0 or 1)**  
+Defines the punishment when time runs out:
+
+- `0`: Kill the player.  
+- `1`: Destroy the vehicle.
+
+---
+
+## `DestroyVehicleParts`  
+**Type: Array of Strings**  
+Vehicle parts to destroy in No Vehicle Zones.
+
+Example:  
+`[Engine, TailRotor]`
+
+---
+
+## `RemoveVehicleAttachments`  
+**Type: Array of Strings**  
+Vehicle attachments to remove (not destroy) in No Vehicle Zones.
+
+Example:  
+`[SparkPlug, Battery]`
+
+---
+
+## `DestroyVehicleCargo`  
+**Type: Array of Strings**  
+Items to destroy inside vehicle cargo when in a restricted zone.
+
+Example:  
+`[CarBattery, AmmoBox]`
+
+---
+
+## `NoVehicleWarningText`  
+**Type: String**  
+Notification shown to the player when the No Vehicle timer reaches halfway.
+
+---
+
+## `NoVehicleWarningEffect`  
+**Type: String**  
+Screen effect applied during the warning.  
+Available: `shock`, `blur`, `blood`, `redscreen`, `blackscreen`
+
+---
+
+## `NoVehicleWarningEffectIntensity`  
+**Type: Float**  
+Sets how strong the screen effect is (0.1 - 1.0 recommended).
+
+---
+
+# Icon & HUD Display Settings  
+---
+
+## `PvEImagePath`, `PvPImagePath`, `RaidImagePath`, `SafeZoneImagePath`  
+**Type: String**  
+Icon paths for each type of zone. You can use any `.edds` image from a loaded mod.
+
+Example:  
+`NinjinsPvPPvE/gui/shield.edds`
+
+---
+
+## `IconPositionX` / `IconPositionY`  
+**Type: Float**  
+Where the icon will be drawn on the HUD.
+
+Common positions:  
+- Center: `0.0 / 0.5`  
+- Top Right: `0.44 / 0.92`  
+- Bottom Left: `-0.44 / 0.12`
+
+---
+
+## `IconWidth` / `IconHeight`  
+**Type: Float**  
+Controls the size of the zone indicator icons (default: 48.0).
+
+---
+
+# Exit Notifications  
+---
+
+## `ExitZoneNotification`  
+**Type: Boolean (0 or 1)**  
+Enables or disables notification when exiting PvP/Raid Zones.
+
+---
+
+## `ExitNotificationText`  
+**Type: String**  
+Message shown when a player exits a PvP or Raid zone.
+
+Supports:
+- `{zonetype}` → Replaced with the type of zone exited.  
+- `{seconds}` → Replaced with the countdown time remaining.
+
+Example:  
+`Exiting {zonetype} in {seconds}!`
+
+---
+
+## `ExitNotificationPanelPositionX` / `ExitNotificationPanelPositionY`  
+**Type: Float**  
+Controls where the exit notification appears on screen.
+
+---
+
+## `NotificationPanelWidth` / `NotificationPanelHeight`  
+**Type: Float**  
+Sets the size of the notification box.
+
+---
+
+# Logging & Debug Settings  
+---
+
+## `LoggingLevel`  
+**Type: Integer (1–6)**  
+Sets the amount of debug logging written to the log file.
+
+- `1`: Minimal  
+- `6`: Verbose
+
+See full docs: [https://github.com/Ninjin89/emm](https://github.com/Ninjin89/emm)
+
+---
+
+# Lockpicking Settings  
+---
+
+## `OnlyAllowLockPickInPvP`  
+**Type: Boolean (0 or 1)**  
+Restricts lockpicking to PvP zones only.
+
+---
+
+## `EnableLockpickingZoneCreation`  
+**Type: Boolean (0 or 1)**  
+Creates a temporary PvP zone around a player when they start lockpicking.
+
+---
+
+## `LockPickZoneDeletionTime`  
+**Type: Float**  
+Time (in seconds) the PvP zone remains after lockpicking ends or is interrupted.
+
+---
+
+## `EnableLockpickingNotification`  
+**Type: Boolean (0 or 1)**  
+Broadcasts a server-wide message when a player is lockpicking.
+
+---
+
+## `LockpickNotificationBroadcastRadius`  
+**Type: Float**  
+Players within this radius will receive the lockpicking alert.
+
+---
+
+## `LockpickNotificationIconPath`  
+**Type: String**  
+Icon path shown during lockpick notifications.
+
+Example: `NinjinsPvPPvE/gui/police.edds`
+
+---
+
+## `LockpickNotificationTitle`  
+**Type: String**  
+The title shown in the lockpick alert.
+
+---
+
+## `LockpickNotificationMessage`  
+**Type: String**  
+The message shown after the player's name.
+
+Example: ` is currently lockpicking a vehicle!`  
+Result: `JohnDoe is currently lockpicking a vehicle!`
+
+---
+
+## `LockpickNotificationColor`  
+**Type: Integer**  
+ARGB color for the lockpick broadcast message.
+
+Use: [ARGB Color Tool](https://argb-int-calculator.netlify.app/)
+
+---
