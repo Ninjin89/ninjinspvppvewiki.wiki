@@ -76,7 +76,7 @@ Blocks explosive-type damage from the listed classnames while in PvE zones. Supp
 ## `CreateZoneWhenItemSpawned`
 **Type:** `Object<String, DynamicZone>`
 
-Creates a temporary zone around an item when it's spawned or dropped to the ground. The item must be on the ground and not inside a container.
+Creates a temporary zone around an item when it's spawned to the ground. The item must be on the ground and not inside a container.
 
 **Example:**
 ```json
