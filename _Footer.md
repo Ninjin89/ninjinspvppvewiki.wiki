@@ -217,8 +217,3 @@ Defines the shape of polygonal zones. Minimum of 3 points required.
 - All `zones` are time-aware. They will only activate based on `days` + `startHour`/`endHour`
 - Zones can overlap; use `priority` to define which one dominates.
 - All vector values are in DayZ world coordinates (X, Z).
-
----
-
-Need examples for Airdrop, AI or KOTH zones too? Let me know!
-
