@@ -471,12 +471,16 @@ Sets how often the vehicle's zone is re-evaluated (engine must be running).
 
 Allow or deny damage to vehicles depending on player's zone state.
 
+- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
+
 ---
 
 ## `VehicleDamageLogging`
 **Type:** `Boolean (0 or 1)`
 
 If enabled, logs vehicle damage events.
+
+- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
 
 ---
 
