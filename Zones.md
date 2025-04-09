@@ -339,4 +339,31 @@ Defines the shape of polygonal zones. Minimum of 3 points required.
 }
 ```
 
+## Example Dynamic Contaminated Area (Vanilla Event) [NOT RELEASED YET]
+```json
+    "ContaminatedZoneDefaults": {
+        "type": 2,
+        "priority": 10,
+        "enableCustomMessages": 1,
+        "customTitle": "Contaminated Zone",
+        "customMessageEnter": "You have entered a contaminated zone!",
+        "customMessageExit": "You have exited the contaminated zone!",
+        "customIcon": "NinjinsPvPPvE/gui/toxic.edds",
+        "notificationColor": -12517568,
+        "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+        "startHour": 0,
+        "endHour": 24,
+        "zoneAlpha": 255,
+        "zoneRed": 255,
+        "zoneGreen": 0,
+        "zoneBlue": 0,
+        "forceFirstPerson": 1,
+        "radius": 120.0, 
+        "drawShape": 1
+    }
+```
+
+### "radius": 120.0, 
+THIS CANNOT BE CHANGED IT TAKES VANILLA RADIUS OF CONTAMINATED AREA CREATION
+
 ---
