@@ -697,32 +697,33 @@ If enabled, items owned by AI will no longer have damage protection.
 How often (in seconds) vehicles with running engines are checked for zone status.
 
 - If the engine is **off**, no checks are done until restart.  
-- Requires: `Ninjins-PvP-PvE-Vehicles` mod.
+- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
 
 ---
 
 ## `AllowVehicleDamagePvE`  
 **Type: Boolean (0 or 1)**  
 Controls if vehicles can be damaged in PvE Zones.
+- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
 
 ---
 
 ## `AllowVehicleDamagePvP`  
 **Type: Boolean (0 or 1)**  
 Controls if vehicles can be damaged in PvP Zones.
-
+- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
 ---
 
 ## `AllowVehicleDamageRaid`  
 **Type: Boolean (0 or 1)**  
 Controls if vehicles can be damaged in Raid Zones.
-
+- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
 ---
 
 ## `VehicleDamageLogging`  
 **Type: Boolean (0 or 1)**  
 Enables logging of vehicle damage caused by players.
-
+- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
 ---
 
 ## `NoVehicleZoneKillOrDestroyDelay`  
