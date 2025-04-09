@@ -1,6 +1,3 @@
-# Main Configuration – PvP / PvE / Raid Zones  
----
-
 ## `StartingDayOfTheWeek`  
 **Type: Integer (0 or 1)**  
 Defines which day your server week starts on.
@@ -10,7 +7,7 @@ Defines which day your server week starts on.
 
 ---
 
-## `"EnableReflectDamage"`  
+## `EnableReflectDamage`  
 **Type: Boolean (0 or 1)**  
 Enables or disables reflected damage when a player attacks another.
 
@@ -21,7 +18,7 @@ Enables or disables reflected damage when a player attacks another.
 
 ---
 
-## `"DrawNamesOnZones"`  
+## `DrawNamesOnZones`  
 **Type: Boolean (0 or 1)**  
 Controls whether zone names are shown on the player's map.
 
@@ -30,7 +27,7 @@ Controls whether zone names are shown on the player's map.
 
 ---
 
-## `"DrawZonesOnVPPAdmin"`  
+## `DrawZonesOnVPPAdmin`  
 **Type: Boolean (0 or 1)**  
 Shows or hides zones on the VPP Admin Map.
 
@@ -39,7 +36,7 @@ Shows or hides zones on the VPP Admin Map.
 
 ---
 
-## `"DrawVPPAdminZoneLabels"`  
+## `DrawVPPAdminZoneLabels`  
 **Type: Boolean (0 or 1)**  
 Controls zone label visibility on the VPP Admin Map.
 
@@ -48,7 +45,7 @@ Controls zone label visibility on the VPP Admin Map.
 
 ---
 
-## `"DrawZonesOnCOT"`  
+## `DrawZonesOnCOT`  
 **Type: Boolean (0 or 1)**  
 Controls whether zones are shown on the CoT admin map.
 
@@ -57,7 +54,7 @@ Controls whether zones are shown on the CoT admin map.
 
 ---
 
-## `"DrawCOTAdminZoneLabels"`  
+## `DrawCOTAdminZoneLabels`  
 **Type: Boolean (0 or 1)**  
 Toggles the display of zone names on the CoT Admin Map.
 
@@ -66,7 +63,7 @@ Toggles the display of zone names on the CoT Admin Map.
 
 ---
 
-## `"LB_DrawMiniMapZones"`  
+## `LB_DrawMiniMapZones`  
 **Type: Boolean (0 or 1)**  
 Controls drawing of zones on the LB Master Minimap.
 
@@ -75,7 +72,7 @@ Controls drawing of zones on the LB Master Minimap.
 
 ---
 
-## `"LB_MiniMapDrawNames"`  
+## `LB_MiniMapDrawNames`  
 **Type: Boolean (0 or 1)**  
 Toggles display of zone names on the LB Master Minimap.
 
@@ -84,7 +81,7 @@ Toggles display of zone names on the LB Master Minimap.
 
 ---
 
-## `"FallDamage"`  
+## `FallDamage`  
 **Type: Boolean (0 or 1)**  
 Enables or disables global fall damage.
 
@@ -93,7 +90,7 @@ Enables or disables global fall damage.
 
 ---
 
-## `"DisableArmExplosivePvE"`  
+## `DisableArmExplosivePvE`  
 **Type: Boolean (0 or 1)**  
 Disables explosive interaction (arming/disarming) in PvE zones.
 
@@ -102,7 +99,7 @@ Disables explosive interaction (arming/disarming) in PvE zones.
 
 ---
 
-## `"PvPtoPvEBlockedNotification"`  
+## `PvPtoPvEBlockedNotification`  
 **Type: Boolean (0 or 1)**  
 Shows notification if a PvP player attacks a PvE player.
 
@@ -110,13 +107,13 @@ Shows notification if a PvP player attacks a PvE player.
 
 ---
 
-## `"SafeZoneExitCountdown"`  
+## `SafeZoneExitCountdown`  
 **Type: Float**  
 Sets the countdown in seconds before a player is removed from SafeZone status.
 
 ---
 
-## `"KillZombiesInSafeZone"`  
+## `KillZombiesInSafeZone`  
 **Type: Boolean (0 or 1)**  
 Enables automatic killing and cleanup of zombies in Safe Zones.
 
@@ -125,25 +122,25 @@ Enables automatic killing and cleanup of zombies in Safe Zones.
 
 ---
 
-## `"ZombieSZKillScanInterval"`  
+## `ZombieSZKillScanInterval`  
 **Type: Float**  
 Sets how often (in seconds) to scan and remove zombies in Safe Zones.
 
 ---
 
-## `"PvPExitCountdown"`  
+## `PvPExitCountdown`  
 **Type: Float**  
 How long a player remains in PvP state after leaving a PvP zone.
 
 ---
 
-## `"RaidExitCountdown"`  
+## `RaidExitCountdown`  
 **Type: Float**  
 How long a player remains in Raid status after leaving a Raid zone.
 
 ---
 
-## `"ThirdPersonOnlyDriver"`  
+## `ThirdPersonOnlyDriver`  
 **Type: Boolean (0 or 1)**  
 Allows third-person camera only while driving.
 
@@ -152,7 +149,7 @@ Allows third-person camera only while driving.
 
 ---
 
-## `"EnablePvPEverywhere"`  
+## `EnablePvPEverywhere`  
 **Type: Boolean (0 or 1)**  
 Turns on PvP globally (zones still have higher priority).
 
@@ -161,43 +158,43 @@ Turns on PvP globally (zones still have higher priority).
 
 ---
 
-## `"EnablePvEEverywhere"`  
+## `EnablePvEEverywhere`  
 **Type: Boolean (0 or 1)**  
 Turns on PvE globally (zones still override this setting).
 
 ---
 
-## `"EnableMi8ZoneCreation"`  
+## `EnableMi8ZoneCreation`  
 **Type: Boolean (0 or 1)**  
 Toggles zone creation when Mi8 helicopter appears.
 
 ---
 
-## `"EnableUH1YZoneCreation"`  
+## `EnableUH1YZoneCreation`  
 **Type: Boolean (0 or 1)**  
 Toggles zone creation when UH1Y helicopter appears.
 
 ---
 
-## `"EnableAirdropZoneCreation"`  
+## `EnableAirdropZoneCreation`  
 **Type: Boolean (0 or 1)**  
 Toggles automatic zone creation during airdrops.
 
 ---
 
-## `"ForceFirstPersonGlobalPvP"`  
+## `ForceFirstPersonGlobalPvP`  
 **Type: Boolean (0 or 1)**  
 Forces players into first-person in PvP globally (zones override).
 
 ---
 
-## `"ForceFirstPersonGlobalPvE"`  
+## `ForceFirstPersonGlobalPvE`  
 **Type: Boolean (0 or 1)**  
 Forces players into first-person in PvE globally (zones override).
 
 ---
 
-## `"BlockChemGasGrenadeOutsidePvP"`  
+## `BlockChemGasGrenadeOutsidePvP`  
 **Type: Boolean (0 or 1)**  
 Removes chem gas grenades if thrown outside PvP.
 
@@ -208,55 +205,55 @@ Removes chem gas grenades if thrown outside PvP.
 
 ---
 
-## `"DisableToxicExposureInPvE"`  
+## `DisableToxicExposureInPvE`  
 **Type: Boolean (0 or 1)**  
 Disables damage from toxic zones in PvE areas.
 
 ---
 
-## `"DisableGiveBloodTargetPvE"`  
+## `DisableGiveBloodTargetPvE`  
 **Type: Boolean (0 or 1)**  
 Disables giving blood to other players in PvE.
 
 ---
 
-## `"DisableForceFeedPvE"`  
+## `DisableForceFeedPvE`  
 **Type: Boolean (0 or 1)**  
 Disables force-feeding in PvE zones.
 
 ---
 
-## `"DisableForceDrinkPvE"`  
+## `DisableForceDrinkPvE`  
 **Type: Boolean (0 or 1)**  
 Disables force-drinking in PvE zones.
 
 ---
 
-## `"AllowRestrainTargetinPvE"`  
+## `AllowRestrainTargetinPvE`  
 **Type: Boolean (0 or 1)**  
 Controls if players can restrain others in PvE.
 
 ---
 
-## `"AllowRestrainTargetinPvP"`  
+## `AllowRestrainTargetinPvP`  
 **Type: Boolean (0 or 1)**  
 Controls if players can restrain others in PvP.
 
 ---
 
-## `"AllowRestrainTargetinRaid"`  
+## `AllowRestrainTargetinRaid`  
 **Type: Boolean (0 or 1)**  
 Controls if players can restrain others in Raid Zones.
 
 ---
 
-## `"NoVehicleZoneKillOrDetroyDelay"`  
+## `NoVehicleZoneKillOrDetroyDelay`  
 **Type: Float**  
 Countdown in seconds before a vehicle is destroyed or player is killed after entering a restricted zone.
 
 ---
 
-## `"NoVehicleKillPlayerOrDestroyVehicle"`  
+## `NoVehicleKillPlayerOrDestroyVehicle`  
 **Type: Integer (0 or 1)**  
 Defines what happens when the countdown expires:
 
@@ -265,93 +262,93 @@ Defines what happens when the countdown expires:
 
 ---
 
-## `"DestroyVehicleParts"`  
+## `DestroyVehicleParts`  
 **Type: Array of Strings**  
 Vehicle parts to be destroyed inside No Vehicle Zones.
 
-Example: `["Engine"]`
+Example: `[Engine]`
 
 ---
 
-## `"RemoveVehicleAttachments"`  
+## `RemoveVehicleAttachments`  
 **Type: Array of Strings**  
 Attachments to be removed (not destroyed) in No Vehicle Zones.
 
-Example: `["HatchbackWheel", "HeadlightH7"]`
+Example: `[HatchbackWheel, HeadlightH7]`
 
 ---
 
-## `"DestroyVehicleCargo"`  
+## `DestroyVehicleCargo`  
 **Type: Array of Strings**  
 Items in vehicle cargo that will be destroyed.
 
-Example: `["CarBattery", "AmmoBox"]`
+Example: `[CarBattery, AmmoBox]`
 
 ---
 
-## `"NoVehicleWarningText"`  
+## `NoVehicleWarningText`  
 **Type: String**  
 Text displayed to player during the countdown in No Vehicle Zones.
 
 ---
 
-## `"NoVehicleWarningEffect"`  
+## `NoVehicleWarningEffect`  
 **Type: String**  
 Screen effect triggered during the countdown (e.g., `shock`, `blur`, `blood`, etc.)
 
 ---
 
-## `"NoVehicleWarningEffectIntensity"`  
+## `NoVehicleWarningEffectIntensity`  
 **Type: Float**  
 Visual intensity of the warning effect.
 
 ---
 
-## `"PvEImagePath"`, `"PvPImagePath"`, `"RaidImagePath"`, `"SafeZoneImagePath"`  
+## `PvEImagePath`, `PvPImagePath`, `RaidImagePath`, `SafeZoneImagePath`  
 **Type: String**  
 Icon file path for each zone type.
 
-Example: `"NinjinsPvPPvE/gui/shield.edds"`
+Example: `NinjinsPvPPvE/gui/shield.edds`
 
 ---
 
-## `"IconPositionX"` / `"IconPositionY"`  
+## `IconPositionX` / `IconPositionY`  
 **Type: Float**  
 Position of the zone indicator icon on the HUD.
 
 ---
 
-## `"IconWidth"` / `"IconHeight"`  
+## `IconWidth` / `IconHeight`  
 **Type: Float**  
 Size of the HUD icon for zone display.
 
 ---
 
-## `"ExitZoneNotification"`  
+## `ExitZoneNotification`  
 **Type: Boolean (0 or 1)**  
 Toggles message display when leaving a PvP or Raid zone.
 
 ---
 
-## `"ExitNotificationText"`  
+## `ExitNotificationText`  
 **Type: String**  
 Message shown when exiting a zone. Supports `{seconds}` and `{zonetype}` placeholders.
 
 ---
 
-## `"ExitNotificationPanelPositionX/Y"`  
+## `ExitNotificationPanelPositionX/Y`  
 **Type: Float**  
 Position of the exit notification panel on screen.
 
 ---
 
-## `"NotificationPanelWidth/Height"`  
+## `NotificationPanelWidth/Height`  
 **Type: Float**  
 Width and height of the zone exit panel.
 
 ---
 
-## `"LoggingLevel"`  
+## `LoggingLevel`  
 **Type: Integer**  
 Sets debug level of logging.  
 
@@ -359,55 +356,55 @@ See: [Logging Reference](https://github.com/Ninjin89/emm)
 
 ---
 
-## `"AllowedRaidingPlayers"`  
+## `AllowedRaidingPlayers`  
 **Type: Array of Strings**  
 List of GUIDs allowed to raid.
 
 ---
 
-## `"OnlyAllowLockPickInPvP"`  
+## `OnlyAllowLockPickInPvP`  
 **Type: Boolean (0 or 1)**  
 Locks picking is only allowed in PvP zones if set to `1`.
 
 ---
 
-## `"EnableLockpickingZoneCreation"`  
+## `EnableLockpickingZoneCreation`  
 **Type: Boolean (0 or 1)**  
 Creates a PvP zone temporarily while a player is lockpicking.
 
 ---
 
-## `"LockPickZoneDeletionTime"`  
+## `LockPickZoneDeletionTime`  
 **Type: Float**  
 Time in seconds after which the temporary PvP zone vanishes if lockpicking stops.
 
 ---
 
-## `"EnableLockpickingNotification"`  
+## `EnableLockpickingNotification`  
 **Type: Boolean (0 or 1)**  
 Sends a broadcast when someone is lockpicking.
 
 ---
 
-## `"LockpickNotificationBroadcastRadius"`  
+## `LockpickNotificationBroadcastRadius`  
 **Type: Float**  
 Radius in meters for the lockpick broadcast.
 
 ---
 
-## `"LockpickNotificationIconPath"`  
+## `LockpickNotificationIconPath`  
 **Type: String**  
 Icon shown on lockpick broadcast.
 
 ---
 
-## `"LockpickNotificationTitle"` / `"LockpickNotificationMessage"`  
+## `LockpickNotificationTitle` / `LockpickNotificationMessage`  
 **Type: String**  
 Notification title and message shown when lockpicking starts.
 
 ---
 
-## `"LockpickNotificationColor"`  
+## `LockpickNotificationColor`  
 **Type: Integer**  
 Color for lockpicking message (ARGB integer).  
 Use: [ARGB Color Tool](https://argb-int-calculator.netlify.app/)
@@ -419,7 +416,7 @@ Use: [ARGB Color Tool](https://argb-int-calculator.netlify.app/)
 # Territory Flag Zone Settings  
 ---
 
-## `"EnableTerritoryFlagZones"`  
+## `EnableTerritoryFlagZones`  
 **Type: Boolean (0 or 1)**  
 Enables or disables zone creation based on territory flag states.
 
@@ -428,7 +425,7 @@ Enables or disables zone creation based on territory flag states.
 
 ---
 
-## `"TerritoryFlagZoneCreateMode"`  
+## `TerritoryFlagZoneCreateMode`  
 **Type: Integer**  
 Controls when the flag-based zone is active:
 
@@ -438,19 +435,19 @@ Controls when the flag-based zone is active:
 
 ---
 
-## `"TerritoryFlagPvPZoneCheckInterval"`  
+## `TerritoryFlagPvPZoneCheckInterval`  
 **Type: Float**  
 Sets how often (in seconds) the flag's state is checked to create/remove zones.
 
 ---
 
-## `"TerritoryFlagZoneRadius"`  
+## `TerritoryFlagZoneRadius`  
 **Type: Float**  
 The radius in meters around the flag that the zone covers.
 
 ---
 
-## `"TerritoryFlagZoneType"`  
+## `TerritoryFlagZoneType`  
 **Type: Integer**  
 Defines the type of zone created:
 
@@ -461,119 +458,119 @@ Defines the type of zone created:
 
 ---
 
-## `"TerritoryFlagZonePriority"`  
+## `TerritoryFlagZonePriority`  
 **Type: Integer (1-10)**  
 Determines which zone has precedence when overlapping.  
 Higher number = higher priority.
 
 ---
 
-## `"TerritoryFlagZoneForceFirstPerson"`  
+## `TerritoryFlagZoneForceFirstPerson`  
 **Type: Boolean (0 or 1)**  
 Forces players into first-person when inside a territory zone.
 
 ---
 
-## `"TerritoryFlagZoneEnableCustomMessages"`  
+## `TerritoryFlagZoneEnableCustomMessages`  
 **Type: Boolean (0 or 1)**  
 Displays custom messages when entering or exiting a flag zone.
 
 ---
 
-## `"TerritoryFlagNotificationTitle"`  
+## `TerritoryFlagNotificationTitle`  
 **Type: String**  
 Title shown in the flag zone notification.
 
 ---
 
-## `"TerritoryFlagEnterMessage"`  
+## `TerritoryFlagEnterMessage`  
 **Type: String**  
 Message displayed when entering a flag zone.
 
 ---
 
-## `"TerritoryFlagExitMessage"`  
+## `TerritoryFlagExitMessage`  
 **Type: String**  
 Message displayed when exiting a flag zone.
 
 ---
 
-## `"TerritoryFlagNotificationColor"`  
+## `TerritoryFlagNotificationColor`  
 **Type: Integer**  
 ARGB color for the flag zone notifications.  
 Use: [ARGB Calculator](https://argb-int-calculator.netlify.app/)
 
 ---
 
-## `"TerritoryFlagZoneIcon"`  
+## `TerritoryFlagZoneIcon`  
 **Type: String**  
 Path to the icon shown in the territory notification.  
-Example: `"NinjinsPvPPvE/gui/swords.edds"`
+Example: `NinjinsPvPPvE/gui/swords.edds`
 
 ---
 
-## `"TerritoryFlagZoneDays"`  
+## `TerritoryFlagZoneDays`  
 **Type: String**  
 Days of the week the flag zone is active.  
-Format: `"Monday Tuesday Wednesday"`
+Format: `Monday Tuesday Wednesday`
 
 ---
 
-## `"TerritoryFlagZoneStartHour"`  
+## `TerritoryFlagZoneStartHour`  
 **Type: Integer (0–23)**  
 Hour the flag zone starts.
 
 ---
 
-## `"TerritoryFlagZoneEndHour"`  
+## `TerritoryFlagZoneEndHour`  
 **Type: Integer (0–23)**  
 Hour the flag zone ends.
 
 ---
 
-## `"TerritoryFlagZoneDrawCircle"`  
+## `TerritoryFlagZoneDrawCircle`  
 **Type: Boolean (0 or 1)**  
 Toggles visibility of the zone circle on the map.
 
 ---
 
-## `"TerritoryFlagZoneAlpha"`  
+## `TerritoryFlagZoneAlpha`  
 **Type: Integer (0–255)**  
 Transparency of the circle (0 = invisible, 255 = opaque).
 
 ---
 
-## `"TerritoryFlagZoneRed"`  
+## `TerritoryFlagZoneRed`  
 **Type: Integer (0–255)**  
 Red color value for the zone circle.
 
 ---
 
-## `"TerritoryFlagZoneGreen"`  
+## `TerritoryFlagZoneGreen`  
 **Type: Integer (0–255)**  
 Green color value for the zone circle.
 
 ---
 
-## `"TerritoryFlagZoneBlue"`  
+## `TerritoryFlagZoneBlue`  
 **Type: Integer (0–255)**  
 Blue color value for the zone circle.
 
 ---
 
-## `"CircleDrawingWidth"`  
+## `CircleDrawingWidth`  
 **Type: Integer**  
 Sets how thick the drawn zone circles appear on the map.
 
 ---
 
-## `"DisableRaidingDialogActionOnFlagPole"`  
+## `DisableRaidingDialogActionOnFlagPole`  
 **Type: Boolean (0 or 1)**  
 Disables the right-click context menu option “Add me as Raiding Player” on flagpoles.
 
 ---
 
-## `"AllowAnyPlayerInRaidZone"`  
+## `AllowAnyPlayerInRaidZone`  
 **Type: Boolean (0 or 1)**  
 Allows any player to enter a Raid Zone without needing to be on the allowed list.
 
@@ -584,7 +581,7 @@ Allows any player to enter a Raid Zone without needing to be on the allowed list
 # AI Damage Settings  
 ---
 
-## `"ExpansionGroupsFriendlyFireDisabled"`  
+## `ExpansionGroupsFriendlyFireDisabled`  
 **Type: Boolean (0 or 1)**  
 Controls if friendly fire is disabled for Expansion Groups.
 
@@ -595,7 +592,7 @@ Controls if friendly fire is disabled for Expansion Groups.
 
 ---
 
-## `"AiToPlayerDamageEverywhere"`  
+## `AiToPlayerDamageEverywhere`  
 **Type: Boolean (0 or 1)**  
 Determines whether AI can damage players globally.
 
@@ -604,49 +601,49 @@ Determines whether AI can damage players globally.
 
 ---
 
-## `"PlayerToAiDamageEverywhere"`  
+## `PlayerToAiDamageEverywhere`  
 **Type: Boolean (0 or 1)**  
 Controls whether players can damage AI globally.
 
 ---
 
-## `"OnlyAllowAIToDoDamageIfPlayerIsPvP"`  
+## `OnlyAllowAIToDoDamageIfPlayerIsPvP`  
 **Type: Boolean (0 or 1)**  
 AI only damages players if the player is currently in PvP state.
 
 ---
 
-## `"OnlyAllowDamageToAIOnlyIfPlayerHasPvPStatus"`  
+## `OnlyAllowDamageToAIOnlyIfPlayerHasPvPStatus`  
 **Type: Boolean (0 or 1)**  
 Players can only damage AI if their PvP status is active.
 
 ---
 
-## `"OnlyAllowAIToDoDamageIfPlayerIsPvE"`  
+## `OnlyAllowAIToDoDamageIfPlayerIsPvE`  
 **Type: Boolean (0 or 1)**  
 AI can only deal damage to players in PvE state.
 
 ---
 
-## `"OnlyAllowDamageToAIIfPlayerHasPvEStatus"`  
+## `OnlyAllowDamageToAIIfPlayerHasPvEStatus`  
 **Type: Boolean (0 or 1)**  
 Players can only damage AI if in PvE state.
 
 ---
 
-## `"OnlyAllowAIToDamageInRaidMode"`  
+## `OnlyAllowAIToDamageInRaidMode`  
 **Type: Boolean (0 or 1)**  
 AI can only deal damage to players during a raid event.
 
 ---
 
-## `"OnlyAllowPlayersToDamageAIInRaidMode"`  
+## `OnlyAllowPlayersToDamageAIInRaidMode`  
 **Type: Boolean (0 or 1)**  
 Players can only damage AI if they are inside a Raid Zone.
 
 ---
 
-## `"IgnoreDamageProtectionForAIOwnedItems"`  
+## `IgnoreDamageProtectionForAIOwnedItems`  
 **Type: Boolean (0 or 1)**  
 If enabled, items owned by AI will no longer have damage protection.
 
