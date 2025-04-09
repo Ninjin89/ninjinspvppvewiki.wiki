@@ -464,6 +464,8 @@ Width of drawn circle outlines.
 
 Sets how often the vehicle's zone is re-evaluated (engine must be running).
 
+- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
+
 ---
 
 ## `AllowVehicleDamagePvE`, `AllowVehicleDamagePvP`, `AllowVehicleDamageRaid`
