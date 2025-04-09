@@ -99,6 +99,44 @@ Disables explosive interaction (arming/disarming) in PvE zones.
 
 ---
 
+## `EnableKOTHZoneCreation`  
+**Type: Boolean (0 or 1)**  
+Enable Zone creation for MZ King of the Hill.
+
+- `0`: Block creation of Zones.  
+- `1`: Allow creation of Zones.  
+
+---
+
+## `EnableAIMissionZoneCreation`  
+**Type: Boolean (0 or 1)**  
+Enable Zone creation for AI Dynamic Missions Mod
+
+- `0`: Block creation of Zones.  
+- `1`: Allow creation of Zones.  
+
+---
+
+## `AllowSameZoneTypeEnterNotifications`  
+**Type: Boolean (0 or 1)**  
+If Enabled if nested zones or zones close on enter exit will display notification if disabled no Notification will be displayed.
+
+- `0`: Disabled.  
+- `1`: Enabled.  
+
+---
+
+
+## `EnableItemSpawnZoneCreation`  
+**Type: Boolean (0 or 1)**  
+Enables Zone creation for Items choosen inside Itemrules.
+
+- `0`: Disabled.  
+- `1`: Enabled.  
+
+---
+
+
 ## `PvPtoPvEBlockedNotification`  
 **Type: Boolean (0 or 1)**  
 Shows notification if a PvP player attacks a PvE player.
