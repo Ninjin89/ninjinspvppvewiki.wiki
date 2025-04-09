@@ -216,4 +216,7 @@ Defines the shape of polygonal zones. Minimum of 3 points required.
 ## Notes:
 - All `zones` are time-aware. They will only activate based on `days` + `startHour`/`endHour`
 - Zones can overlap; use `priority` to define which one dominates.
-- All vector values are in DayZ world coordinates (X, Z).
+- All vector values are in DayZ coordinates (X, Z).
+- if you have vertices and center coordinates set, you can switch between polygon or circle zone if you change "shape". 
+0 = Circle
+1 = Polygon
