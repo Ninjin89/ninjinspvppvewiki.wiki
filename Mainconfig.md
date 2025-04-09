@@ -866,6 +866,7 @@ See full docs: [https://github.com/Ninjin89/emm](https://github.com/Ninjin89/emm
 
 # Lockpicking Settings  
 ---
+- DOes require: Expansion Vehicles or TraderPlus
 
 ## `OnlyAllowLockPickInPvP`  
 **Type: Boolean (0 or 1)**  
