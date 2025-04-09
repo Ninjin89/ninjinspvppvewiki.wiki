@@ -1,7 +1,5 @@
 # Zone Configuration (Zones.json)
 
-This page explains the full structure and options available in the `Zones.json` file used by the PvP/PvE system. Zones can be circular or polygonal and have a wide range of behavioral and visual settings.
-
 ---
 
 ## `name`
@@ -75,7 +73,7 @@ Color in ARGB format. Use this tool to generate: https://argb-int-calculator.net
 ## `days`
 **Type:** `String`
 
-Active days for the zone. Example: `"Monday Tuesday Friday"`
+Active days for the zone. Example: "Monday Tuesday Friday"
 
 ---
 
@@ -213,10 +211,132 @@ Defines the shape of polygonal zones. Minimum of 3 points required.
 
 ---
 
-## Notes:
-- All `zones` are time-aware. They will only activate based on `days` + `startHour`/`endHour`
-- Zones can overlap; use `priority` to define which one dominates.
-- All vector values are in DayZ coordinates (X, Z).
-- if you have vertices and center coordinates set, you can switch between polygon or circle zone if you change "shape". 
-0 = Circle
-1 = Polygon
+## Example Airdrop Zone
+```json
+"AirdropDefaults": {
+  "type": 1,
+  "priority": 10,
+  "enableCustomMessages": 1,
+  "customTitle": "Airdrop Zone",
+  "customMessageEnter": "Entered Airdrop Zone",
+  "customMessageExit": "Exited Airdrop Zone",
+  "customIcon": "NinjinsPvPPvE/gui/airdrop.edds",
+  "notificationColor": -65281,
+  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+  "startHour": 0,
+  "endHour": 24,
+  "zoneAlpha": 255,
+  "zoneRed": 255,
+  "zoneGreen": 0,
+  "zoneBlue": 255,
+  "forceFirstPerson": 1,
+  "radius": 100.0,
+  "drawShape": 0
+}
+```
+
+---
+
+## Example Mi8 Wreck Zone
+```json
+"VanillaMi8Wreck": {
+  "type": 1,
+  "priority": 10,
+  "enableCustomMessages": 1,
+  "customTitle": "Mi8 Crash Zone",
+  "customMessageEnter": "You entered the Mi8 crash zone!",
+  "customMessageExit": "You exited the Mi8 crash zone!",
+  "customIcon": "NinjinsPvPPvE/gui/helicopter.edds",
+  "notificationColor": -65536,
+  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+  "startHour": 0,
+  "endHour": 24,
+  "zoneAlpha": 255,
+  "zoneRed": 255,
+  "zoneGreen": 0,
+  "zoneBlue": 0,
+  "forceFirstPerson": 1,
+  "radius": 100.0,
+  "drawShape": 1
+}
+```
+
+---
+
+## Example UH1Y Wreck Zone
+```json
+"VanillaUH1YWreck": {
+  "type": 1,
+  "priority": 10,
+  "enableCustomMessages": 1,
+  "customTitle": "UH1Y Crash Zone",
+  "customMessageEnter": "You entered the UH1Y crash zone!",
+  "customMessageExit": "You exited the UH1Y crash zone!",
+  "customIcon": "NinjinsPvPPvE/gui/helicopter.edds",
+  "notificationColor": -16711936,
+  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+  "startHour": 0,
+  "endHour": 24,
+  "zoneAlpha": 255,
+  "zoneRed": 0,
+  "zoneGreen": 255,
+  "zoneBlue": 0,
+  "forceFirstPerson": 1,
+  "radius": 100.0,
+  "drawShape": 1
+}
+```
+
+---
+
+## Example AI Dynamic Mission Zone
+```json
+"AIDynamicMission": {
+  "type": 1,
+  "priority": 10,
+  "enableCustomMessages": 1,
+  "customTitle": "AI Dynamic Mission Zone",
+  "customMessageEnter": "You entered an AI PvP mission zone!",
+  "customMessageExit": "You exited the AI PvP mission zone!",
+  "customIcon": "NinjinsPvPPvE/gui/guns.edds",
+  "notificationColor": -16737793,
+  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+  "startHour": 0,
+  "endHour": 24,
+  "zoneAlpha": 255,
+  "zoneRed": 255,
+  "zoneGreen": 128,
+  "zoneBlue": 0,
+  "forceFirstPerson": 1,
+  "radius": 150.0,
+  "drawShape": 1
+}
+```
+
+---
+
+## Example KOTH Event Zone
+```json
+"KOTHZoneDefaults": {
+  "type": 1,
+  "priority": 10,
+  "enableCustomMessages": 1,
+  "customTitle": "King of the Hill",
+  "customMessageEnter": "You've entered a King of the Hill!",
+  "customMessageExit": "You've left the King of the Hill!",
+  "customIcon": "NinjinsPvPPvE/gui/pvpman.edds",
+  "notificationColor": -3407668,
+  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+  "startHour": 0,
+  "endHour": 24,
+  "zoneAlpha": 255,
+  "zoneRed": 255,
+  "zoneGreen": 50,
+  "zoneBlue": 50,
+  "forceFirstPerson": 0,
+  "radius": 100.0,
+  "drawShape": 1
+}
+```
+
+---
