@@ -1,7 +1,5 @@
 # ItemRules Configuration (ItemRules.json)
 
-This document outlines the configuration options available in `ItemRules.json`, used to manage special restrictions and behavior for items, vehicles, and explosive damage in PvE/PvP zones.
-
 ---
 
 ## `CantBeDamagedOnGround`
