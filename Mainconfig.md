@@ -413,3 +413,242 @@ Color for lockpicking message (ARGB integer).
 Use: [ARGB Color Tool](https://argb-int-calculator.netlify.app/)
 
 ---
+
+---
+
+# Territory Flag Zone Settings  
+---
+
+## `"EnableTerritoryFlagZones"`  
+**Type: Boolean (0 or 1)**  
+Enables or disables zone creation based on territory flag states.
+
+- `0`: Disabled — territory flags will not create zones.  
+- `1`: Enabled — flags can create PvP, PvE, or Raid zones.
+
+---
+
+## `"TerritoryFlagZoneCreateMode"`  
+**Type: Integer**  
+Controls when the flag-based zone is active:
+
+- `0`: Zone active only when flag is lowered.  
+- `1`: Zone active only when flag is raised.  
+- `2`: Zone is always active, regardless of flag state.
+
+---
+
+## `"TerritoryFlagPvPZoneCheckInterval"`  
+**Type: Float**  
+Sets how often (in seconds) the flag's state is checked to create/remove zones.
+
+---
+
+## `"TerritoryFlagZoneRadius"`  
+**Type: Float**  
+The radius in meters around the flag that the zone covers.
+
+---
+
+## `"TerritoryFlagZoneType"`  
+**Type: Integer**  
+Defines the type of zone created:
+
+- `1`: PvP  
+- `2`: PvE  
+- `3`: Visual (no PvP/PvE interaction)  
+- `4`: Raid  
+
+---
+
+## `"TerritoryFlagZonePriority"`  
+**Type: Integer (1-10)**  
+Determines which zone has precedence when overlapping.  
+Higher number = higher priority.
+
+---
+
+## `"TerritoryFlagZoneForceFirstPerson"`  
+**Type: Boolean (0 or 1)**  
+Forces players into first-person when inside a territory zone.
+
+---
+
+## `"TerritoryFlagZoneEnableCustomMessages"`  
+**Type: Boolean (0 or 1)**  
+Displays custom messages when entering or exiting a flag zone.
+
+---
+
+## `"TerritoryFlagNotificationTitle"`  
+**Type: String**  
+Title shown in the flag zone notification.
+
+---
+
+## `"TerritoryFlagEnterMessage"`  
+**Type: String**  
+Message displayed when entering a flag zone.
+
+---
+
+## `"TerritoryFlagExitMessage"`  
+**Type: String**  
+Message displayed when exiting a flag zone.
+
+---
+
+## `"TerritoryFlagNotificationColor"`  
+**Type: Integer**  
+ARGB color for the flag zone notifications.  
+Use: [ARGB Calculator](https://argb-int-calculator.netlify.app/)
+
+---
+
+## `"TerritoryFlagZoneIcon"`  
+**Type: String**  
+Path to the icon shown in the territory notification.  
+Example: `"NinjinsPvPPvE/gui/swords.edds"`
+
+---
+
+## `"TerritoryFlagZoneDays"`  
+**Type: String**  
+Days of the week the flag zone is active.  
+Format: `"Monday Tuesday Wednesday"`
+
+---
+
+## `"TerritoryFlagZoneStartHour"`  
+**Type: Integer (0–23)**  
+Hour the flag zone starts.
+
+---
+
+## `"TerritoryFlagZoneEndHour"`  
+**Type: Integer (0–23)**  
+Hour the flag zone ends.
+
+---
+
+## `"TerritoryFlagZoneDrawCircle"`  
+**Type: Boolean (0 or 1)**  
+Toggles visibility of the zone circle on the map.
+
+---
+
+## `"TerritoryFlagZoneAlpha"`  
+**Type: Integer (0–255)**  
+Transparency of the circle (0 = invisible, 255 = opaque).
+
+---
+
+## `"TerritoryFlagZoneRed"`  
+**Type: Integer (0–255)**  
+Red color value for the zone circle.
+
+---
+
+## `"TerritoryFlagZoneGreen"`  
+**Type: Integer (0–255)**  
+Green color value for the zone circle.
+
+---
+
+## `"TerritoryFlagZoneBlue"`  
+**Type: Integer (0–255)**  
+Blue color value for the zone circle.
+
+---
+
+## `"CircleDrawingWidth"`  
+**Type: Integer**  
+Sets how thick the drawn zone circles appear on the map.
+
+---
+
+## `"DisableRaidingDialogActionOnFlagPole"`  
+**Type: Boolean (0 or 1)**  
+Disables the right-click context menu option “Add me as Raiding Player” on flagpoles.
+
+---
+
+## `"AllowAnyPlayerInRaidZone"`  
+**Type: Boolean (0 or 1)**  
+Allows any player to enter a Raid Zone without needing to be on the allowed list.
+
+- If `1`, no GUID check is performed, and bleeding is disabled in the zone.
+
+---
+
+# AI Damage Settings  
+---
+
+## `"ExpansionGroupsFriendlyFireDisabled"`  
+**Type: Boolean (0 or 1)**  
+Controls if friendly fire is disabled for Expansion Groups.
+
+- `0`: Friendly fire allowed.  
+- `1`: Friendly fire is blocked between group members.
+
+> Requires DayZ Expansion Groups to be active.
+
+---
+
+## `"AiToPlayerDamageEverywhere"`  
+**Type: Boolean (0 or 1)**  
+Determines whether AI can damage players globally.
+
+- `0`: AI cannot damage players.  
+- `1`: AI can damage players anywhere.
+
+---
+
+## `"PlayerToAiDamageEverywhere"`  
+**Type: Boolean (0 or 1)**  
+Controls whether players can damage AI globally.
+
+---
+
+## `"OnlyAllowAIToDoDamageIfPlayerIsPvP"`  
+**Type: Boolean (0 or 1)**  
+AI only damages players if the player is currently in PvP state.
+
+---
+
+## `"OnlyAllowDamageToAIOnlyIfPlayerHasPvPStatus"`  
+**Type: Boolean (0 or 1)**  
+Players can only damage AI if their PvP status is active.
+
+---
+
+## `"OnlyAllowAIToDoDamageIfPlayerIsPvE"`  
+**Type: Boolean (0 or 1)**  
+AI can only deal damage to players in PvE state.
+
+---
+
+## `"OnlyAllowDamageToAIIfPlayerHasPvEStatus"`  
+**Type: Boolean (0 or 1)**  
+Players can only damage AI if in PvE state.
+
+---
+
+## `"OnlyAllowAIToDamageInRaidMode"`  
+**Type: Boolean (0 or 1)**  
+AI can only deal damage to players during a raid event.
+
+---
+
+## `"OnlyAllowPlayersToDamageAIInRaidMode"`  
+**Type: Boolean (0 or 1)**  
+Players can only damage AI if they are inside a Raid Zone.
+
+---
+
+## `"IgnoreDamageProtectionForAIOwnedItems"`  
+**Type: Boolean (0 or 1)**  
+If enabled, items owned by AI will no longer have damage protection.
+
+---
+
