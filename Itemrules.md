@@ -109,7 +109,6 @@ Creates a temporary zone around an item when it's spawned to the ground. The ite
 ## Notes
 - Items must be on the ground to trigger zone creation via `CreateZoneWhenItemSpawned`
 - Use this feature carefully to avoid abuse through item persistence after server restarts.
-- You can create PvP or PvE zones dynamically from items using this logic.
 
 ---
 
