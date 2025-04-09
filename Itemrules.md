@@ -38,6 +38,7 @@ Defines vehicle classes that are **not allowed** in zones using `UsesDisallowedV
 **Type:** `Array[String]`
 
 Prevents damage to listed animal classes inside PvE zones. Requires the NinjinsPvPPvE-Animal Mod.
+- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3440985685
 
 **Example:**
 ```json
