@@ -1,7 +1,7 @@
 # Main Configuration – PvP / PvE / Raid Zones  
 ---
 
-## `"StartingDayOfTheWeek"`  
+## `StartingDayOfTheWeek`  
 **Type: Integer (0 or 1)**  
 Defines which day your server week starts on.
 
