@@ -324,7 +324,7 @@ Control if AI or players can damage each other anywhere on the map.
 ## `OnlyAllowAIToDoDamageIfPlayerIsPvP`, `OnlyAllowAIToDoDamageIfPlayerIsPvE`
 **Type:** `Boolean (0 or 1)`
 
-AI only damages player based on their zone status.
+AI only damages player based on the player zone status.
 
 ---
 
