@@ -5,8 +5,7 @@ YouTube:
 https://www.youtube.com/@naij0291/videos
 
 # Table of Contents
-- [Item Rules](Item-Rules)
-- [ExpansionCircleMarker Config](Main-Config)
-- [Polygonzones](Polygonzones)
-- [Dynamicpvpzone](Dynamicpvpzone)
+- [Item Rules](Itemrules)
+- [Main ConfigConfig](Mainconfig)
+- [Zones](Zones)
 - [Admins](Admins)
