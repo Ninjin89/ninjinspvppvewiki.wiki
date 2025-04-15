@@ -188,7 +188,8 @@ Time (in seconds) given to leave a "no vehicle zone" before consequences.
 **Type:** `Integer`
 
 - `0`: Kill player
-- `1`: Destroy vehicle
+- `1`: Destroy Vehicle Parts/Zones/Cargo
+- `2`: Delete entire Vehicle
 
 ---
 
