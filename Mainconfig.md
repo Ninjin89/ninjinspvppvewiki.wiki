@@ -233,6 +233,33 @@ Paths to icons used for each zone type.
 
 Settings for zone icon UI position and size.
 
+EXAMPLES:
+
+Example Coordinates:
+```json
+Top Right:
+    "m_PvPIconX": -0.465,
+    "m_PvPIconY": 0.83,
+Bottom Right:
+    "m_PvPIconX": -0.465,
+    "m_PvPIconY": -0.045,
+Top Left:
+    "m_PvPIconX": 0.465,
+    "m_PvPIconY": 0.83,
+Bottom Left:
+    "m_PvPIconX": 0.465,
+    "m_PvPIconY": -0.045,
+Center Bottom:
+    "m_PvPIconX": 0.0,
+    "m_PvPIconY": -0.10,,
+Center Top:
+    "m_PvPIconX": 0.0,
+    "m_PvPIconY": 0.83,
+Center Center:
+    "m_PvPIconX": 0.0,
+    "m_PvPIconY": 0.4,
+```
+
 ---
 
 ## `ExitZoneNotification`
