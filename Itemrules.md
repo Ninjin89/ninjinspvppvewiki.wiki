@@ -82,13 +82,13 @@ Creates a temporary zone around an item when it's spawned to the ground. The ite
 **Example:**
 ```json
 "CreateZoneWhenItemSpawned": {
-  "M67Grenade": {
+  "Ninjin_EventItem1": {
     "type": 1,
     "priority": 10,
     "enableCustomMessages": 1,
-    "customTitle": "M67Grenade ZONE",
-    "customMessageEnter": "You entered an Item-based Zone!",
-    "customMessageExit": "You exited the Item-based Zone!",
+    "customTitle": "Event ZONE",
+    "customMessageEnter": "You entered an Event Zone!",
+    "customMessageExit": "You exited the Event Zone!",
     "customIcon": "info",
     "notificationColor": -256,
     "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
