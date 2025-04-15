@@ -379,7 +379,7 @@ Defines the shape of polygonal zones. Minimum of 3 points required.
 }
 ```
 
-## Example Dynamic Contaminated Area (Vanilla Event) [NOT RELEASED YET]
+## Example Dynamic Contaminated Area (Vanilla Event)
 ```json
     "ContaminatedZoneDefaults": {
         "type": 2,
