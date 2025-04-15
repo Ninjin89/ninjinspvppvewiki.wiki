@@ -6,6 +6,7 @@ Video Guides:
 
 
 Added Ninjin_EventItem1-10 that can be used for Item Zones that are invisible and cant be interacted with:
+
 ![image](https://github.com/user-attachments/assets/0769bac5-f1ea-41f7-8cb3-4c2f31655c91)
 ![image](https://github.com/user-attachments/assets/8c8e6c81-f9ca-45dc-9d03-056b9a815b67)
 
