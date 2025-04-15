@@ -103,6 +103,31 @@ Globally enables PvP or PvE. Zones override this setting.
 
 ---
 
+
+## `GlobalPvEZoneDays`: Activate Global PvE only on specific Days.
+```json
+    "GlobalPvEZoneDays": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+```
+> Make sure you have `EnablePvEEverywhere` set to 1 if you wanna use it!
+
+## `GlobalPvPZoneDays`: Activate Global PvP only on specific Days.
+```json
+   "GlobalPvPZoneDays": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+```
+> Make sure you have `EnablePvPEverywhere` set to 1 if you wanna use it!
+
+### EXAMPLE FOR WEEKEND PVP EVERYWHERE AND PVE ON WEEKDAYS:
+```json
+    "EnablePvPEverywhere": 1,
+    "GlobalPvPZoneDays": "Friday Saturday Sunday",
+    "GlobalPvPZoneStartHour": 0,
+    "GlobalPvPZoneEndHour": 24,
+    "EnablePvEEverywhere": 1,
+    "GlobalPvEZoneDays": "Monday Tuesday Wednesday Thursday",
+    "GlobalPvEZoneStartHour": 0,
+    "GlobalPvEZoneEndHour": 24,
+```
+
 ## `EnableMi8ZoneCreation`, `EnableUH1YZoneCreation`, `EnableAirdropZoneCreation`
 **Type:** `Boolean (0 or 1)`
 
@@ -485,4 +510,27 @@ If enabled, logs vehicle damage events.
 - Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
 
 ---
+
+## `EnableContaminatedZoneCreation`
+**Type:** `Boolean (0 or 1)`
+
+Lets you enable or disable Zone creation for Vanilla DayZ Contaminated Dynamic Areas.
+
+---
+
+## `NoVehicleZoneExitBlockDelayMS`
+**Type:** `Int`
+
+Default is 1000ms (1second) if inside NoVehicle Zone, it will block the ability to get out of the Vehicle to reset timer by re-entering Vehicle for example.
+
+---
+
+## `StrikeLineSpacingMeters`
+**Type:** `Float`
+
+Can set meters between lines for strike Zones. Best value is between 10.0 - 30.0 i did use 15.0 or 20.0, otherwise it will be messy.
+
+---
+
+
 
