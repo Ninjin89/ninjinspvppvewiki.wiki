@@ -249,9 +249,9 @@ Bottom Right:
 Bottom Left:
     "IconPositionX": 0.465,
     "IconPositionY": -0.045,
-Center Center:
-    "IconPositionX": 0.0,
-    "IconPositionY": 0.4,
+Center Center(at pointer):
+    "IconPositionX": 0.001,
+    "IconPositionY": 0.36,
 Center Top:
     "IconPositionX": 0.0,
     "IconPositionY": 0.83,
