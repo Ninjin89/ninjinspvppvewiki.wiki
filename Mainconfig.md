@@ -251,7 +251,7 @@ Bottom Left:
     "IconPositionY": -0.045,
 Center Bottom:
     "IconPositionX": 0.0,
-    "IconPositionY": -0.10,,
+    "IconPositionY": -0.10,
 Center Top:
     "IconPositionX": 0.0,
     "IconPositionY": 0.83,
