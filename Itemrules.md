@@ -108,7 +108,7 @@ Creates a temporary zone around an item when it's spawned to the ground. The ite
 ---
 
 ## Notes
-- Items must be on the ground to trigger zone creation via `CreateZoneWhenItemSpawned`
+- Items must be on the ground to trigger zone creation via `CreateZoneWhenItemSpawned` in mainconfig set to 1.
 - Use this feature carefully to avoid abuse through item persistence after server restarts.
 
 ---
