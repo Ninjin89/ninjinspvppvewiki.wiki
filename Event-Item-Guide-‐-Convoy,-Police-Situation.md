@@ -53,4 +53,4 @@ child type="Ninjin_EventItem1" deloot="0" lootmax="3" lootmin="1" x="-6.915" z="
 ```
 
 
-### Items must be on the ground to trigger zone creation via `CreateZoneWhenItemSpawned` in mainconfig set to 1.
+### Items must be on the ground to trigger zone creation via `EnableItemSpawnZoneCreation` in mainconfig set to 1.
