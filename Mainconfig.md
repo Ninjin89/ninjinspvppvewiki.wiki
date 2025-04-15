@@ -240,24 +240,24 @@ Example Coordinates:
 Top Right:
     "IconPositionX": -0.465,
     "IconPositionY": 0.83,
-Bottom Right:
-    "IconPositionX": -0.465,
-    "IconPositionY": -0.045,
 Top Left:
     "IconPositionX": 0.465,
     "IconPositionY": 0.83,
+Bottom Right:
+    "IconPositionX": -0.465,
+    "IconPositionY": -0.045,
 Bottom Left:
     "IconPositionX": 0.465,
     "IconPositionY": -0.045,
-Center Bottom:
-    "IconPositionX": 0.0,
-    "IconPositionY": -0.10,
-Center Top:
-    "IconPositionX": 0.0,
-    "IconPositionY": 0.83,
 Center Center:
     "IconPositionX": 0.0,
     "IconPositionY": 0.4,
+Center Top:
+    "IconPositionX": 0.0,
+    "IconPositionY": 0.83,
+Center Bottom:
+    "IconPositionX": 0.0,
+    "IconPositionY": -0.10,
 ```
 
 ---
