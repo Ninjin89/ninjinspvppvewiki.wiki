@@ -121,10 +121,50 @@ If `1`, the zone shape will be drawn on admin/player maps.
 
 ---
 
+## `drawStrikeZone`
+**Type:** `Boolean (0 or 1)`
+
+   - 1 = draw strikes lines
+   - 0 = Do not draw strike lines 
+
+![image](https://github.com/user-attachments/assets/34eb9b76-370d-43ca-b2dd-d936a6e3453f)
+
+---
+
 ## `radius`
 **Type:** `Float`
 
 Radius of the zone. Only applies to circle shapes.
+
+---
+
+
+## `EnableExpansion3DMarker`
+**Type:** `Boolean (0 or 1)`
+
+Enables or Disables 3D Marker for Dynamic and Static Zones when Expansion Navigation is used.
+
+> This settings can be set for each Zone.
+
+---
+
+## `ExpansionMarkerName`
+**Type:** `String`
+
+Name of the Marker to show in Server Marker List.
+
+> This settings can be set for each Zone.
+
+---
+
+## `Expansion3DIcon`
+**Type:** `String`
+
+Icon that should be used to show in Server Marker List (only does allow Expansion Icons)
+
+Expansion Icon List: https://github.com/salutesh/DayZ-Expansion-Scripts/wiki/%5BServer-Hosting%5D-List-of-default-icon-names
+
+> This settings can be set for each Zone.
 
 ---
 
