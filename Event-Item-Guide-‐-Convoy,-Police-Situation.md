@@ -1,9 +1,10 @@
-Video Guides:
+# Video Guides:
 
 1. https://www.youtube.com/watch?v=SB7hTppCs3Y
 
 2. https://www.youtube.com/watch?v=3p8h9l03qw0
 
+---
 
 Added `Ninjin_EventItem1-10` that can be used for Item Zones that are invisible and cant be interacted with:
 
