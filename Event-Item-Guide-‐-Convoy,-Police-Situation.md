@@ -50,3 +50,6 @@ EXAMPLE for cfgeventgroups:
 ```xml
 child type="Ninjin_EventItem1" deloot="0" lootmax="3" lootmin="1" x="-6.915" z="-10.795" a="36.096" y="-150.265"/>
 ```
+
+
+### Items must be on the ground to trigger zone creation via `CreateZoneWhenItemSpawned` in mainconfig set to 1.
