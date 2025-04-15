@@ -6,6 +6,9 @@ https://www.youtube.com/@naij0291/videos
 
 # Table of Contents
 - [Item Rules](Itemrules)
-- [Main ConfigConfig](Mainconfig)
+- [Main Config](Mainconfig)
 - [Zones](Zones)
 - [Admins](Admins)
+- [Event Item Guide](Event Item Guide)
+
+https://github.com/Ninjin89/ninjinspvppvewiki/wiki/Event-Item-Guide-%E2%80%90-Convoy,-Police-Situation
