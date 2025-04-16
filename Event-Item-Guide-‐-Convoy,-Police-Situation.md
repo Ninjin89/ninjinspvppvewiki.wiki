@@ -1,8 +1,5 @@
 # Video Guides:
-
-1. https://www.youtube.com/watch?v=SB7hTppCs3Y
-
-2. https://www.youtube.com/watch?v=3p8h9l03qw0
+- https://www.youtube.com/watch?v=3p8h9l03qw0
 
 ---
 
