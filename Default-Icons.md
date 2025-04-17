@@ -1,15 +1,12 @@
 
 ### General  
 > - `airdrop.edds`  
-> - `alarm.edds`  
-> - `arrows.edds`  
-> - `axe.edds`  
-> - `bow.edds`  
-> - `checkmark.edds`  
+> - `alarm.edds` 
 > - `close.edds`  
-> - `error.edds`  
-> - `exclamation.edds`  
 > - `gearwheel.edds`  
+> - `open.edds`  
+> - `paw.edds`  
+
 
 ***
 
@@ -36,6 +33,11 @@
 > - `pvp_logosmall.edds`  
 > - `pvp.edds`  
 > - `pvpman.edds` 
+> - `arrows.edds`  
+> - `axe.edds`  
+> - `bow.edds`  
+> - `skull2.edds`  
+> - `skullbones.edds` 
 
 ***
 
@@ -46,11 +48,15 @@
 > - `siren.edds`  
 > - `present.edds`  
 
+
 ***
 
 ### Warnings 
 > - `info.edds`  
 > - `information.edds`  
+> - `checkmark.edds`  
+> - `exclamation.edds`  
+> - `error.edds`  
  
 
 ### Toxic & Hazard Symbols
@@ -68,10 +74,7 @@
 
 ***
 
-### Vehicles & Misc
+### Vehicles
 > - `helicopter.edds`  
 > - `helicopter2.edds`
-> - `open.edds`  
-> - `paw.edds`  
-> - `skull2.edds`  
-> - `skullbones.edds`  
+ 
