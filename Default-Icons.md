@@ -1,5 +1,5 @@
 
-:tools: **General **  
+### General  
 > - `airdrop.edds`  
 > - `alarm.edds`  
 > - `arrows.edds`  
@@ -11,7 +11,9 @@
 > - `exclamation.edds`  
 > - `gearwheel.edds`  
 
-:gun: **Weapons & Combat**  
+***
+
+### Weapons & Combat 
 > - `guns.edds`  
 > - `gunstwo.edds`  
 > - `knife.edds`  
@@ -32,14 +34,18 @@
 > - `pvp.edds`  
 > - `pvpman.edds`  
 
-:oncoming_police_car: **Security & Emergency**  
+***
+
+### Security & Emergency
 > - `handcuffs.edds`  
 > - `police.edds`  
 > - `police2.edds`  
 > - `siren.edds`  
 > - `present.edds`  
 
-:warning: **Warnings & Icons**  
+***
+
+### Warnings & Icons  
 > - `info.edds`  
 > - `information.edds`  
 > - `open.edds`  
@@ -50,7 +56,10 @@
 > - `pvp.edds`  
 > - `pvpman.edds`  
 
-:biohazard: **Toxic & Hazard Symbols**  
+### Toxic & Hazard Symbols
+
+***
+
 > - `toxic.edds`  
 > - `toxic2.edds`  
 > - `toxic4.edds`  
@@ -60,6 +69,8 @@
 > - `toxicbarrel.edds`  
 > - `toxicstop.edds`  
 
-:helicopter: **Vehicles & Misc**  
+***
+
+### Vehicles & Misc
 > - `helicopter.edds`  
 > - `helicopter2.edds`
