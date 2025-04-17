@@ -33,6 +33,9 @@
 > - `pvp_logosmall.edds`  
 > - `pvp.edds`  
 > - `pvpman.edds`  
+> - `pvp_logosmall.edds`  
+> - `pvp.edds`  
+> - `pvpman.edds` 
 
 ***
 
@@ -45,16 +48,10 @@
 
 ***
 
-### Warnings & Icons  
+### Warnings 
 > - `info.edds`  
 > - `information.edds`  
-> - `open.edds`  
-> - `paw.edds`  
-> - `skull2.edds`  
-> - `skullbones.edds`  
-> - `pvp_logosmall.edds`  
-> - `pvp.edds`  
-> - `pvpman.edds`  
+ 
 
 ### Toxic & Hazard Symbols
 
@@ -74,3 +71,7 @@
 ### Vehicles & Misc
 > - `helicopter.edds`  
 > - `helicopter2.edds`
+> - `open.edds`  
+> - `paw.edds`  
+> - `skull2.edds`  
+> - `skullbones.edds`  
