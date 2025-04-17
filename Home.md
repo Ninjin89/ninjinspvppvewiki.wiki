@@ -10,6 +10,7 @@ Discord: https://discord.com/invite/mEPT9KNSxs
 - [Main Config](Mainconfig)
 - [Zones](Zones)
 - [Admins](Admins)
+- [Default-Icons](Default-Icons)
 - [Event Item Guide ‐ Convoy, Police Situation](Event-Item-Guide-‐-Convoy,-Police-Situation)
 
 https://github.com/Ninjin89/ninjinspvppvewiki/wiki/Event-Item-Guide-%E2%80%90-Convoy,-Police-Situation
