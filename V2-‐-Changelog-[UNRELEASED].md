@@ -23,7 +23,7 @@ If youâ€™re running global PvE 24/7 and only use static PvP/PvE zones, you wonâ€
 - `BlockDeployIfPlayerInPvPState` > Does block deploying of specific item if player has PvP state.
 - `BlockDeployIfPlayerInRaidState` > Does block deploying of specific item if player has Raid state.
 
-> This does not block deploying actions if a mod does use custom actions like breaching-charge mod. Breaching charge Mod however is added also already to be supported, but not other mods.
+> This does not block deploying actions if a mod does use custom actions like breaching-charge mod. Breaching charge Mod however is added already to be supported, but not other mods yet.
 
 
 EXAMPLE:
