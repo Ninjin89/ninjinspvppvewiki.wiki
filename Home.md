@@ -12,5 +12,6 @@ Discord: https://discord.com/invite/mEPT9KNSxs
 - [Zones](Zones)
 - [Admins](Admins)
 - [Icons](Icons)
+- [LogLevels](LogLevels)
 - [Event Item Guide ‐ Convoy, Police Situation](Event-Item-Guide-‐-Convoy,-Police-Situation)
 - Changelogs: https://github.com/Ninjin89/ninjinspvppvewiki/releases
