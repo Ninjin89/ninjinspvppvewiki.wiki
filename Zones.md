@@ -219,7 +219,7 @@ Defines the shape of polygonal zones. Minimum of 3 points required.
 {
   "name": "VisualPolygon1",
   "displayName": "Polygon Area",
-  "type": 3,
+  "type": 2,
   "priority": 1,
   "enableCustomMessages": 1,
   "customTitle": "Visual Area",
