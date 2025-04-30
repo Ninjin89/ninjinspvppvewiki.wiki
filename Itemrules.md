@@ -1,5 +1,86 @@
 # ItemRules Configuration (ItemRules.json)
 
+## `AllowedAmmoInPvEState`
+
+**Type:** `Array[String]`  
+Defines which ammo types are allowed for use in **PvE zones**. Useful for non-lethal projectiles like paintball ammo.
+
+```json
+"AllowedAmmoInPvEState": [
+  "DLT_Bullet_Paintball_Orange",
+  "DLT_Bullet_Paintball_Blue",
+  "DLT_Bullet_Paintball_Green",
+  "DLT_Bullet_Paintball_Pink"
+]
+```
+
+---
+
+## `BypassZoneChecksGrenades`
+
+**Type:** `Array[String]`  
+Grenades listed here **bypass PvP/PvE/Raid zone restrictions**, allowing usage regardless of zone rules.
+
+```json
+"BypassZoneChecksGrenades": [
+  "DLT_Paintball_Grenade_Ammo",
+  "DLT_Paintball_Grenade_Ammo_Small",
+  "DLT_Paintball_Grenade_Pink",
+  "DLT_Paintball_Grenade_Green",
+  "DLT_Paintball_Grenade_Orange",
+  "DLT_Paintball_Grenade_Blue",
+  "DLT_Paintball_GrenadeSmall_Pink",
+  "DLT_Paintball_GrenadeSmall_Blue",
+  "DLT_Paintball_GrenadeSmall_Orange",
+  "DLT_Paintball_GrenadeSmall_Green"
+]
+```
+
+---
+
+## `BlockDeployIfPlayerInPvEState`
+
+**Type:** `Array[String]`  
+Prevents deploying listed items when the player is in a **PvE state**.
+
+```json
+"BlockDeployIfPlayerInPvEState": [
+  "TerritoryFlagKit",
+  "LandMineTrap"
+]
+```
+
+---
+
+## `BlockDeployIfPlayerInPvPState`
+
+**Type:** `Array[String]`  
+Prevents deploying listed items when the player is in a **PvP state**.
+
+```json
+"BlockDeployIfPlayerInPvPState": [
+  "TerritoryFlagKit",
+  "LandMineTrap"
+]
+```
+
+---
+
+## `BlockDeployIfPlayerInRaidState`
+
+**Type:** `Array[String]`  
+Prevents deploying listed items when the player is in a **Raid state**.
+
+```json
+"BlockDeployIfPlayerInRaidState": [
+  "TerritoryFlagKit",
+  "LandMineTrap"
+]
+```
+
+> ⚠️ **Note:** These checks are based on **player state**, not zone location. If Global PvP is active, restrictions apply globally unless zone-specific logic is added later.
+
+
 ---
 
 ## `CantBeDamagedOnGround`
