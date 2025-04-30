@@ -2,7 +2,7 @@
 
 ### `DisableAiZoneScanning`
 **Type:** `Boolean (0 or 1)`  
-Disables AI Zone scanning. *(This is a beta setting and currently does nothing.)*
+Disables AI Zone scanning. *(This is a beta setting and currently does nothing except setting PvP/PvE/Raid/SZ state to AI)*
 
 ---
 
