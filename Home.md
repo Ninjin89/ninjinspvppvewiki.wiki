@@ -9,7 +9,7 @@
 - [Icons](Icons)
 - [LoggingLevels](LogLevels)
 - [Event Item Guide ‐ Convoy, Police Situation](Event-Item-Guide-‐-Convoy,-Police-Situation)
-- [Example-Configs]
+- [Example Configs]
 - Changelogs: https://github.com/Ninjin89/ninjinspvppvewiki/releases
 
 
