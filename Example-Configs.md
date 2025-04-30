@@ -6,9 +6,9 @@
 ```json
 {
     "StartingDayOfTheWeek": 0,
-    "EnablePvPEverywhere": 1,
+    "EnablePvPEverywhere": 0,
     "GlobalPvPZoneDays": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
-    "EnablePvEEverywhere": 0,
+    "EnablePvEEverywhere": 1,
     "GlobalPvEZoneDays": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
     "StrikeLineSpacingMeters": 20.0,
     "StrikeLineTransparency": 0.30000001192092898,
