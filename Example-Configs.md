@@ -1,5 +1,4 @@
-# Example Configs
-***
+
 - Can be outdated or not including loaded extra mods like Ninjin-Vehciles / Animals!
 
 ### Mainconfig.json:
