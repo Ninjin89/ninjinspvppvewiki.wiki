@@ -1,5 +1,83 @@
 # Main Config (MainConfig.json)
 
+### `DisableAiZoneScanning`
+**Type:** `Boolean (0 or 1)`  
+Disables AI Zone scanning. *(This is a beta setting and currently does nothing.)*
+
+---
+
+### `DisableRaidingDialogActionOnFlagPole`
+**Type:** `Boolean (0 or 1)`  
+Enables or disables the action menu on flagpoles for adding players as raiding members.
+
+---
+
+### `AllowAnyPlayerInRaidZone`
+**Type:** `Boolean (0 or 1)`  
+Allows access to Raid Zones for all players without any penalty.
+
+---
+
+### `DisableFallDamage`
+**Type:** `Boolean (0 or 1)`  
+Enables or disables fall damage globally.
+
+---
+
+### `DisableActionBlockForAdmins`
+**Type:** `Boolean (0 or 1)`  
+- `1`: Admins are exempt from action blocking rules (e.g. PvP/PvE/SafeZone restrictions).  
+- `0`: Admins follow the same action blocking as players.
+
+---
+
+### `AllowSameZoneTypeEnterNotifications`
+**Type:** `Boolean (0 or 1)`  
+Allows or denies notifications when entering a zone of the same type as the one already occupied.
+
+---
+
+### `EnableTKKOTHZoneCreation`
+**Type:** `Boolean (0 or 1)`  
+Enables or disables Three Kings King of the Hill dynamic zone creation.
+
+---
+
+### `EnableAFKKick`
+**Type:** `Boolean (0 or 1)`  
+Enables or disables the AFK kick system.
+
+---
+
+### `AFKKickTimeout`
+**Type:** `Integer`  
+Duration in seconds before a fully AFK player is automatically kicked.
+
+---
+
+### `LockpickingZoneRadius`
+**Type:** `Float`  
+Defines the radius (in meters) of the lockpicking zone when triggered.
+
+---
+
+### `TerritoryFlagZoneEnableCustomMessages`
+**Type:** `Boolean (0 or 1)`  
+Enables or disables custom notification messages for territory flag zones.
+
+---
+
+### `TerritoryFlagEnterMessage`
+**Type:** `String`  
+Custom message shown when entering a flag-based territory zone.
+
+---
+
+### `TerritoryFlagExitMessage`
+**Type:** `String`  
+Custom message shown when exiting a flag-based territory zone.
+
+
 ---
 
 ### `LB_ATMRobberyEnableZoneCreation`
