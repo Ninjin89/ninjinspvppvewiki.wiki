@@ -57,7 +57,7 @@
     "DisableGiveBloodTargetPvE": 0,
     "DisableForceFeedPvE": 0,
     "DisableForceDrinkPvE": 0,
-    "ForceFirstPersonGlobalPvP": 0,
+    "ForceFirstPersonGlobalPvP": 1,
     "ForceFirstPersonGlobalPvE": 0,
     "BlockChemGasGrenadeOutsidePvP": 1,
     "NoVehicleZoneKillOrDestroyDelay": 15.0,
