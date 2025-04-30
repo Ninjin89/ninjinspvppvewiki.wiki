@@ -61,25 +61,6 @@ Defines the radius (in meters) of the lockpicking zone when triggered.
 
 ---
 
-### `TerritoryFlagZoneEnableCustomMessages`
-**Type:** `Boolean (0 or 1)`  
-Enables or disables custom notification messages for territory flag zones.
-
----
-
-### `TerritoryFlagEnterMessage`
-**Type:** `String`  
-Custom message shown when entering a flag-based territory zone.
-
----
-
-### `TerritoryFlagExitMessage`
-**Type:** `String`  
-Custom message shown when exiting a flag-based territory zone.
-
-
----
-
 ### `LB_ATMRobberyEnableZoneCreation`
 **Type:** `Boolean (0 or 1)`  
 Enables or disables automatic zone creation during LB Masters ATM robbery.
@@ -546,6 +527,24 @@ Restricts AI combat to Raid Zones.
 **Type:** `Boolean (0 or 1)`
 
 Activates flagpole-based zone generation.
+
+---
+
+### `TerritoryFlagZoneEnableCustomMessages`
+**Type:** `Boolean (0 or 1)`  
+Enables or disables custom notification messages for territory flag zones.
+
+---
+
+### `TerritoryFlagEnterMessage`
+**Type:** `String`  
+Custom message shown when entering a flag-based territory zone.
+
+---
+
+### `TerritoryFlagExitMessage`
+**Type:** `String`  
+Custom message shown when exiting a flag-based territory zone.
 
 ---
 
