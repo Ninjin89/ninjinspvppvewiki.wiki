@@ -2,6 +2,75 @@
 
 ---
 
+### `LB_ATMRobberyEnableZoneCreation`
+**Type:** `Boolean (0 or 1)`  
+Enables or disables automatic zone creation during LB Masters ATM robbery.
+
+---
+
+### `LB_ATMRobberyOnlyInPvP`
+**Type:** `Boolean (0 or 1)`  
+Restricts LB Master ATM robbery to PvP zones only.
+
+---
+
+### `StrikeLineTransparency`
+**Type:** `Float (0.0 - 1.0)`  
+Controls the transparency level of strike zone lines.
+
+---
+
+### `AlwaysAllowEnviroDmg`
+**Type:** `Boolean (0 or 1)`  
+Always allows environmental vehicle damage, regardless of PvE/PvP/Raid/SZ settings.  
+> **Requires:** Ninjins Vehicle Mod
+
+---
+
+### `ExpansionReputationPenealtyPveEsPvE`
+**Type:** `Integer`  
+Amount of reputation penalty when a PvE player damages another PvE player.
+
+---
+
+### `EnableExpansionReputationPenaltyPvEvsPvE`
+**Type:** `Boolean (0 or 1)`  
+Enables or disables the PvE vs PvE reputation penalty system.
+
+---
+
+### `DisableActionBlockForAdminsValue`
+**Type:** `Boolean (0 or 1)`  
+- `1`: Admins bypass action blocks (e.g., in SZ, PvP, PvE, Raid).  
+- `0`: Admins are affected like regular players.
+
+---
+
+### `EVRStormSZNoShock`
+**Type:** `Boolean (0 or 1)`  
+Disables shock damage from EVR Storms for players in SafeZone state.  
+> *Namalsk only*
+
+---
+
+### `EnableCfToolsLogs`
+**Type:** `Boolean (0 or 1)`  
+Logs zone enter/exit events to CfTools logs.
+
+---
+
+### `LB_AdminMapZones`
+**Type:** `Boolean (0 or 1)`  
+Draws zone shapes on the LB Masters Admin Tool Map.
+
+---
+
+### `PvEExitCountdown`
+**Type:** `Float`  
+The duration (in seconds) a player keeps their PvE status after leaving a PvE zone.  
+> Helps prevent zone edge PvE camping exploits.
+
+
 ## `StartingDayOfTheWeek`
 **Type:** `Integer`
 
