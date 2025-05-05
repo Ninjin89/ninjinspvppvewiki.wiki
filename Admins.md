@@ -38,3 +38,7 @@ IT HAS TO MATCH 100% and if you first time add yourself as admin make sure you r
 After the first admin was set, you can set next admins and "Reload Admins" with Admin-Menu, than the new Admin has to re-log once and wait 5-10seconds.
 
 - Make sure you are not missing the equal "=" sign.
+
+### Open the Admin Menu
+![grafik](https://github.com/user-attachments/assets/9252d421-b37b-4bed-8fe6-36059c3984b8)
+
