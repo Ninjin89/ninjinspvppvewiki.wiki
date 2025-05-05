@@ -40,5 +40,7 @@ After the first admin was set, you can set next admins and "Reload Admins" with 
 - Make sure you are not missing the equal "=" sign.
 
 ### Open the Admin Menu
+
+---
 ![grafik](https://github.com/user-attachments/assets/9252d421-b37b-4bed-8fe6-36059c3984b8)
 
