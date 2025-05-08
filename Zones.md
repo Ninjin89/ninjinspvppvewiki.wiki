@@ -29,7 +29,9 @@ This value appears on maps or UIs where zone names are shown. If not set, the `n
 ## `priority`
 **Type:** `Integer`
 
-Defines precedence when zones overlap. Higher number wins. Use `10` for nested or overlapping zones.
+Defines precedence when zones overlap. Higher number wins. Use higher value for the zone that should overlap, if you want to merge use same prio level.
+
+https://www.youtube.com/watch?v=8LBmpoxzPxA
 
 ---
 
