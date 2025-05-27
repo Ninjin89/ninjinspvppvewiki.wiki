@@ -785,6 +785,7 @@ Set custom icon color for PvP, PvE, Raid, and SafeZone icons. Only works on icon
 Use: https://argb-int-calculator.netlify.app/
 
 If you want them white base again use -1 as value.
+ANd if you use -0 only this means transparent and your Text/Editboxes will also be Transparent and wont show in the menu anymore until you type next value into it.
 
 ```json
 "PvPIconColor": -1,
