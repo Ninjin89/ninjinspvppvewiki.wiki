@@ -786,7 +786,7 @@ Use: https://argb-int-calculator.netlify.app/
 
 If you want them white base again use -1 as value.
 
-And if you use -0 only this means transparent and your Text/Editboxes will also be transparent and wont show in the menu anymore until you type next value into it.
+And if you use -0 only, this means transparent and your Text/Editboxes will also be transparent and wont show in the menu anymore until you type next value into it.
 
 ```json
 "PvPIconColor": -1,
