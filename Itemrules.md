@@ -194,3 +194,79 @@ Creates a temporary zone around an item when it's spawned to the ground. The ite
 
 ---
 
+### `NBItemWhiteList`
+
+**Type:** `Array[String]`
+List of item classnames allowed to be deployed inside NoBuild zones.
+
+---
+
+### `AllowedAmmoInPaintBallState`
+
+**Type:** `Array[String]`
+Paintball-compatible ammo types allowed if both players are in the Paintball state.
+
+**Example:**
+
+```json
+"AllowedAmmoInPaintBallState": [
+  "DLT_Bullet_Paintball_Orange",
+  "DLT_Bullet_Paintball_Blue",
+  "DLT_Bullet_Paintball_Green",
+  "DLT_Bullet_Paintball_Pink",
+  "DLT_Paintball_Grenade_Ammo",
+  "DLT_Paintball_Grenade_Ammo_Small",
+  "DLT_Paintball_Grenade_Pink",
+  "DLT_Paintball_Grenade_Green",
+  "DLT_Paintball_Grenade_Orange",
+  "DLT_Paintball_Grenade_Blue",
+  "DLT_Paintball_GrenadeSmall_Pink",
+  "DLT_Paintball_GrenadeSmall_Blue",
+  "DLT_Paintball_GrenadeSmall_Orange",
+  "DLT_Paintball_GrenadeSmall_Green"
+]
+```
+
+---
+
+### `CantBeDamagedInPvE`
+
+**Type:** `Array[String]`
+List of items that cannot be damaged in PvE zones or by players with PvE status.
+
+**Configurable via:**
+
+* `BlockItemDamageStateorZones` in `MainConfig` to make checks on player state or zone and item position
+* Admin Menu > General
+
+**Example:**
+
+```json
+"CantBeDamagedInPvE": [
+  "Watchtower"
+]
+```
+
+---
+
+### `CantBeDamagedInPvP`
+
+**Type:** `Array[String]`
+List of items that cannot be damaged in PvP zones or by players with PvP status.
+
+**Configurable via:**
+
+* `BlockItemDamageStateorZones` in `MainConfig`
+* Admin Menu > General
+
+**Example:**
+
+```json
+"CantBeDamagedInPvP": [
+  "Watchtower"
+]
+```
+
+---
+
+
