@@ -784,6 +784,18 @@ Only applies to `CantBeDamagedInPvE` and `CantBeDamagedInPvP` items.
 Set custom icon color for PvP, PvE, Raid, and SafeZone icons. Only works on icons with a white color base.
 Use: https://argb-int-calculator.netlify.app/
 
+If you want them white base again use -1 as value.
+
+```json
+"PvPIconColor": -1,
+"PvEIconColor": -1,
+"RaidIconColor": -1,
+"SafeZoneIconColor": -1,
+```
+
+![grafik](https://github.com/user-attachments/assets/c5d0c651-41b8-425a-accd-09b83a28db95)
+
+
 ---
 
 ### `AllowNoRelogOnServerCrash`
