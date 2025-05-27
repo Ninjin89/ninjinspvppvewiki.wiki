@@ -248,12 +248,9 @@ Globally enables PvP or PvE. Zones override this setting.
 ```json
     "EnablePvPEverywhere": 1,
     "GlobalPvPZoneDays": "Friday Saturday Sunday",
-    "GlobalPvPZoneStartHour": 0,
-    "GlobalPvPZoneEndHour": 24,
     "EnablePvEEverywhere": 1,
     "GlobalPvEZoneDays": "Monday Tuesday Wednesday Thursday",
-    "GlobalPvEZoneStartHour": 0,
-    "GlobalPvEZoneEndHour": 24,
+
 ```
 
 ## `EnableMi8ZoneCreation`, `EnableUH1YZoneCreation`, `EnableAirdropZoneCreation`
@@ -332,6 +329,11 @@ Used to list vehicle parts, attachments, and cargo to be destroyed or removed.
 **Type:** `String`
 
 Message shown when halfway through no-vehicle timer.
+EXAMPLE:
+```json
+"NoVehicleWarningText": "Warning: Half time over, exit the Zone with Vehicle in {countdown} seconds!",
+```
+* {countdown} will display left time as soon as the Waring is shown.
 
 ---
 
@@ -353,13 +355,14 @@ Sets the strength of the screen effect.
 **Type:** `String`
 
 Paths to icons used for each zone type.
-
+If you leave them empty "" icons wont be used.
 ---
 
 ## `IconPositionX`, `IconPositionY`, `IconWidth`, `IconHeight`
 **Type:** `Float`
 
 Settings for zone icon UI position and size.
+Players can change that by themselfs in Player Settings menu under Options > Keybinds > NinjinsPvEPvP > Player Settings but if they dont they use settign set by server.
 
 EXAMPLES:
 
@@ -705,6 +708,165 @@ Default is 1000ms (1second) if inside NoVehicle Zone, it will block the ability 
 Can set meters between lines for strike Zones. Best value is between 10.0 - 30.0 i did use 15.0 or 20.0, otherwise it will be messy.
 
 ---
+
+# Main Config (MainConfig.json)
+
+### `drawStrikeLinesForNB`
+
+**Type:** `Boolean (0 or 1)`
+Draw strike lines for NoBuild Zones.
+
+---
+
+### `noBuildZoneColor`
+
+**Type:** `Integer`
+Color of the no build zone (ARGB format, e.g. `-16711936`).
+
+---
+
+### `DrawNoBuildRadius`
+
+**Type:** `Boolean (0 or 1)`
+If enabled, the radius of the NoBuild zone is drawn on the map.
+
+---
+
+### `ZombieandAnimalSZKillScanInterval`
+
+**Type:** `Float`
+Scan interval (in seconds) for both zombies and animals inside SafeZones.
+
+---
+
+### `KillAnimalsInSafeZone`
+
+**Type:** `Boolean (0 or 1)`
+Enable or disable automatic kill and corpse removal for animals in SafeZones.
+
+> DayZ dogs, cats, and horses are whitelisted by default.
+
+---
+
+### `DeleteItemsInSafeZone`
+
+**Type:** `Boolean (0 or 1)`
+Enable or disable item scanning and deletion in SafeZones.
+
+---
+
+### `SZItemCleanUpInterval`
+
+**Type:** `Float`
+Interval in seconds to check and clean up items inside SafeZones.
+
+---
+
+### `BlockItemDamageStateorZones`
+
+**Type:** `Integer`
+Controls if damage to listed items (via `ItemRules`) is blocked by player state or the zone (PvP/PvE).
+Only applies to `CantBeDamagedInPvE` and `CantBeDamagedInPvP` items.
+
+---
+
+### `PvPIconColor`, `PvEIconColor`, `RaidIconColor`, `SafeZoneIconColor`
+
+**Type:** `Integer`
+Set custom icon color for PvP, PvE, Raid, and SafeZone icons. Only works on icons with a white color base.
+Use: https://argb-int-calculator.netlify.app/
+
+---
+
+### `AllowNoRelogOnServerCrash`
+
+**Type:** `Boolean (0 or 1)`
+
+* `1`: Players are teleported out of zones after a server crash.
+* `0`: Players stay where they are after a server crash.
+
+---
+
+### `RemoveDynamicZoneOnlyifNoPlayerInside`
+
+**Type:** `Boolean (0 or 1)`
+Removes a dynamic zone only if no players are inside it.
+
+---
+
+### `DynamicZoneRemovalRetrySeconds`
+
+**Type:** `Integer`
+Retry time (in seconds) to remove dynamic zone if players are still inside.
+
+---
+
+### `MessageCannotDeployInSafeZone`
+
+**Type:** `String`
+Message displayed when item deployment is blocked in SafeZone.
+
+---
+
+### `MessageBlockedItemDeployInPvE`, `MessageBlockedItemDeployInPvP`, `MessageBlockedItemDeployInRaid`
+
+**Type:** `String`
+Custom messages for deployment blocks in each zone type.
+
+> Supports `{item}` as a placeholder for the item class name.
+
+---
+
+### `MessageItemRulesNotInitialized`
+
+**Type:** `String`
+Message shown when item rules system is not initialized.
+
+---
+
+### `mapLegend`
+
+**Type:** `Array<Object>`
+Define color-coded legends for zone types, visible in the player settings menu.
+> Needs to be adjust manually inside Mainconfig.json
+**Example:**
+
+```json
+"mapLegend": [
+    {
+        "name": "PVE Zones Color",
+        "ColorAlpha": 255,
+        "ColorRed": 0,
+        "ColorGreen": 255,
+        "ColorBlue": 0
+    },
+    {
+        "name": "PvP Zones",
+        "ColorAlpha": 255,
+        "ColorRed": 255,
+        "ColorGreen": 0,
+        "ColorBlue": 0
+    },
+    {
+        "name": "Visual Zones",
+        "ColorAlpha": 255,
+        "ColorRed": 255,
+        "ColorGreen": 255,
+        "ColorBlue": 0
+    }
+]
+```
+
+---
+
+### `mapLegendTitle`
+
+**Type:** `String`
+Title shown for the map legend section in the player settings menu.
+> Needs to be adjust manually inside Mainconfig.json
+
+---
+
 
 
 
