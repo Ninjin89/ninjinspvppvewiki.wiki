@@ -147,7 +147,7 @@ When enabled, players who try to damage others in protected zones will reflect t
 
 Only counts for PvE to PvE player states. Means if Player A has PvE state and Player B also = reflect damage.
 
-PvP to PvE state, there is no reflect damage for the PvP stated player because this could be exploited by Zone Edge trolling.
+PvP to PvE state, there is no reflect damage for the PvP stated player because this could be exploited by zone-edge trolling.
 
 PvE to PvP > will cause reflect damage.
 
