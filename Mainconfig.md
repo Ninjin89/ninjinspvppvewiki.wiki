@@ -145,6 +145,12 @@ Used to determine the start of a week for internal time calculations.
 
 When enabled, players who try to damage others in protected zones will reflect the damage back to themselves.
 
+Only counts for PvE to PvE player states. Means if Player A has PvE state and Player B also = reflect damage.
+
+PvP to PvE state, there is no reflect damage for the PvP stated player because this could be exploited by Zone Edge trolling.
+
+PvE to PvP > will cause reflect damage.
+
 ---
 
 ## `DrawNamesOnZones`
