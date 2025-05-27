@@ -145,7 +145,7 @@ Used to determine the start of a week for internal time calculations.
 
 When enabled, players who try to damage others in protected zones will reflect the damage back to themselves.
 
-This is player **STATE** driven and **NOT**zone driven.
+This is player **STATE** driven and **NOT** zone driven.
 
 Only counts for PvE to PvE player states. Means if Player A has PvE state and Player B also = reflect damage.
 
