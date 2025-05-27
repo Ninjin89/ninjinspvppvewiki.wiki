@@ -141,12 +141,19 @@ Radius of the zone. Only applies to circle shapes.
 ---
 
 
-## `EnableExpansion3DMarker`
+### `EnableExpansion3DMarker`
+
 **Type:** `Boolean (0 or 1)`
 
-Enables or Disables 3D Marker for Dynamic and Static Zones when Expansion Navigation is used.
+Enable 3D Expansion Marker.
 
-> This settings can be set for each Zone.
+---
+
+### `OnlyAllowExpansion2DMarker`
+
+**Type:** `Boolean (0 or 1)`
+
+Restrict to 2D Expansion Map marker only.
 
 ---
 
@@ -177,38 +184,114 @@ Central coordinates of the circle zone. Y is optional and unused.
 
 ---
 
-## `vertices`
+### `vertices`
+
 **Type:** `Array of Vectors [X, Y, Z]`
 
-Defines the shape of polygonal zones. Minimum of 3 points required.
+Defines the polygon points for custom shaped zones.
 
 ---
 
-## Example Circle Zone
+### `zoneMinHeight`
+
+**Type:** `Float`
+
+Min height in meters where the zone should start (use 0 for ground).
+
+---
+
+### `zoneMaxHeight`
+
+**Type:** `Float`
+
+Max height is used for upper height limit of the zone.
+
+---
+
+### `ignoreHeightCheck`
+
+**Type:** `Boolean (0 or 1)`
+
+Ignore height checks and make it apply infinitely.
+
+---
+
+### `noBuildRadius`
+
+**Type:** `Float`
+
+Draw a radius around an existing zone for a NoBuild zone.
+
+* If set to `-1` = not a NoBuild zone
+* If set above `0` so like `1` zone becomes NoBuild zone + value in meters, it must have atleast value of 1 to cover full zone as no build!
+* Does NOT work with Polygon Zones!
+
+Players inside will get `nobuild` state (blocks deploy action).
+
+EXAMPLE GUIDE: [https://www.youtube.com/watch?v=ulFQdnTbN74](https://www.youtube.com/watch?v=ulFQdnTbN74)
+
+EXAMPLE IMAGE:
+![grafik](https://github.com/user-attachments/assets/2234e207-b7f5-4553-90a2-56c4d44a2c6d)
+
+---
+
+### `NoLogOut`
+
+**Type:** `Boolean (0 or 1)`
+
+Sets player state to `NoLogOut`.
+
+---
+
+### `NoLogOutTeleportPos`
+
+**Type:** `Array [X, Y, Z]`
+
+Teleport position for players logging out inside this zone.
+
+---
+
+### Zone Example with All Fields
+
 ```json
 {
-  "name": "Example Circle PvP",
-  "displayName": "Circle Zone",
+  "name": "Circle Example PvP",
+  "displayName": "Circle Example PvP",
+  "ZonelabelOffsetX_Meters": 0.0,
+  "ZonelabelOffsetZ_Meters": 0.0,
+  "ZoneLabelColor": 0,
   "type": 1,
   "priority": 10,
+  "NoLogOut": 1,
+  "NoLogOutTeleportPos":[
+    3707.6201171875,
+    402.0,
+    5998.08984375
+    ],
+  "HideWhenNested": 0,
   "enableCustomMessages": 1,
-  "customTitle": "PvP Zone!",
-  "customMessageEnter": "Entering PvP!",
-  "customMessageExit": "Exiting PvP!",
+  "customTitle": "Circle Zone Example PVP",
+  "customMessageEnter": "You entered the Circle Zone Example!",
+  "customMessageExit": "You exited the Circle Zone Example!",
   "customIcon": "NinjinsPvPPvE/gui/guns.edds",
   "notificationColor": -16711936,
-  "days": "Monday Tuesday Wednesday",
+  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
   "startHour": 0,
   "endHour": 24,
   "zoneAlpha": 255,
   "zoneRed": 255,
   "zoneGreen": 0,
   "zoneBlue": 0,
-  "forceFirstPerson": 1,
+  "forceFirstPerson": 0,
   "UsesDisallowedVehicles": 0,
   "shape": 0,
   "drawShape": 1,
+  "drawStrikeZone": 0,
   "radius": 300.0,
+  "EnableExpansion3DMarker": 0,
+  "OnlyAllowExpansion2DMarker": 0,
+  "ExpansionMarkerName": "Circle Zone",
+  "Expansion3DIcon": "Info",
   "center": [3000.0, 0.0, 3000.0],
   "vertices": []
 }
