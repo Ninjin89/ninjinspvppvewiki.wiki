@@ -101,7 +101,7 @@ Prevents listed items from being damaged while on the ground. Useful for items t
 ## `DisallowedVehicles`
 **Type:** `Array[String]`
 
-Defines vehicle classes that are **not allowed** in zones using `UsesDisallowedVehicles`.
+Defines vehicle classes that are **not allowed** in zones using [UsesDisallowedVehicles](https://github.com/Ninjin89/ninjinspvppvewiki/wiki/Zones#usesdisallowedvehicles) in ItemRules.
 
 **Example:**
 ```json
