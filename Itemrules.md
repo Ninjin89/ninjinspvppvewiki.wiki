@@ -236,7 +236,7 @@ List of items that cannot be damaged in PvE zones or by players with PvE status.
 
 **Configurable via:**
 
-* `BlockItemDamageStateorZones` in `MainConfig` to make checks on player state or zone and item position
+* [BlockItemDamageStateorZones](https://github.com/Ninjin89/ninjinspvppvewiki/wiki/Mainconfig#blockitemdamagestateorzones) in `MainConfig` to make checks on player state or zone and item position
 * Admin Menu > General
 
 **Example:**
