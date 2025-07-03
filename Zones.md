@@ -1,5 +1,7 @@
 # Zone Configuration (Zones.json)
 
+### _**CAN BE OUTDATED SOMETIMES**_
+
 ---
 
 ## `name`
