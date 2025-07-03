@@ -1,5 +1,8 @@
 # Main Config (MainConfig.json)
 
+### _**CAN BE OUTDATED SOMETIMES**_
+
+
 ### `DisableAiZoneScanning`
 **Type:** `Boolean (0 or 1)`  
 Disables AI Zone scanning. *(This is a beta setting and currently does nothing except setting PvP/PvE/Raid/SZ state to AI)*
@@ -242,24 +245,67 @@ Globally enables PvP or PvE. Zones override this setting.
 
 ## `GlobalPvEZoneDays`: Activate Global PvE only on specific Days.
 ```json
-    "GlobalPvEZoneDays": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+        "GlobalPvEZoneDays": [
+        {
+            "dayName": "Monday",
+            "startHour": 0,
+            "endHour": 24
+        },
+        {
+            "dayName": "Tuesday",
+            "startHour": 12,
+            "endHour": 24
+        },
+        {
+            "dayName": "Wednesday",
+            "startHour": 12,
+            "endHour": 24
+        },
+        {
+            "dayName": "Thursday",
+            "startHour": 0,
+            "endHour": 24
+        },
+        {
+            "dayName": "Friday",
+            "startHour": 0,
+            "endHour": 24
+        },
+        {
+            "dayName": "Saturday",
+            "startHour": 0,
+            "endHour": 24
+        },
+        {
+            "dayName": "Sunday",
+            "startHour": 0,
+            "endHour": 24
+        }
+    ],
 ```
 > Make sure you have `EnablePvEEverywhere` set to 1 if you wanna use it!
 
 ## `GlobalPvPZoneDays`: Activate Global PvP only on specific Days.
 ```json
-   "GlobalPvPZoneDays": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
+       "GlobalPvPZoneDays": [
+        {
+            "dayName": "Monday",
+            "startHour": 0,
+            "endHour": 24
+        },
+                {
+            "dayName": "Tuesday",
+            "startHour": 12,
+            "endHour": 24
+        },
+        {
+            "dayName": "Wednesday",
+            "startHour": 12,
+            "endHour": 24
+        }
+    ],
 ```
 > Make sure you have `EnablePvPEverywhere` set to 1 if you wanna use it!
-
-### EXAMPLE FOR WEEKEND PVP EVERYWHERE AND PVE ON WEEKDAYS:
-```json
-    "EnablePvPEverywhere": 1,
-    "GlobalPvPZoneDays": "Friday Saturday Sunday",
-    "EnablePvEEverywhere": 1,
-    "GlobalPvEZoneDays": "Monday Tuesday Wednesday Thursday",
-
-```
 
 ## `EnableMi8ZoneCreation`, `EnableUH1YZoneCreation`, `EnableAirdropZoneCreation`
 **Type:** `Boolean (0 or 1)`
