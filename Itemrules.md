@@ -1,5 +1,9 @@
 # ItemRules Configuration (ItemRules.json)
 
+
+### _**CAN BE OUTDATED SOMETIMES**_
+
+
 ## `AllowedAmmoInPvEState`
 
 **Type:** `Array[String]`  
