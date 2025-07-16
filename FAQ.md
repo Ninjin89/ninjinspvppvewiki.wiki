@@ -120,6 +120,12 @@ YouTube: https://www.youtube.com/watch?v=8LBmpoxzPxA & https://www.youtube.com/w
         "ExpansionHelicopterBattery"
     ],
 ```
-
-
 Video Showcase: https://www.youtube.com/watch?v=pIul5Ohk5o4
+
+---
+
+## Forcing into First Person does not work
+
+- If using LB-Masters Admin Mod, make sure to disable Admin-Mode because it will block the forcing.
+- Make sure the Zone has set `forceFirstPerson` to 1.
+- Zones `forceFirstPerson` do always have higher priority against `ForceFirstPersonGlobalPvP` & `ForceFirstPersonGlobalPvP`
