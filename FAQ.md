@@ -19,7 +19,7 @@ If you're using a static zone and want to remove the name shown on the map, set:
 (A single space character.)
 
 This suppresses map label rendering.
-You can apply these settings directly in your `zones.json` file or using the Admin Menu → Zone Editor. Dynamic Zones needs to be changed manually in zones.json!
+You can apply these settings directly in your `zones.json` file or using the Admin Menu → Zone Editor. Dynamic Zones needs to be changed manually in zones.json! Dynamic Zones do not have `displayName` so you need to use `ZoneLabelColor` method.
 
 
 ---
