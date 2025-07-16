@@ -16,6 +16,10 @@ Unique name used internally for identifying the zone.
 
 This value appears on maps or UIs where zone names are shown. If not set, the `name` is used as a fallback.
 
+If you wanna hide the label even if players have them set to show, use and empty space inside `displayName` this:
+```json
+"displayName": " ",
+```
 ---
 
 ## `type`
