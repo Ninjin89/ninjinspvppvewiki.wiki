@@ -89,6 +89,7 @@ If any zone is **fully inside** another zone with the **same prio**, the nested 
 
 YouTube: https://www.youtube.com/watch?v=8LBmpoxzPxA & https://www.youtube.com/watch?v=HzVDzzAMOQ4
 
+---
 
 ## My flagzones do not work
 - Make sure it is enabled.
