@@ -122,6 +122,4 @@ YouTube: https://www.youtube.com/watch?v=8LBmpoxzPxA & https://www.youtube.com/w
 ```
 
 
-Video Showcase:
-https://www.youtube.com/watch?v=pIul5Ohk5o4
----
+Video Showcase: https://www.youtube.com/watch?v=pIul5Ohk5o4
