@@ -1,6 +1,3 @@
-# FAQ
----
-
 ## Hide Zone Labels (Force Invisible)
 
 To hide labels regardless of client settings, set the following in your zone configuration:
