@@ -1,3 +1,6 @@
+# FAQ
+---
+
 ## Hide Zone Labels (Force Invisible)
 
 To hide labels regardless of client settings, set the following in your zone configuration:
@@ -92,6 +95,7 @@ YouTube: https://www.youtube.com/watch?v=8LBmpoxzPxA & https://www.youtube.com/w
 - Make sure FlagPole is fully assembled.
 - Make sure the zone Alpha color is not transparent
 
+---
 
 ## How does No-Vehicle Zones work
 
@@ -119,3 +123,4 @@ YouTube: https://www.youtube.com/watch?v=8LBmpoxzPxA & https://www.youtube.com/w
 
 Video Showcase:
 https://www.youtube.com/watch?v=pIul5Ohk5o4
+---
