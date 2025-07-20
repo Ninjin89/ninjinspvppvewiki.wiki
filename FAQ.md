@@ -126,3 +126,19 @@ Video Showcase: https://www.youtube.com/watch?v=pIul5Ohk5o4
 - If using LB-Masters Admin Mod, make sure to disable Admin-Mode because it will block the forcing.
 - Make sure the Zone has set `forceFirstPerson` to 1.
 - Zones `forceFirstPerson` do always have higher priority against `ForceFirstPersonGlobalPvP` & `ForceFirstPersonGlobalPvP`
+
+## What does Raid Zones do?
+- Raid zones are just raid type zones like pvp,pve,visual,paintball, i am not gonna do anything with Expansion territory or any other territory mod.
+
+### Why do i get bleeding in Raid Zones?
+
+***
+> You get bleeding because you are not allowed to enter raid zones. You are not listed as an AllowedRaiding player in the mainconfig. That's it. You also > receive a warning notification for it.
+> You can allow any player to raid by adding them in the mainconfig or through the Admin Menu under Raid > Allow any Player in Raid Zones.
+> In the Admin Menu under Raid > Disable Raiding Action on Flagpoles, you can enable or disable the option for players to add themselves to the raiding 
+> list. Only admins can remove players from this list.
+
+Raid type zones are meant for events.
+
+The system was created for servers that want raiding to be possible only for allowed players. It also ensures that PvE players can play without concerns, since raiding is only allowed in raid zones and only for those who choose to raid in teams. PvE players and bases cannot be attacked.
+> You can setup what can be damaged and what not in Item-Rules Editor and in Mainconfig you can decide if it should be based on player state or position checks...all explained in the wiki.
