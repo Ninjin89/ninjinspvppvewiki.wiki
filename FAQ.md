@@ -145,3 +145,5 @@ Raid type zones are meant for events.
 
 The system was created for servers that want raiding to be possible only for allowed players. It also ensures that PvE players can play without concerns, since raiding is only allowed in raid zones and only for those who choose to raid in teams. PvE players and bases cannot be attacked.
 > You can setup what can be damaged and what not in Item-Rules Editor and in Mainconfig you can decide if it should be based on player state or position checks...all explained in the wiki.
+
+I also explained this in my Discord here: https://discord.com/channels/942804740767625277/1357586856291598396
