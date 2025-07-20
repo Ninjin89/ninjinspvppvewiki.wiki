@@ -133,10 +133,13 @@ Video Showcase: https://www.youtube.com/watch?v=pIul5Ohk5o4
 ### Why do i get bleeding in Raid Zones?
 
 ***
-> You get bleeding because you are not allowed to enter raid zones. You are not listed as an AllowedRaiding player in the mainconfig. That's it. You also > receive a warning notification for it.
-> You can allow any player to raid by adding them in the mainconfig or through the Admin Menu under Raid > Allow any Player in Raid Zones.
-> In the Admin Menu under Raid > Disable Raiding Action on Flagpoles, you can enable or disable the option for players to add themselves to the raiding 
-> list. Only admins can remove players from this list.
+You get bleeding because you are not allowed to enter raid zones. You are not listed as an AllowedRaiding player in the mainconfig. That's it. You also > receive a warning notification for it.
+
+> You can allow any player to raid by adding them in the mainconfig or through the Admin Menu under `Raid`> `Allow any Player in Raid Zones`.
+> In the Admin Menu under `Raid` > `Disable Raiding Action on Flagpoles`, you can enable or disable the option for players to add themselves to the 
+> raiding list. 
+
+> Only admins can remove players from this list.
 
 Raid type zones are meant for events.
 
