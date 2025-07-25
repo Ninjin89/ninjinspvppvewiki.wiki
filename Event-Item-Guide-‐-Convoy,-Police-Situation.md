@@ -20,7 +20,7 @@ The item is:
 ### Inside Itemrules.json:
 ```json
     "CreateZoneWhenItemSpawned": {
-        "RLF_Wreck_UH1Y": {
+            "ItemClassNameHere": {
             "zoneMinHeight": 0.0,
             "zoneMaxHeight": 0.0,
             "ignoreHeightCheck": 0,
