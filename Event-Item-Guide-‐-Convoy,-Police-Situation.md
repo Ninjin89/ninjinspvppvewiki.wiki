@@ -20,7 +20,7 @@ The item is:
 ### Inside Itemrules.json:
 ```json
     "CreateZoneWhenItemSpawned": {
-            "ItemClassNameHere": {
+        "ItemClassNameHere": {
             "zoneMinHeight": 0.0,
             "zoneMaxHeight": 0.0,
             "ignoreHeightCheck": 0,
@@ -91,8 +91,8 @@ The item is:
             "offsetMaxMultiplier": 0.0,
             "EnableExpansion3DMarker": 1,
             "OnlyAllowExpansion2DMarker": 0,
-            "ExpansionMarkerName": "Helicopter Crash",
-            "Expansion3DIcon": "Helicopter",
+            "ExpansionMarkerName": "",
+            "Expansion3DIcon": "",
             "drawShape": 1,
             "drawStrikeZone": 1,
             "UsesDisallowedVehicles": 0,
