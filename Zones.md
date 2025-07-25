@@ -295,47 +295,94 @@ This is especially useful for larger zones, making it harder for players to simp
 ### Zone Example with All Fields
 
 ```json
-{
-  "name": "Circle Example PvP",
-  "displayName": "Circle Example PvP",
-  "ZonelabelOffsetX_Meters": 0.0,
-  "ZonelabelOffsetZ_Meters": 0.0,
-  "ZoneLabelColor": 0,
-  "type": 1,
-  "priority": 10,
-  "NoLogOut": 1,
-  "NoLogOutTeleportPos":[
-    3707.6201171875,
-    402.0,
-    5998.08984375
-    ],
-  "HideWhenNested": 0,
-  "enableCustomMessages": 1,
-  "customTitle": "Circle Zone Example PVP",
-  "customMessageEnter": "You entered the Circle Zone Example!",
-  "customMessageExit": "You exited the Circle Zone Example!",
-  "customIcon": "NinjinsPvPPvE/gui/guns.edds",
-  "notificationColor": -16711936,
-  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
-  "startHour": 0,
-  "endHour": 24,
-  "zoneAlpha": 255,
-  "zoneRed": 255,
-  "zoneGreen": 0,
-  "zoneBlue": 0,
-  "forceFirstPerson": 0,
-  "UsesDisallowedVehicles": 0,
-  "shape": 0,
-  "drawShape": 1,
-  "drawStrikeZone": 0,
-  "radius": 300.0,
-  "EnableExpansion3DMarker": 0,
-  "OnlyAllowExpansion2DMarker": 0,
-  "ExpansionMarkerName": "Circle Zone",
-  "Expansion3DIcon": "Info",
-  "center": [3000.0, 0.0, 3000.0],
-  "vertices": []
-}
+        {
+            "name": "[PVP] - Myshikno",
+            "displayName": " ",
+            "ZonelabelOffsetX_Meters": 0.0,
+            "ZonelabelOffsetZ_Meters": 0.0,
+            "ZoneLabelColor": -65536,
+            "type": 1,
+            "priority": 10,
+            "NoLogOut": 0,
+            "NoLogOutTeleportPos": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Hide": 0,
+            "HideWhenNested": 0,
+            "enableCustomMessages": 1,
+            "customTitle": "[PVP] - Myshikno Zone!",
+            "customMessageEnter": "This Zone is a No-Vehicle Zone!",
+            "customMessageExit": "You exited the Zone!",
+            "customIcon": "NinjinsPvPPvE/gui/guns.edds",
+            "notificationColor": -16711936,
+            "dayConfigs": [
+                {
+                    "dayName": "Monday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Tuesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Wednesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Thursday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Friday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Saturday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Sunday",
+                    "startHour": 0,
+                    "endHour": 24
+                }
+            ],
+            "zoneAlpha": 255,
+            "zoneRed": 255,
+            "zoneGreen": 0,
+            "zoneBlue": 0,
+            "forceFirstPerson": 0,
+            "UsesDisallowedVehicles": 1,
+            "shape": 0,
+            "drawShape": 1,
+            "drawStrikeZone": 0,
+            "radius": 200.0,
+            "noBuildRadius": 400.0,
+            "DrawNoBuildShape": 1,
+            "EnableExpansion3DMarker": 0,
+            "OnlyAllowExpansion2DMarker": 0,
+            "ExpansionMarkerName": "DefaultZone",
+            "Expansion3DIcon": "Ambush",
+            "center": [
+                1166.9599609375,
+                185.33999633789063,
+                7235.35986328125
+            ],
+            "ignoreHeightCheck": 0,
+            "zoneMinHeight": 0.0,
+            "zoneMaxHeight": 0.0,
+            "vertices": [],
+            "days": "",
+            "startHour": 0,
+            "endHour": 0
+        },
 ```
 
 ---
@@ -379,157 +426,344 @@ This is especially useful for larger zones, making it harder for players to simp
 
 ## Example Airdrop Zone
 ```json
-"AirdropDefaults": {
-  "type": 1,
-  "priority": 10,
-  "enableCustomMessages": 1,
-  "customTitle": "Airdrop Zone",
-  "customMessageEnter": "Entered Airdrop Zone",
-  "customMessageExit": "Exited Airdrop Zone",
-  "customIcon": "NinjinsPvPPvE/gui/airdrop.edds",
-  "notificationColor": -65281,
-  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
-  "startHour": 0,
-  "endHour": 24,
-  "zoneAlpha": 255,
-  "zoneRed": 255,
-  "zoneGreen": 0,
-  "zoneBlue": 255,
-  "forceFirstPerson": 1,
-  "radius": 100.0,
-  "drawShape": 0
-}
+    "AirdropDefaults": {
+        "zoneMinHeight": 0.0,
+        "zoneMaxHeight": 0.0,
+        "ignoreHeightCheck": 0,
+        "ZonelabelOffsetX_Meters": 0.0,
+        "ZonelabelOffsetZ_Meters": 0.0,
+        "ZoneLabelColor": -65536,
+        "type": 1,
+        "priority": 10,
+        "NoLogOut": 1,
+        "NoLogOutTeleportPos": [
+            4500.0,
+            0.0,
+            3000.0
+        ],
+        "Hide": 0,
+        "HideWhenNested": 0,
+        "DrawNoBuildShape": 0,
+        "enableCustomMessages": 1,
+        "customTitle": "Airdrop Zone",
+        "customMessageEnter": "Entered Airdrop Zone",
+        "customMessageExit": "Exited Airdrop Zone",
+        "customIcon": "NinjinsPvPPvE/gui/airdrop.edds",
+        "notificationColor": -65281,
+        "dayConfigs": [
+            {
+                "dayName": "Monday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Tuesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Wednesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Thursday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Friday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Saturday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Sunday",
+                "startHour": 0,
+                "endHour": 24
+            }
+        ],
+        "zoneAlpha": 255,
+        "zoneRed": 255,
+        "zoneGreen": 0,
+        "zoneBlue": 255,
+        "forceFirstPerson": 1,
+        "radius": 100.0,
+        "offsetMinMultiplier": 0.0,
+        "offsetMaxMultiplier": 0.0,
+        "EnableExpansion3DMarker": 0,
+        "OnlyAllowExpansion2DMarker": 0,
+        "ExpansionMarkerName": "Airdrop Zone",
+        "Expansion3DIcon": "Airdrop",
+        "drawShape": 1,
+        "drawStrikeZone": 0,
+        "UsesDisallowedVehicles": 0,
+        "days": "",
+        "startHour": 0,
+        "endHour": 0
+    }
 ```
 
 ---
 
 ## Example Mi8 Wreck Zone
 ```json
-"VanillaMi8Wreck": {
-  "type": 1,
-  "priority": 10,
-  "enableCustomMessages": 1,
-  "customTitle": "Mi8 Crash Zone",
-  "customMessageEnter": "You entered the Mi8 crash zone!",
-  "customMessageExit": "You exited the Mi8 crash zone!",
-  "customIcon": "NinjinsPvPPvE/gui/helicopter.edds",
-  "notificationColor": -65536,
-  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
-  "startHour": 0,
-  "endHour": 24,
-  "zoneAlpha": 255,
-  "zoneRed": 255,
-  "zoneGreen": 0,
-  "zoneBlue": 0,
-  "forceFirstPerson": 1,
-  "radius": 100.0,
-  "drawShape": 1
-}
+    "VanillaMi8Wreck": {
+        "zoneMinHeight": 0.0,
+        "zoneMaxHeight": 0.0,
+        "ignoreHeightCheck": 0,
+        "ZonelabelOffsetX_Meters": 0.0,
+        "ZonelabelOffsetZ_Meters": 0.0,
+        "ZoneLabelColor": -65536,
+        "type": 1,
+        "priority": 10,
+        "NoLogOut": 1,
+        "NoLogOutTeleportPos": [
+            4500.0,
+            0.0,
+            3000.0
+        ],
+        "Hide": 0,
+        "HideWhenNested": 0,
+        "DrawNoBuildShape": 0,
+        "enableCustomMessages": 1,
+        "customTitle": "Mi8 Crash Zone",
+        "customMessageEnter": "You entered the Mi8 crash zone!",
+        "customMessageExit": "You exited the Mi8 crash zone!",
+        "customIcon": "NinjinsPvPPvE/gui/helicopter.edds",
+        "notificationColor": -65536,
+        "dayConfigs": [
+            {
+                "dayName": "Monday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Tuesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Wednesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Thursday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Friday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Saturday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Sunday",
+                "startHour": 0,
+                "endHour": 24
+            }
+        ],
+        "zoneAlpha": 255,
+        "zoneRed": 255,
+        "zoneGreen": 0,
+        "zoneBlue": 0,
+        "forceFirstPerson": 1,
+        "radius": 100.0,
+        "offsetMinMultiplier": 0.0,
+        "offsetMaxMultiplier": 0.0,
+        "EnableExpansion3DMarker": 0,
+        "OnlyAllowExpansion2DMarker": 0,
+        "ExpansionMarkerName": "Mi8 Zone",
+        "Expansion3DIcon": "Helicopter",
+        "drawShape": 1,
+        "drawStrikeZone": 0,
+        "UsesDisallowedVehicles": 0,
+        "days": "",
+        "startHour": 0,
+        "endHour": 0
+    }
 ```
 
 ---
 
 ## Example UH1Y Wreck Zone
 ```json
-"VanillaUH1YWreck": {
-  "type": 1,
-  "priority": 10,
-  "enableCustomMessages": 1,
-  "customTitle": "UH1Y Crash Zone",
-  "customMessageEnter": "You entered the UH1Y crash zone!",
-  "customMessageExit": "You exited the UH1Y crash zone!",
-  "customIcon": "NinjinsPvPPvE/gui/helicopter.edds",
-  "notificationColor": -16711936,
-  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
-  "startHour": 0,
-  "endHour": 24,
-  "zoneAlpha": 255,
-  "zoneRed": 0,
-  "zoneGreen": 255,
-  "zoneBlue": 0,
-  "forceFirstPerson": 1,
-  "radius": 100.0,
-  "drawShape": 1
-}
-```
-
----
-
-## Example AI Dynamic Mission Zone
-```json
-"AIDynamicMission": {
-  "type": 1,
-  "priority": 10,
-  "enableCustomMessages": 1,
-  "customTitle": "AI Dynamic Mission Zone",
-  "customMessageEnter": "You entered an AI PvP mission zone!",
-  "customMessageExit": "You exited the AI PvP mission zone!",
-  "customIcon": "NinjinsPvPPvE/gui/guns.edds",
-  "notificationColor": -16737793,
-  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
-  "startHour": 0,
-  "endHour": 24,
-  "zoneAlpha": 255,
-  "zoneRed": 255,
-  "zoneGreen": 128,
-  "zoneBlue": 0,
-  "forceFirstPerson": 1,
-  "radius": 150.0,
-  "drawShape": 1
-}
-```
-
----
-
-## Example KOTH Event Zone
-```json
-"KOTHZoneDefaults": {
-  "type": 1,
-  "priority": 10,
-  "enableCustomMessages": 1,
-  "customTitle": "King of the Hill",
-  "customMessageEnter": "You've entered a King of the Hill!",
-  "customMessageExit": "You've left the King of the Hill!",
-  "customIcon": "NinjinsPvPPvE/gui/pvpman.edds",
-  "notificationColor": -3407668,
-  "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
-  "startHour": 0,
-  "endHour": 24,
-  "zoneAlpha": 255,
-  "zoneRed": 255,
-  "zoneGreen": 50,
-  "zoneBlue": 50,
-  "forceFirstPerson": 0,
-  "radius": 100.0,
-  "drawShape": 1
-}
-```
-
-## Example Dynamic Contaminated Area (Vanilla Event)
-```json
-    "ContaminatedZoneDefaults": {
-        "type": 2,
-        "priority": 10,
+    "VanillaUH1YWreck": {
+        "zoneMinHeight": 0.0,
+        "zoneMaxHeight": 0.0,
+        "ignoreHeightCheck": 0,
+        "ZonelabelOffsetX_Meters": 0.0,
+        "ZonelabelOffsetZ_Meters": 0.0,
+        "ZoneLabelColor": -65536,
+        "type": 1,
+        "priority": 15,
+        "NoLogOut": 1,
+        "NoLogOutTeleportPos": [
+            4500.0,
+            0.0,
+            3000.0
+        ],
+        "Hide": 0,
+        "HideWhenNested": 0,
+        "DrawNoBuildShape": 0,
         "enableCustomMessages": 1,
-        "customTitle": "Contaminated Zone",
-        "customMessageEnter": "You have entered a contaminated zone!",
-        "customMessageExit": "You have exited the contaminated zone!",
-        "customIcon": "NinjinsPvPPvE/gui/toxic.edds",
-        "notificationColor": -12517568,
-        "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
-        "startHour": 0,
-        "endHour": 24,
+        "customTitle": "UH1Y Crash Zone",
+        "customMessageEnter": "You entered the UH1Y crash zone!",
+        "customMessageExit": "You exited the UH1Y crash zone!",
+        "customIcon": "NinjinsPvPPvE/gui/helicopter.edds",
+        "notificationColor": -16711936,
+        "dayConfigs": [
+            {
+                "dayName": "Monday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Tuesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Wednesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Thursday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Friday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Saturday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Sunday",
+                "startHour": 0,
+                "endHour": 24
+            }
+        ],
         "zoneAlpha": 255,
-        "zoneRed": 255,
-        "zoneGreen": 0,
+        "zoneRed": 0,
+        "zoneGreen": 255,
         "zoneBlue": 0,
         "forceFirstPerson": 1,
-        "radius": 120.0, 
-        "drawShape": 1
+        "radius": 100.0,
+        "offsetMinMultiplier": 0.0,
+        "offsetMaxMultiplier": 0.0,
+        "EnableExpansion3DMarker": 0,
+        "OnlyAllowExpansion2DMarker": 0,
+        "ExpansionMarkerName": "UH1Y Zone",
+        "Expansion3DIcon": "Helicopter",
+        "drawShape": 1,
+        "drawStrikeZone": 0,
+        "UsesDisallowedVehicles": 0,
+        "days": "",
+        "startHour": 0,
+        "endHour": 0
     }
 ```
 
-### "radius": 120.0, 
-THIS CANNOT BE CHANGED IT TAKES VANILLA RADIUS OF CONTAMINATED AREA CREATION
-
 ---
+
+
+
+## Example Dynamic Contaminated Area (Vanilla Event)
+```json
+     "ContaminatedZoneDefaults": {
+        "zoneMinHeight": 0.0,
+        "zoneMaxHeight": 0.0,
+        "ignoreHeightCheck": 0,
+        "ZonelabelOffsetX_Meters": 0.0,
+        "ZonelabelOffsetZ_Meters": 0.0,
+        "ZoneLabelColor": -65536,
+        "type": 1,
+        "priority": 10,
+        "NoLogOut": 1,
+        "NoLogOutTeleportPos": [
+            4500.0,
+            0.0,
+            3000.0
+        ],
+        "Hide": 0,
+        "HideWhenNested": 0,
+        "DrawNoBuildShape": 0,
+        "enableCustomMessages": 1,
+        "customTitle": "Contaminated Zone",
+        "customMessageEnter": "You have entered a contaminated PvP zone!",
+        "customMessageExit": "You have exited the contaminated PvP zone!",
+        "customIcon": "NinjinsPvPPvE/gui/gas.edds",
+        "notificationColor": -12517568,
+        "dayConfigs": [
+            {
+                "dayName": "Monday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Tuesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Wednesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Thursday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Friday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Saturday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Sunday",
+                "startHour": 0,
+                "endHour": 24
+            }
+        ],
+        "zoneAlpha": 255,
+        "zoneRed": 64,
+        "zoneGreen": 255,
+        "zoneBlue": 64,
+        "forceFirstPerson": 1,
+        "radius": 120.0,
+        "offsetMinMultiplier": 0.0,
+        "offsetMaxMultiplier": 0.0,
+        "EnableExpansion3DMarker": 0,
+        "OnlyAllowExpansion2DMarker": 0,
+        "ExpansionMarkerName": "Contaminated Area",
+        "Expansion3DIcon": "Gas Mask",
+        "drawShape": 1,
+        "drawStrikeZone": 0,
+        "UsesDisallowedVehicles": 0,
+        "days": "",
+        "startHour": 0,
+        "endHour": 0
+    }
+```
