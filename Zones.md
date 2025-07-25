@@ -399,9 +399,9 @@ This is especially useful for larger zones, making it harder for players to simp
             "priority": 10,
             "NoLogOut": 1,
             "NoLogOutTeleportPos": [
-                4226.0400390625,
-                338.43499755859377,
-                11067.400390625
+                0.0,
+                0.0,
+                0.0
             ],
             "Hide": 0,
             "HideWhenNested": 0,
