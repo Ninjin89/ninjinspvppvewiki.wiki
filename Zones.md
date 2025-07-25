@@ -465,9 +465,9 @@ This is especially useful for larger zones, making it harder for players to simp
             "ExpansionMarkerName": "DefaultZone",
             "Expansion3DIcon": "Ambush",
             "center": [
-                11859.400390625,
-                140.0,
-                12538.400390625
+                0.0,
+                0.0,
+                0.0
             ],
             "ignoreHeightCheck": 0,
             "zoneMinHeight": 0.0,
