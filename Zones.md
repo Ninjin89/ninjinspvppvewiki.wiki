@@ -264,20 +264,6 @@ Teleport position for players logging out inside this zone.
 ```json
         "offsetMinMultiplier": 0.4,
 ```
-
-These settings randomize the spawn location within a zone based on its radius, using percentages (where 1.0 means 100%).
-
-For example, if a zone has a radius of 200 meters:
-
-    200 × 0.4 = 80 meters
-
-    200 × 0.9 = 180 meters
-
-This means the center position of the zone will be randomly placed between 80 meters and 180 meters away from the item, wreck, event, or airdrop that spawned, closer to the edges of the zone rather than directly in the center.
-
-This is especially useful for larger zones, making it harder for players to simply run straight to the middle to find the objective. Instead, they'll need to search around a bit more.
-
-
 ---
 
 ### `offsetMaxMultiplier`
@@ -299,6 +285,8 @@ For example, if a zone has a radius of 200 meters:
 This means the center position of the zone will be randomly placed between 80 meters and 180 meters away from the item, wreck, event, or airdrop that spawned, closer to the edges of the zone rather than directly in the center.
 
 This is especially useful for larger zones, making it harder for players to simply run straight to the middle to find the objective. Instead, they'll need to search around a bit more.
+
+`offsetMinMultiplier` should never be above `offsetMaxMultiplier`
 
 
 ---
