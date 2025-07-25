@@ -389,37 +389,99 @@ This is especially useful for larger zones, making it harder for players to simp
 
 ## Example Polygon Zone
 ```json
-{
-  "name": "VisualPolygon1",
-  "displayName": "Polygon Area",
-  "type": 2,
-  "priority": 1,
-  "enableCustomMessages": 1,
-  "customTitle": "Visual Area",
-  "customMessageEnter": "Entered Visual Area",
-  "customMessageExit": "Left Visual Area",
-  "customIcon": "NinjinsPvPPvE/gui/alarm.edds",
-  "notificationColor": -65536,
-  "days": "Monday Tuesday Wednesday",
-  "startHour": 0,
-  "endHour": 24,
-  "zoneAlpha": 255,
-  "zoneRed": 255,
-  "zoneGreen": 255,
-  "zoneBlue": 0,
-  "forceFirstPerson": 0,
-  "UsesDisallowedVehicles": 0,
-  "shape": 1,
-  "drawShape": 1,
-  "radius": 0.0,
-  "center": [0.0, 0.0, 0.0],
-  "vertices": [
-    [4000.0, 0.0, 4000.0],
-    [4200.0, 0.0, 4000.0],
-    [4200.0, 0.0, 4200.0],
-    [4000.0, 0.0, 4200.0]
-  ]
-}
+        {
+            "name": "[PVP] - VisualPolygon1",
+            "displayName": " ",
+            "ZonelabelOffsetX_Meters": 0.0,
+            "ZonelabelOffsetZ_Meters": 0.0,
+            "ZoneLabelColor": -65536,
+            "type": 1,
+            "priority": 10,
+            "NoLogOut": 1,
+            "NoLogOutTeleportPos": [
+                4226.0400390625,
+                338.43499755859377,
+                11067.400390625
+            ],
+            "Hide": 0,
+            "HideWhenNested": 0,
+            "enableCustomMessages": 1,
+            "customTitle": "[PVP] - VisualPolygon1 Zone!",
+            "customMessageEnter": "This Zone is a No-Vehicle Zone!",
+            "customMessageExit": "You exited the Zone!",
+            "customIcon": "NinjinsPvPPvE/gui/guns.edds",
+            "notificationColor": -16711936,
+            "dayConfigs": [
+                {
+                    "dayName": "Monday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Tuesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Wednesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Thursday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Friday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Saturday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Sunday",
+                    "startHour": 0,
+                    "endHour": 24
+                }
+            ],
+            "zoneAlpha": 255,
+            "zoneRed": 255,
+            "zoneGreen": 0,
+            "zoneBlue": 0,
+            "forceFirstPerson": 1,
+            "UsesDisallowedVehicles": 0,
+            "shape": 1,
+            "drawShape": 1,
+            "drawStrikeZone": 0,
+            "radius": 0.0,
+            "noBuildRadius": 0.0,
+            "DrawNoBuildShape": 1,
+            "EnableExpansion3DMarker": 0,
+            "OnlyAllowExpansion2DMarker": 0,
+            "ExpansionMarkerName": "DefaultZone",
+            "Expansion3DIcon": "Ambush",
+            "center": [
+                11859.400390625,
+                140.0,
+                12538.400390625
+            ],
+            "ignoreHeightCheck": 0,
+            "zoneMinHeight": 0.0,
+            "zoneMaxHeight": 0.0,
+            "vertices": [
+                [4000.0, 0.0, 4000.0],
+                [4200.0, 0.0, 4000.0],
+                [4200.0, 0.0, 4200.0],
+                [4000.0, 0.0, 4200.0]
+            ],
+            "days": "",
+            "startHour": 0,
+            "endHour": 0
+        }
 ```
 
 ---
