@@ -10,7 +10,8 @@ This issue is due to incorrect default settings in the initial release of my mod
 
 This will be fixed as soon as i can.
 
-Here is a copy & paste ready example of a PvP type ZOne for FlagZones:
+Here is a copy & paste ready example of a PvP type Zone for FlagZones: (just copy paste it over the current settings): 
+https://github.com/Ninjin89/ninjinspvppvewiki/wiki/FAQ#no-logout-for-flagzonedefaults
 
 ```json
   "FlagZoneDefaults": {
