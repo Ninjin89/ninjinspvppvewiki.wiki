@@ -10,6 +10,91 @@ This issue is due to incorrect default settings in the initial release of my mod
 
 This will be fixed as soon as i can.
 
+Here is a copy & paste ready example of a PvP type ZOne for FlagZones:
+
+```json
+  "FlagZoneDefaults": {
+        "zoneMinHeight": 0.0,
+        "zoneMaxHeight": 0.0,
+        "ignoreHeightCheck": 0,
+        "ZonelabelOffsetX_Meters": 0.0,
+        "ZonelabelOffsetZ_Meters": 0.0,
+        "ZoneLabelColor": -65536,
+        "type": 1,
+        "priority": 10,
+        "NoLogOut": 0,
+        "NoLogOutTeleportPos": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "Hide": 1,
+        "HideWhenNested": 0,
+        "DrawNoBuildShape": 0,
+        "enableCustomMessages": 0,
+        "customTitle": "Territory Flag Zone",
+        "customMessageEnter": "You have entered a territory flag PvP zone!",
+        "customMessageExit": "You have left the territory flag PvP zone!",
+        "customIcon": "alarm",
+        "notificationColor": -23296,
+        "dayConfigs": [
+            {
+                "dayName": "Monday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Tuesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Wednesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Thursday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Friday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Saturday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Sunday",
+                "startHour": 0,
+                "endHour": 24
+            }
+        ],
+        "zoneAlpha": 255,
+        "zoneRed": 255,
+        "zoneGreen": 165,
+        "zoneBlue": 0,
+        "forceFirstPerson": 1,
+        "radius": 100.0,
+        "offsetMinMultiplier": 0.0,
+        "offsetMaxMultiplier": 0.0,
+        "EnableExpansion3DMarker": 0,
+        "OnlyAllowExpansion2DMarker": 0,
+        "ExpansionMarkerName": "Territory Flag Zone",
+        "Expansion3DIcon": "Flag",
+        "drawShape": 1,
+        "drawStrikeZone": 0,
+        "UsesDisallowedVehicles": 0,
+        "days": "",
+        "startHour": 0,
+        "endHour": 0
+    }    
+```
+
 ## Hide Zone Labels (Force Invisible)
 
 To hide labels regardless of client settings, set the following in your zone configuration:
