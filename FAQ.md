@@ -2,7 +2,7 @@
 
 **Important Notice for First-Time Users or Reinstallations of My Mod:**
 
-Please ensure that the `NoLogOut` setting in `Zones.json` is set to 0 for `FlagzoneDefaults`!
+Please ensure that the `NoLogOut` setting in `Zones.json` is set to `1` for `FlagzoneDefaults`!
 Otherwise, players who log out inside a base may be teleported to a different location upon logging back in.
 Note: This change requires either a server restart or raising/lowering the flag again to take effect.
 
