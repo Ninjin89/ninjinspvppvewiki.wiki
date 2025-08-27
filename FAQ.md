@@ -8,6 +8,8 @@ Note: This change requires either a server restart or raising/lowering the flag 
 
 This issue is due to incorrect default settings in the initial release of my mod, I had `NoLogOut` enabled for testing purposes and forgot to disable it before release. Apologies for the inconvenience!
 
+This will be fixed as soon as i can.
+
 ## Hide Zone Labels (Force Invisible)
 
 To hide labels regardless of client settings, set the following in your zone configuration:
