@@ -1,3 +1,13 @@
+## No-Logout for FlagZoneDefaults
+
+**Important Notice for First-Time Users or Reinstallations of My Mod:**
+
+Please ensure that the `NoLogOut` setting in `Zones.json` is set to 0 for `FlagzoneDefaults`!
+Otherwise, players who log out inside a base may be teleported to a different location upon logging back in.
+Note: This change requires either a server restart or raising/lowering the flag again to take effect.
+
+This issue is due to incorrect default settings in the initial release of my mod, I had `NoLogOut` enabled for testing purposes and forgot to disable it before release. Apologies for the inconvenience!
+
 ## Hide Zone Labels (Force Invisible)
 
 To hide labels regardless of client settings, set the following in your zone configuration:
