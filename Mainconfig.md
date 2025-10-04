@@ -1,821 +1,1905 @@
-# Main Config (MainConfig.json)
+# MainConfig Settings Documentation
 
-### _**CAN BE OUTDATED SOMETIMES**_
+This document provides comprehensive documentation for all configuration settings available in the MainConfig.c file with JSON examples.
+Maybe can be outdated sometimes!
 
+## General Settings
 
-### `DisableAiZoneScanning`
-**Type:** `Boolean (0 or 1)`  
-Disables AI Zone scanning. *(This is a beta setting and currently does nothing except setting PvP/PvE/Raid/SZ state to AI)*
-
----
-
-### `DisableRaidingDialogActionOnFlagPole`
-**Type:** `Boolean (0 or 1)`  
-Enables or disables the action menu on flagpoles for adding players as raiding members.
-
----
-
-### `AllowAnyPlayerInRaidZone`
-**Type:** `Boolean (0 or 1)`  
-Allows access to Raid Zones for all players without any penalty.
-
----
-
-### `DisableFallDamage`
-**Type:** `Boolean (0 or 1)`  
-Enables or disables fall damage globally.
-
----
-
-### `DisableActionBlockForAdmins`
-**Type:** `Boolean (0 or 1)`  
-- `1`: Admins are exempt from action blocking rules (e.g. PvP/PvE/SafeZone restrictions).  
-- `0`: Admins follow the same action blocking as players.
-
----
-
-### `AllowSameZoneTypeEnterNotifications`
-**Type:** `Boolean (0 or 1)`  
-Allows or denies notifications when entering a zone of the same type as the one already occupied.
-
----
-
-### `EnableTKKOTHZoneCreation`
-**Type:** `Boolean (0 or 1)`  
-Enables or disables Three Kings King of the Hill dynamic zone creation.
-
----
-
-### `EnableAFKKick`
-**Type:** `Boolean (0 or 1)`  
-Enables or disables the AFK kick system.
-
----
-
-### `AFKKickTimeout`
+### `StartingDayOfTheWeek`
 **Type:** `Integer`  
-Duration in seconds before a fully AFK player is automatically kicked.
+**Default:** `0`  
+Sets the starting day of the week for the server.
+
+- `0` = Monday
+- `1` = Sunday
+
+```json
+"StartingDayOfTheWeek": 0
+```
 
 ---
 
-### `LockpickingZoneRadius`
+### `AdminCanSeeAllInactiveZones`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Allows administrators to see all inactive zones on the map.
+
+- `0` = Disabled (admins cannot see inactive zones)
+- `1` = Enabled (admins can see all inactive zones)
+
+```json
+"AdminCanSeeAllInactiveZones": 0
+```
+
+---
+
+### `EnablePvPEverywhere`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Enables PvP mode globally across the entire map when active.
+
+- `0` = Disabled (PvP only in designated zones)
+- `1` = Enabled (PvP everywhere on the map)
+
+```json
+"EnablePvPEverywhere": 0
+```
+
+---
+
+### `EnablePvEEverywhere`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Enables PvE mode globally across the entire map when active.
+
+- `0` = Disabled (PvE only in designated zones)
+- `1` = Enabled (PvE everywhere on the map)
+
+```json
+"EnablePvEEverywhere": 1
+```
+
+---
+
+### `GlobalPvPZoneDays`
+**Type:** `Array of DayConfig`  
+**Default:** All days 0-24 hours  
+Defines the time schedule for global PvP zones for each day of the week.
+
+```json
+"GlobalPvPZoneDays": [
+    {
+        "dayName": "Monday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Tuesday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Wednesday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Thursday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Friday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Saturday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Sunday",
+        "startHour": 0,
+        "endHour": 24
+    }
+]
+```
+
+---
+
+### `GlobalPvEZoneDays`
+**Type:** `Array of DayConfig`  
+**Default:** All days 0-24 hours  
+Defines the time schedule for global PvE zones for each day of the week.
+
+```json
+"GlobalPvEZoneDays": [
+    {
+        "dayName": "Monday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Tuesday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Wednesday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Thursday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Friday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Saturday",
+        "startHour": 0,
+        "endHour": 24
+    },
+    {
+        "dayName": "Sunday",
+        "startHour": 0,
+        "endHour": 24
+    }
+]
+```
+
+---
+
+## Visual and UI Settings
+
+### `StrikeLineSpacingMeters`
 **Type:** `Float`  
-Defines the radius (in meters) of the lockpicking zone when triggered.
+**Default:** `20.0`  
+Controls the spacing between strike lines on the map in meters.
 
----
-
-### `LB_ATMRobberyEnableZoneCreation`
-**Type:** `Boolean (0 or 1)`  
-Enables or disables automatic zone creation during LB Masters ATM robbery.
-
----
-
-### `LB_ATMRobberyOnlyInPvP`
-**Type:** `Boolean (0 or 1)`  
-Restricts LB Master ATM robbery to PvP zones only.
+```json
+"StrikeLineSpacingMeters": 20.0
+```
 
 ---
 
 ### `StrikeLineTransparency`
-**Type:** `Float (0.0 - 1.0)`  
-Controls the transparency level of strike zone lines.
+**Type:** `Float`  
+**Default:** `0.3`  
+Sets the transparency level for strike lines on the map.
+
+```json
+"StrikeLineTransparency": 0.30000001192092898
+```
 
 ---
 
-### `AlwaysAllowEnviroDmg`
+### `DrawNamesOnZones`
 **Type:** `Boolean (0 or 1)`  
-Always allows environmental vehicle damage, regardless of PvE/PvP/Raid/SZ settings.  
-> **Requires:** Ninjins Vehicle Mod
+**Default:** `1`  
+Enables drawing zone names on the map.
 
----
-
-### `ExpansionReputationPenealtyPveEsPvE`
-**Type:** `Integer`  
-Amount of reputation penalty when a PvE player damages another PvE player.
-
----
-
-### `EnableExpansionReputationPenaltyPvEvsPvE`
-**Type:** `Boolean (0 or 1)`  
-Enables or disables the PvE vs PvE reputation penalty system.
-
----
-
-### `DisableActionBlockForAdminsValue`
-**Type:** `Boolean (0 or 1)`  
-- `1`: Admins bypass action blocks (e.g., in SZ, PvP, PvE, Raid).  
-- `0`: Admins are affected like regular players.
-
----
-
-### `EVRStormSZNoShock`
-**Type:** `Boolean (0 or 1)`  
-Disables shock damage from EVR Storms for players in SafeZone state.  
-> *Namalsk only*
-
----
-
-### `EnableCfToolsLogs`
-**Type:** `Boolean (0 or 1)`  
-Logs zone enter/exit events to CfTools logs.
+```json
+"DrawNamesOnZones": 1
+```
 
 ---
 
 ### `LB_AdminMapZones`
 **Type:** `Boolean (0 or 1)`  
-Draws zone shapes on the LB Masters Admin Tool Map.
+**Default:** `1`  
+Enables zone display on admin map (LootBox integration).
+
+- `0` = Disabled
+- `1` = Enabled
+
+**Mod Required:** [Admin Tools](https://lbmaster.de/product.php?id=41)
+
+```json
+"LB_AdminMapZones": 1
+```
+
+---
+
+### `LB_DrawMiniMapZones`
+**Type:** `Integer`  
+**Default:** `0`  
+Controls mini-map zone drawing (LootBox integration).
+
+- `0` = Disabled
+- `1` = Enabled
+
+**Mod Required:** [Advanced Groups](https://lbmaster.de/product.php?id=4)
+
+```json
+"LB_DrawMiniMapZones": 0
+```
+
+---
+
+### `LB_MiniMapDrawNames`
+**Type:** `Integer`  
+**Default:** `0`  
+Controls mini-map zone name drawing (LootBox integration).
+
+- `0` = Disabled
+- `1` = Enabled
+
+**Mod Required:** [Advanced Groups](https://lbmaster.de/product.php?id=4)
+
+```json
+"LB_MiniMapDrawNames": 0
+```
+
+**Mod Required:** [Community-Online-Tools](https://steamcommunity.com/sharedfiles/filedetails/?id=1564026768)
+
+---
+
+### `DrawZonesOnCOT`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Enables zone drawing on Community Online Tools map.
+
+- `0` = Disabled
+- `1` = Enabled
+
+```json
+"DrawZonesOnCOT": 1
+```
+
+**Mod Required:** [Community-Online-Tools](https://steamcommunity.com/sharedfiles/filedetails/?id=1564026768)
+
+---
+
+### `DrawCOTAdminZoneLabels`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables zone labels on Community Online Tools admin map.
+
+```json
+"DrawCOTAdminZoneLabels": 1
+```
+
+**Mod Required:** [Community-Online-Tools](https://steamcommunity.com/sharedfiles/filedetails/?id=1564026768)
+
+---
+
+### `DrawZonesOnVPPAdmin`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Enables zone drawing on VPP Admin map.
+
+- `0` = Disabled
+- `1` = Enabled
+
+```json
+"DrawZonesOnVPPAdmin": 1
+```
+
+**Mod Required:** [VPPAdminTools](https://steamcommunity.com/sharedfiles/filedetails/?id=1828439124)
+
+---
+
+### `DrawVPPAdminZoneLabels`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Enables zone labels on VPP Admin map.
+
+- `0` = Disabled
+- `1` = Enabled
+
+```json
+"DrawVPPAdminZoneLabels": 1
+```
+
+**Mod Required:** [VPPAdminTools](https://steamcommunity.com/sharedfiles/filedetails/?id=1828439124)
+
+---
+
+### `CircleDrawingWidth`
+**Type:** `Integer`  
+**Default:** `2`  
+Sets the width of circles drawn for zones.
+
+```json
+"CircleDrawingWidth": 2
+```
+
+---
+
+### `drawStrikeLinesForNB`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Enables strike lines for no-build zones.
+
+- `0` = Disabled
+- `1` = Enabled
+
+```json
+"drawStrikeLinesForNB": 0
+```
+
+---
+
+### `DrawNoBuildRadius`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Enables drawing of no-build zone radius.
+
+- `0` = Disabled
+- `1` = Enabled
+
+```json
+"DrawNoBuildRadius": 1
+```
+
+---
+
+### `noBuildZoneColor`
+**Type:** `Integer`  
+**Default:** `-16711936`  
+Sets the color for no-build zones (ARGB format).
+
+**Color Format:** ARGB (Alpha, Red, Green, Blue)  
+**Default Color:** `-16711936` = Bright Green  
+**Color Calculator:** https://argb-int-calculator.netlify.app/
+
+- `0` = Disabled
+- `1` = Enabled
+
+```json
+"noBuildZoneColor": -16711936
+```
+
+---
+
+## AI and Zone Behavior
+
+### `DisableAiZoneScanning`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Disables AI Zone scanning. *(This is a beta setting and currently does nothing except setting PvP/PvE/Raid/SZ state to AI)*
+
+- `0` = AI Zone scanning enabled
+- `1` = AI Zone scanning disabled
+
+**Note:** This is a beta feature and currently only affects AI zone state assignment.
+
+```json
+"DisableAiZoneScanning": 1
+```
+
+---
+
+### `KillZombiesInSafeZone`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Automatically kills zombies that enter safe zones.
+
+```json
+"KillZombiesInSafeZone": 1
+```
+
+---
+
+### `KillAnimalsInSafeZone`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Automatically kills animals that enter safe zones.
+
+```json
+"KillAnimalsInSafeZone": 1
+```
+
+---
+
+### `DeleteItemsInSafeZone`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Automatically deletes items that enter safe zones.
+
+```json
+"DeleteItemsInSafeZone": 1
+```
+
+---
+
+### `SZItemCleanUpInterval`
+**Type:** `Float`  
+**Default:** `10.0`  
+Interval in seconds for safe zone item cleanup.
+
+```json
+"SZItemCleanUpInterval": 10.0
+```
+
+---
+
+### `ZombieandAnimalSZKillScanInterval`
+**Type:** `Float`  
+**Default:** `1.0`  
+Interval in seconds for scanning and killing zombies/animals in safe zones.
+
+```json
+"ZombieandAnimalSZKillScanInterval": 1.0
+```
+
+---
+
+## Camera and View Settings
+
+### `ThirdPersonOnlyDriver`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Restricts third-person view to vehicle drivers only.
+
+```json
+"ThirdPersonOnlyDriver": 1
+```
+
+---
+
+### `ForceFirstPersonGlobalPvP`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Forces first-person view in global PvP zones.
+
+```json
+"ForceFirstPersonGlobalPvP": 1
+```
+
+---
+
+### `ForceFirstPersonGlobalPvE`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Forces first-person view in global PvE zones.
+
+```json
+"ForceFirstPersonGlobalPvE": 0
+```
+
+---
+
+## Damage and Combat Settings
+
+### `EnableReflectDamage`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables damage reflection mechanics.
+
+```json
+"EnableReflectDamage": 1
+```
+
+---
+
+### `DisableFallDamage`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables fall damage globally.
+
+```json
+"DisableFallDamage": 0
+```
+
+---
+
+### `DisableFallDamageSZ`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables fall damage in safe zones.
+
+```json
+"DisableFallDamageSZ": 0
+```
+
+---
+
+### `DisableFallDamagePvE`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables fall damage in PvE zones.
+
+```json
+"DisableFallDamagePvE": 0
+```
+
+---
+
+### `DisableArmExplosivePvE`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables arming explosives in PvE zones.
+
+```json
+"DisableArmExplosivePvE": 0
+```
+
+---
+
+### `BlockChemGasGrenadeOutsidePvP`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Blocks chemical gas grenades outside PvP zones.
+
+```json
+"BlockChemGasGrenadeOutsidePvP": 1
+```
+
+---
+
+## Exit Countdowns and Timers
+
+### `PvPExitCountdown`
+**Type:** `Float`  
+**Default:** `10.0`  
+Countdown time in seconds when exiting PvP zones.
+
+```json
+"PvPExitCountdown": 10.0
+```
+
+---
+
+### `RaidExitCountdown`
+**Type:** `Float`  
+**Default:** `10.0`  
+Countdown time in seconds when exiting raid zones.
+
+```json
+"RaidExitCountdown": 10.0
+```
 
 ---
 
 ### `PvEExitCountdown`
 **Type:** `Float`  
-The duration (in seconds) a player keeps their PvE status after leaving a PvE zone.  
-> Helps prevent zone edge PvE camping exploits.
+**Default:** `10.0`  
+Countdown time in seconds when exiting PvE zones.
 
-
-## `StartingDayOfTheWeek`
-**Type:** `Integer`
-
-- `0` = Monday
-- `1` = Sunday
-
-Used to determine the start of a week for internal time calculations.
-
----
-
-## `EnableReflectDamage`
-**Type:** `Boolean (0 or 1)`
-
-When enabled, players who try to damage others in protected zones will reflect the damage back to themselves.
-
-This is player **STATUS** driven and **NOT** zone driven.
-
-Only counts for PvE to PvE player states. Means if Player A has PvE state and Player B also = reflect damage.
-
-PvP to PvE state, there is no reflect damage for the PvP stated player because this could be exploited by zone-edge trolling.
-
-PvE to PvP > will cause reflect damage.
-
----
-
-## `DrawNamesOnZones`
-**Type:** `Boolean (0 or 1)`
-
-If enabled, the name of each zone will be shown on the player map.
-
----
-
-## `DrawZonesOnVPPAdmin`, `DrawZonesOnCOT`
-**Type:** `Boolean (0 or 1)`
-
-Enable/disable drawing of zones on the VPP or CoT Admin map.
-
----
-
-## `DrawVPPAdminZoneLabels`, `DrawCOTAdminZoneLabels`
-**Type:** `Boolean (0 or 1)`
-
-Enable/disable zone labels on VPP or CoT Admin maps.
-
----
-
-## `LB_DrawMiniMapZones`, `LB_MiniMapDrawNames`
-**Type:** `Boolean (0 or 1)`
-
-Enable/disable zone shapes or labels on the LB Master MiniMap.
-
----
-
-## `FallDamage`
-**Type:** `Boolean (0 or 1)`
-
-Enables or disables fall damage globally.
-
----
-
-## `DisableArmExplosivePvE`
-**Type:** `Boolean (0 or 1)`
-
-Disables actions related to arming/disarming explosives in PvE.
-
----
-
-## `PvPtoPvEBlockedNotification`
-**Type:** `Boolean (0 or 1)`
-
-Show a 10-second warning when a PvP player attacks a PvE player. Can repeat every 30 seconds.
-
----
-
-## `SafeZoneExitCountdown`, `PvPExitCountdown`, `RaidExitCountdown`
-**Type:** `Float`
-
-Set time (in seconds) required to exit each zone type.
-
----
-
-## `KillZombiesInSafeZone`
-**Type:** `Boolean (0 or 1)`
-
-Automatically kills zombies inside SafeZones.
-
----
-
-## `ZombieSZKillScanInterval`
-**Type:** `Float`
-
-Interval (in seconds) for scanning zombies in SafeZones.
-
----
-
-## `ThirdPersonOnlyDriver`
-**Type:** `Boolean (0 or 1)`
-
-When set to `1`, drivers are allowed to use third-person view.
-
----
-
-## `EnablePvPEverywhere` / `EnablePvEEverywhere`
-**Type:** `Boolean (0 or 1)`
-
-Globally enables PvP or PvE. Zones override this setting.
-
----
-
-
-## `GlobalPvEZoneDays`: Activate Global PvE only on specific Days.
 ```json
-        "GlobalPvEZoneDays": [
-        {
-            "dayName": "Monday",
-            "startHour": 0,
-            "endHour": 24
-        },
-        {
-            "dayName": "Tuesday",
-            "startHour": 12,
-            "endHour": 24
-        },
-        {
-            "dayName": "Wednesday",
-            "startHour": 12,
-            "endHour": 24
-        },
-        {
-            "dayName": "Thursday",
-            "startHour": 0,
-            "endHour": 24
-        },
-        {
-            "dayName": "Friday",
-            "startHour": 0,
-            "endHour": 24
-        },
-        {
-            "dayName": "Saturday",
-            "startHour": 0,
-            "endHour": 24
-        },
-        {
-            "dayName": "Sunday",
-            "startHour": 0,
-            "endHour": 24
-        }
-    ],
-```
-> Make sure you have `EnablePvEEverywhere` set to 1 if you wanna use it!
-
-## `GlobalPvPZoneDays`: Activate Global PvP only on specific Days.
-```json
-       "GlobalPvPZoneDays": [
-        {
-            "dayName": "Monday",
-            "startHour": 0,
-            "endHour": 24
-        },
-                {
-            "dayName": "Tuesday",
-            "startHour": 12,
-            "endHour": 24
-        },
-        {
-            "dayName": "Wednesday",
-            "startHour": 12,
-            "endHour": 24
-        }
-    ],
-```
-> Make sure you have `EnablePvPEverywhere` set to 1 if you wanna use it!
-
-## `EnableMi8ZoneCreation`, `EnableUH1YZoneCreation`, `EnableAirdropZoneCreation`
-**Type:** `Boolean (0 or 1)`
-
-Enables or disables dynamic zone creation for their respective events.
-
----
-
-## `EnableAIMissionZoneCreation`, `EnableItemSpawnZoneCreation`, `EnableKOTHZoneCreation`
-**Type:** `Boolean (0 or 1)`
-
-Toggle support for various dynamic mission mods to generate zones.
-
----
-
-## `ForceFirstPersonGlobalPvP`, `ForceFirstPersonGlobalPvE`
-**Type:** `Boolean (0 or 1)`
-
-Forces first-person view in PvP or PvE zones globally (zone-level setting has priority).
-
----
-
-## `BlockChemGasGrenadeOutsidePvP`
-**Type:** `Boolean (0 or 1)`
-
-Blocks Chemgas Grenade usage outside of PvP zones.
-
----
-
-## `DisableToxicExposureInPvE`
-**Type:** `Boolean (0 or 1)`
-
-Prevents contaminated area damage in PvE zones.
-
----
-
-## `DisableGiveBloodTargetPvE`, `DisableForceFeedPvE`, `DisableForceDrinkPvE`
-**Type:** `Boolean (0 or 1)`
-
-Disables medical and interaction actions in PvE.
-
----
-
-## `AllowRestrainTargetinPvE`, `AllowRestrainTargetinPvP`, `AllowRestrainTargetinRaid`
-**Type:** `Boolean (0 or 1)`
-
-Toggles whether players can restrain others in those zones.
-
----
-
-## `NoVehicleZoneKillOrDetroyDelay`
-**Type:** `Float`
-
-Time (in seconds) given to leave a "no vehicle zone" before consequences.
-
----
-
-## `NoVehicleKillPlayerOrDestroyVehicle`
-**Type:** `Integer`
-
-- `0`: Kill player
-- `1`: Destroy Vehicle Parts/Zones/Cargo
-- `2`: Delete entire Vehicle
-
----
-
-## `DestroyVehicleParts`, `RemoveVehicleAttachments`, `DestroyVehicleCargo`
-**Type:** `Array<String>`
-
-Used to list vehicle parts, attachments, and cargo to be destroyed or removed.
-
----
-
-## `NoVehicleWarningText`
-**Type:** `String`
-
-Message shown when halfway through no-vehicle timer.
-EXAMPLE:
-```json
-"NoVehicleWarningText": "Warning: Half time over, exit the Zone with Vehicle in {countdown} seconds!",
-```
-* {countdown} will display left time as soon as the Waring is shown.
-
----
-
-## `NoVehicleWarningEffect`
-**Type:** `String`
-
-Visual effect when warning starts. Options: `shock`, `blur`, `blood`, `redscreen`, `blackscreen`
-
----
-
-## `NoVehicleWarningEffectIntensity`
-**Type:** `Float`
-
-Sets the strength of the screen effect.
-
----
-
-## `PvEImagePath`, `PvPImagePath`, `RaidImagePath`, `SafeZoneImagePath`
-**Type:** `String`
-
-Paths to icons used for each zone type.
-If you leave them empty "" icons wont be used.
----
-
-## `IconPositionX`, `IconPositionY`, `IconWidth`, `IconHeight`
-**Type:** `Float`
-
-Settings for zone icon UI position and size.
-Players can change that by themselfs in Player Settings menu under Options > Keybinds > NinjinsPvEPvP > Player Settings but if they dont they use settign set by server.
-
-EXAMPLES:
-
-Example Coordinates:
-```json
-Top Right:
-    "IconPositionX": -0.465,
-    "IconPositionY": 0.83,
-Top Left:
-    "IconPositionX": 0.465,
-    "IconPositionY": 0.83,
-Bottom Right:
-    "IconPositionX": -0.465,
-    "IconPositionY": -0.045,
-Bottom Left:
-    "IconPositionX": 0.465,
-    "IconPositionY": -0.045,
-Center Center(at pointer):
-    "IconPositionX": 0.001,
-    "IconPositionY": 0.36,
-Center Top:
-    "IconPositionX": 0.0,
-    "IconPositionY": 0.83,
-Center Bottom:
-    "IconPositionX": 0.0,
-    "IconPositionY": -0.10,
+"PvEExitCountdown": 10.0
 ```
 
 ---
 
-## `ExitZoneNotification`
-**Type:** `Boolean (0 or 1)`
-
-Enables notifications when leaving PvP or Raid zones.
-
----
-
-## `ExitNotificationText`
-**Type:** `String`
-
-Text shown when leaving a zone. Supports `{seconds}` and `{zonetype}` variables.
-
----
-
-## `ExitNotificationPanelPositionX`, `ExitNotificationPanelPositionY`, `NotificationPanelWidth`, `NotificationPanelHeight`
-**Type:** `Float`
-
-Adjusts the UI position and size of the exit zone notification panel.
-
----
-
-## `LoggingLevel`
-**Type:** `Integer`
-
-Controls how much data is logged to server files.
-
----
-
-## `AllowedRaidingPlayers`
-**Type:** `Array<String>`
-
-List of GUIDs allowed to enter Raid Zones without penalty.
-
----
-
-## `OnlyAllowLockPickInPvP`
-**Type:** `Boolean (0 or 1)`
-
-Restricts vehicle lockpicking to PvP zones.
-
----
-
-## `EnableLockpickingZoneCreation`
-**Type:** `Boolean (0 or 1)`
-
-Creates a PvP zone when a vehicle is being lockpicked.
-
----
-
-## `LockPickZoneDeletionTime`
-**Type:** `Float`
-
-How long a lockpicking zone stays active after interaction ends.
-
----
-
-## `EnableLockpickingNotification`
-**Type:** `Boolean (0 or 1)`
-
-If enabled, sends a server-wide notification when someone is lockpicking.
-
----
-
-## `LockpickNotificationBroadcastRadius`
-**Type:** `Float`
-
-Area radius for lockpicking notifications.
-
----
-
-## `LockpickNotificationIconPath`
-**Type:** `String`
-
-Path to the icon shown for lockpicking notifications.
-
----
-
-## `LockpickNotificationTitle`, `LockpickNotificationMessage`
-**Type:** `String`
-
-Customize title and message for lockpicking events.
-
----
-
-## `LockpickNotificationColor`
-**Type:** `Integer`
-
-Color for lockpicking alert in ARGB format.
-
----
-
-## `IgnoreDamageProtectionForAIOwnedItems`
-**Type:** `Boolean (0 or 1)`
-
-If enabled, AI-owned items can be damaged regardless of PvP/PvE protection.
-
----
-
-## `ExpansionGroupsFriendlyFireDisabled`
-**Type:** `Boolean (0 or 1)`
-
-Disable friendly fire for Expansion mod group members.
-
----
-
-## `AiToPlayerDamageEverywhere`, `PlayerToAiDamageEverywhere`
-**Type:** `Boolean (0 or 1)`
-
-Control if AI or players can damage each other anywhere on the map.
-
----
-
-## `OnlyAllowAIToDoDamageIfPlayerIsPvP`, `OnlyAllowAIToDoDamageIfPlayerIsPvE`
-**Type:** `Boolean (0 or 1)`
-
-AI only damages player based on the player zone status.
-
----
-
-## `OnlyAllowDamageToAIOnlyIfPlayerHasPvPStatus`, `OnlyAllowDamageToAIIfPlayerHasPvEStatus`
-**Type:** `Boolean (0 or 1)`
-
-Players can only damage AI if they are in PvP or PvE.
-
----
-
-## `OnlyAllowAIToDamageInRaidMode`, `OnlyAllowPlayersToDamageAIInRaidMode`
-**Type:** `Boolean (0 or 1)`
-
-Restricts AI combat to Raid Zones.
-
----
-
-## `EnableTerritoryFlagZones`
-**Type:** `Boolean (0 or 1)`
-
-Activates flagpole-based zone generation.
-
----
-
-## `TerritoryFlagZoneCreateMode`
-**Type:** `Integer`
-
-- `0`: When flag is lowered
-- `1`: When raised
-- `2`: Always
-
----
-
-## `TerritoryFlagPvPZoneCheckInterval`
-**Type:** `Float`
-
-Scan interval for flagpole status (in seconds).
-
----
-
-## `CircleDrawingWidth`
-**Type:** `Integer`
-
-Width of drawn circle outlines.
-
----
-
-## `VehicleZoneCheckInterval`
-**Type:** `Float`
-
-Sets how often the vehicle's zone is re-evaluated (engine must be running).
-
-- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
-
----
-
-## `AllowVehicleDamagePvE`, `AllowVehicleDamagePvP`, `AllowVehicleDamageRaid`
-**Type:** `Boolean (0 or 1)`
-
-Allow or deny damage to vehicles depending on player's zone state.
-
-- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
-
----
-
-## `VehicleDamageLogging`
-**Type:** `Boolean (0 or 1)`
-
-If enabled, logs vehicle damage events.
-
-- Does require: https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188
-
----
-
-## `EnableContaminatedZoneCreation`
-**Type:** `Boolean (0 or 1)`
-
-Lets you enable or disable Zone creation for Vanilla DayZ Contaminated Dynamic Areas.
-
----
-
-## `NoVehicleZoneExitBlockDelayMS`
-**Type:** `Int`
-
-Default is 1000ms (1second) if inside NoVehicle Zone, it will block the ability to get out of the Vehicle to reset timer by re-entering Vehicle for example.
-
----
-
-## `StrikeLineSpacingMeters`
-**Type:** `Float`
-
-Can set meters between lines for strike Zones. Best value is between 10.0 - 30.0 i did use 15.0 or 20.0, otherwise it will be messy.
-
----
-
-# Main Config (MainConfig.json)
-
-### `drawStrikeLinesForNB`
-
-**Type:** `Boolean (0 or 1)`
-Draw strike lines for NoBuild Zones.
-
----
-
-### `noBuildZoneColor`
-
-**Type:** `Integer`
-Color of the no build zone (ARGB format, e.g. `-16711936`).
-
----
-
-### `DrawNoBuildRadius`
-
-**Type:** `Boolean (0 or 1)`
-If enabled, the radius of the NoBuild zone is drawn on the map.
-
----
-
-### `ZombieandAnimalSZKillScanInterval`
-
-**Type:** `Float`
-Scan interval (in seconds) for both zombies and animals inside SafeZones.
-
----
-
-### `KillAnimalsInSafeZone`
-
-**Type:** `Boolean (0 or 1)`
-Enable or disable automatic kill and corpse removal for animals in SafeZones.
-
-> DayZ dogs, cats, and horses are whitelisted by default.
-
----
-
-### `DeleteItemsInSafeZone`
-
-**Type:** `Boolean (0 or 1)`
-Enable or disable item scanning and deletion in SafeZones.
-
----
-
-### `SZItemCleanUpInterval`
-
-**Type:** `Float`
-Interval in seconds to check and clean up items inside SafeZones.
-
----
-
-### `BlockItemDamageStateorZones`
-
-**Type:** `Integer`
-Controls if damage to listed items (via `ItemRules`) is blocked by player state or the zone (PvP/PvE).
-Only applies to `CantBeDamagedInPvE` and `CantBeDamagedInPvP` items.
-
----
-
-### `PvPIconColor`, `PvEIconColor`, `RaidIconColor`, `SafeZoneIconColor`
-
-**Type:** `Integer`
-Set custom icon color for PvP, PvE, Raid, and SafeZone icons. Only works on icons with a white color base.
-Use: https://argb-int-calculator.netlify.app/
-
-If you want them white base again use -1 as value.
-
-And if you use -0 only, this means transparent and your Text/Editboxes will also be transparent and wont show in the menu anymore until you type next value into it.
+### `SafeZoneExitCountdown`
+**Type:** `Float`  
+**Default:** `10.0`  
+Countdown time in seconds when exiting safe zones.
 
 ```json
-"PvPIconColor": -1,
-"PvEIconColor": -1,
-"RaidIconColor": -1,
-"SafeZoneIconColor": -1,
+"SafeZoneExitCountdown": 10.0
 ```
 
-![grafik](https://github.com/user-attachments/assets/c5d0c651-41b8-425a-accd-09b83a28db95)
+---
 
+## Actions and Interactions
+
+### `DisableActionBlockForAdmins`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables action blocking for administrators.
+
+```json
+"DisableActionBlockForAdmins": 0
+```
+
+---
+
+### `AllowAnyPlayerInRaidZone`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Allows any player to enter raid zones.
+
+```json
+"AllowAnyPlayerInRaidZone": 0
+```
+
+---
+
+### `DisableRaidingDialogActionOnFlagPole`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables raiding dialog action on flag poles.
+
+```json
+"DisableRaidingDialogActionOnFlagPole": 0
+```
+
+---
+
+### `AllowRestrainTargetinPvE`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Allows restraining targets in PvE zones.
+
+```json
+"AllowRestrainTargetinPvE": 1
+```
+
+---
+
+### `AllowRestrainTargetinPvP`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Allows restraining targets in PvP zones.
+
+```json
+"AllowRestrainTargetinPvP": 1
+```
+
+---
+
+### `AllowRestrainTargetinRaid`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Allows restraining targets in raid zones.
+
+```json
+"AllowRestrainTargetinRaid": 1
+```
+
+---
+
+### `DisableGiveBloodTargetPvE`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables giving blood to targets in PvE zones.
+
+```json
+"DisableGiveBloodTargetPvE": 0
+```
+
+---
+
+### `DisableForceFeedPvE`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables force feeding in PvE zones.
+
+```json
+"DisableForceFeedPvE": 0
+```
+
+---
+
+### `DisableForceDrinkPvE`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables force drinking in PvE zones.
+
+```json
+"DisableForceDrinkPvE": 0
+```
+
+---
+
+## Zone Creation Settings
+
+### `EnableItemSpawnZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of item spawn zones.
+
+```json
+"EnableItemSpawnZoneCreation": 0
+```
+
+---
+
+### `EnableKOTHZoneCreation`
+**Type:** `Boolean (0 or 1)`   
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of King of the Hill zones.
+
+- `0` = Disabled
+- `1` = Enabled
+
+**Mod Required:** [mz_koth](https://steamcommunity.com/sharedfiles/filedetails/?id=3348696867)
+
+```json
+"EnableKOTHZoneCreation": 0
+```
+
+---
+
+### `EnableTKKOTHZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of TK King of the Hill zones.
+
+- `0` = Disabled
+- `1` = Enabled
+
+**Mod Required:** [Three Kings King of the Hill](https://steamcommunity.com/sharedfiles/filedetails/?id=3347835163)
+
+```json
+"EnableTKKOTHZoneCreation": 0
+```
+
+---
+
+### `EnableContaminatedZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of contaminated zones.
+
+```json
+"EnableContaminatedZoneCreation": 1
+```
+
+---
+
+### `EnableMi8ZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of Mi8 helicopter zones.
+
+```json
+"EnableMi8ZoneCreation": 1
+```
+
+---
+
+### `EnableUH1YZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of UH1Y helicopter zones.
+
+```json
+"EnableUH1YZoneCreation": 1
+```
+
+---
+
+### `EnableAirdropZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of airdrop zones.
+
+```json
+"EnableAirdropZoneCreation": 1
+```
+
+---
+
+### `EnableAIMissionZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of AI mission zones.
+
+```json
+"EnableAIMissionZoneCreation": 1
+```
+
+---
+
+### `EnableLockpickingZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of lockpicking zones.
+
+```json
+"EnableLockpickingZoneCreation": 1
+```
+
+---
+
+### `EnableTerritoryFlagZones`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of territory flag zones.
+
+```json
+"EnableTerritoryFlagZones": 1
+```
+
+---
+
+## Notifications and Messages
+
+### `PvPtoPvEBlockedNotification`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Shows notification when PvP to PvE transition is blocked.
+
+```json
+"PvPtoPvEBlockedNotification": 1
+```
+
+---
+
+### `AllowSameZoneTypeEnterNotifications`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Allows notifications when entering the same zone type.
+
+```json
+"AllowSameZoneTypeEnterNotifications": 0
+```
+
+---
+
+### `ExitZoneNotification`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables exit zone notifications.
+
+```json
+"ExitZoneNotification": 1
+```
+
+---
+
+### `ExitNotificationText`
+**Type:** `String`  
+**Default:** `"Exiting {zonetype} in {seconds}!"`  
+Text template for exit notifications.
+
+```json
+"ExitNotificationText": "Exiting {zonetype} in {seconds}!"
+```
+
+---
+
+### `ExitNotificationPanelPositionX`
+**Type:** `Float`  
+**Default:** `0.0`  
+X position of exit notification panel.
+
+```json
+"ExitNotificationPanelPositionX": 0.0
+```
+
+---
+
+### `ExitNotificationPanelPositionY`
+**Type:** `Float`  
+**Default:** `0.1`  
+Y position of exit notification panel.
+
+```json
+"ExitNotificationPanelPositionY": 0.10000000149011612
+```
+
+---
+
+### `NotificationPanelWidth`
+**Type:** `Float`  
+**Default:** `1.0`  
+Width of notification panel.
+
+```json
+"NotificationPanelWidth": 1.0
+```
+
+---
+
+### `NotificationPanelHeight`
+**Type:** `Float`  
+**Default:** `1.0`  
+Height of notification panel.
+
+```json
+"NotificationPanelHeight": 1.0
+```
+
+---
+
+## AFK and Server Settings
+
+### `EnableAFKKick`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables automatic AFK player kicking.
+
+```json
+"EnableAFKKick": 1
+```
+
+---
+
+### `AFKKickTimeout`
+**Type:** `Integer`  
+**Default:** `600`  
+Timeout in seconds before kicking AFK players.
+
+```json
+"AFKKickTimeout": 600
+```
 
 ---
 
 ### `AllowNoRelogOnServerCrash`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
 
-**Type:** `Boolean (0 or 1)`
+- `0` = Disabled
+- `1` = Enabled
 
-* `1`: Players are teleported out of zones after a server crash.
-* `0`: Players stay where they are after a server crash.
+Allows players to rejoin without penalty after server crash.
+
+```json
+"AllowNoRelogOnServerCrash": 0
+```
 
 ---
 
-### `RemoveDynamicZoneOnlyifNoPlayerInside`
+### `EnableCfToolsLogs`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
 
-**Type:** `Boolean (0 or 1)`
-Removes a dynamic zone only if no players are inside it.
+- `0` = Disabled
+- `1` = Enabled
+
+Enables CfTools logging integration.
+
+```json
+"EnableCfToolsLogs": 0
+```
+
+---
+
+## Environmental Settings
+
+### `EVRStormSZNoShock`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables shock effects from EVR storms in safe zones.
+
+```json
+"EVRStormSZNoShock": 1
+```
+
+---
+
+### `DisableToxicExposureInPvE`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Disables toxic exposure damage in PvE zones.
+
+```json
+"DisableToxicExposureInPvE": 1
+```
+
+---
+
+## Vehicle Settings
+
+### `NoVehicleZoneExitBlockDelayMS`
+**Type:** `Integer`  
+**Default:** `1000`  
+Delay in milliseconds before blocking vehicle exit from zones.
+
+```json
+"NoVehicleZoneExitBlockDelayMS": 1000
+```
+
+---
+
+### `NoVehicleZoneKillOrDestroyDelay`
+**Type:** `Float`  
+**Default:** `15.0`  
+Delay in seconds before killing player or destroying vehicle in no-vehicle zones.
+
+```json
+"NoVehicleZoneKillOrDestroyDelay": 15.0
+```
+
+---
+
+### `NoVehicleKillPlayerOrDestroyVehicle`
+**Type:** `Integer`  
+**Default:** `0`  
+Action to take when vehicle is in no-vehicle zone.
+
+- `0` = NFZA_KILL (Kill player)
+- `1` = NFZA_DESTROY (Destroy vehicle)
+- `2` = NFZA_BOTH (Both kill player and destroy vehicle)
+
+```json
+"NoVehicleKillPlayerOrDestroyVehicle": 0
+```
+
+---
+
+### `DestroyVehicleParts`
+**Type:** `Array of String`  
+**Default:** `["Engine"]`  
+List of vehicle parts to destroy in no-vehicle zones.
+
+```json
+"DestroyVehicleParts": [
+    "Engine"
+]
+```
+
+---
+
+### `RemoveVehicleAttachments`
+**Type:** `Array of String`  
+**Default:** `["CarBattery", "SparkPlug"]`  
+List of vehicle attachments to remove in no-vehicle zones.
+
+```json
+"RemoveVehicleAttachments": [
+    "CarBattery",
+    "SparkPlug"
+]
+```
+
+---
+
+### `DestroyVehicleCargo`
+**Type:** `Array of String`  
+**Default:** `[]`  
+List of vehicle cargo items to destroy in no-vehicle zones.
+
+```json
+"DestroyVehicleCargo": []
+```
+
+---
+
+### `NoVehicleWarningText`
+**Type:** `String`  
+**Default:** `"Warning: Half time over, exit the Zone with Vehicle in {countdown} seconds!"`  
+Warning text for no-vehicle zones.
+
+```json
+"NoVehicleWarningText": "Warning: Half time over, exit the Zone with Vehicle in {countdown} seconds!"
+```
+
+---
+
+### `NoVehicleWarningEffect`
+**Type:** `String`  
+**Default:** `"blur"`  
+Visual effect for no-vehicle zone warnings.
+
+```json
+"NoVehicleWarningEffect": "blur"
+```
+
+---
+
+### `NoVehicleWarningEffectIntensity`
+**Type:** `Float`  
+**Default:** `0.5`  
+Intensity of the warning effect.
+
+```json
+"NoVehicleWarningEffectIntensity": 0.5
+```
+
+---
+
+### `AlwaysAllowEnviroDmg`
+**Type:** `Boolean (0 or 1)`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Always allows environmental vehicle damage, regardless of PvE/PvP/Raid/SZ settings.  
+**Mod Required:** [Ninjins-PvP-PvE-Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188)
+
+
+---
+
+## Icon and UI Settings
+
+### `PvEImagePath`
+**Type:** `String`  
+**Default:** `"NinjinsPvPPvE/gui/shield.edds"`  
+Path to PvE zone icon image.
+
+```json
+"PvEImagePath": "NinjinsPvPPvE/gui/shield.edds"
+```
+
+---
+
+### `PvPImagePath`
+**Type:** `String`  
+**Default:** `"NinjinsPvPPvE/gui/pvpman.edds"`  
+Path to PvP zone icon image.
+
+```json
+"PvPImagePath": "NinjinsPvPPvE/gui/pvpman.edds"
+```
+
+---
+
+### `RaidImagePath`
+**Type:** `String`  
+**Default:** `"NinjinsPvPPvE/gui/alarm.edds"`  
+Path to raid zone icon image.
+
+```json
+"RaidImagePath": "NinjinsPvPPvE/gui/alarm.edds"
+```
+
+---
+
+### `SafeZoneImagePath`
+**Type:** `String`  
+**Default:** `"NinjinsPvPPvE/gui/siren.edds"`  
+Path to safe zone icon image.
+
+```json
+"SafeZoneImagePath": "NinjinsPvPPvE/gui/siren.edds"
+```
+
+---
+
+### `IconPositionX`
+**Type:** `Float`  
+**Default:** `0.494`  
+X position of zone icons.
+
+```json
+"IconPositionX": 0.49399998784065249
+```
+
+---
+
+### `IconPositionY`
+**Type:** `Float`  
+**Default:** `0.849`  
+Y position of zone icons.
+
+```json
+"IconPositionY": 0.8489999771118164
+```
+
+---
+
+### `IconWidth`
+**Type:** `Float`  
+**Default:** `48.0`  
+Width of zone icons.
+
+```json
+"IconWidth": 48.0
+```
+
+---
+
+### `IconHeight`
+**Type:** `Float`  
+**Default:** `48.0`  
+Height of zone icons.
+
+```json
+"IconHeight": 48.0
+```
+
+---
+
+### `PvPIconColor`
+**Type:** `Integer`  
+**Default:** `-65536`  
+Color of PvP zone icons (ARGB format).
+
+**Default Color:** `-65536` = Red  
+**Color Calculator:** Use [Color Picker](https://argb-int-calculator.netlify.app/)
+
+```json
+"PvPIconColor": -65536
+```
+
+---
+
+### `PvEIconColor`
+**Type:** `Integer`  
+**Default:** `-16711936`  
+Color of PvE zone icons (ARGB format).
+
+**Default Color:** `-16711936` = Bright Green  
+**Color Calculator:** Use [Color Picker](https://argb-int-calculator.netlify.app/)
+
+```json
+"PvEIconColor": -16711936
+```
+
+---
+
+### `RaidIconColor`
+**Type:** `Integer`  
+**Default:** `-65281`  
+Color of raid zone icons (ARGB format).
+
+**Default Color:** `-65281` = Magenta  
+**Color Calculator:** Use [Color Picker](https://argb-int-calculator.netlify.app/)
+
+```json
+"RaidIconColor": -65281
+```
+
+---
+
+### `SafeZoneIconColor`
+**Type:** `Integer`  
+**Default:** `-16744448`  
+Color of safe zone icons (ARGB format).
+
+**Default Color:** `-16744448` = Dark Blue  
+**Color Calculator:** Use [Color Picker](https://argb-int-calculator.netlify.app/)
+
+```json
+"SafeZoneIconColor": -16744448
+```
+
+---
+
+## Dynamic Zone Settings
+
+### `RemoveDynamicZoneOnlyifNoPlayerInside`
+**Type:** `Boolean (0 or 1)` 
+
+- `0` = Disabled
+- `1` = Enabled
+
+
+**Default:** `0`  
+Only removes dynamic zones when no players are inside.
+
+```json
+"RemoveDynamicZoneOnlyifNoPlayerInside": 0
+```
 
 ---
 
 ### `DynamicZoneRemovalRetrySeconds`
+**Type:** `Integer`  
+**Default:** `30`  
+Retry interval in seconds for dynamic zone removal.
 
-**Type:** `Integer`
-Retry time (in seconds) to remove dynamic zone if players are still inside.
+```json
+"DynamicZoneRemovalRetrySeconds": 30
+```
 
 ---
+
+## Logging and Debug Settings
+
+### `LoggingLevel`
+**Type:** `Integer`  
+**Default:** `5`  
+Sets the logging level for debug output.
+
+**Logging Levels:**
+- `0` = Critical (Only critical errors)
+- `1` = Error (Errors and critical)
+- `2` = Warning (Warnings, errors, and critical)
+- `3` = Info (Info, warnings, errors, and critical)
+- `4` = Debug (Debug, info, warnings, errors, and critical)
+- `5` = Trace (All log messages)
+
+```json
+"LoggingLevel": 5
+```
+
+---
+
+## Expansion Mod Integration
+
+### `ExpansionReputationPenealtyPveEsPvE`
+**Type:** `Integer`  
+**Default:** `0`  
+Reputation penalty for PvE vs PvE in Expansion mod.
+
+**Range:** `-1000` to `1000` (negative values reduce reputation, positive values increase it)
+
+**Mod Required:** [DayZ-Expansion-Hardline](https://steamcommunity.com/sharedfiles/filedetails/?id=2828487396)
+
+```json
+"ExpansionReputationPenealtyPveEsPvE": 0
+```
+
+---
+
+### `EnableExpansionReputationPenaltyPvEvsPvE`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+Enables reputation penalty for PvE vs PvE in Expansion mod.
+
+- `0` = Disabled
+- `1` = Enabled
+
+**Mod Required:** [DayZ-Expansion-Hardline](https://steamcommunity.com/sharedfiles/filedetails/?id=2828487396)
+
+```json
+"EnableExpansionReputationPenaltyPvEvsPvE": 0
+```
+
+---
+
+### `ExpansionGroupsFriendlyFireDisabled`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+Disables friendly fire for Expansion mod groups.
+
+- `0` = Friendly fire enabled
+- `1` = Friendly fire disabled
+
+**Mod Required:** [DayZ-Expansion-Groups](https://steamcommunity.com/sharedfiles/filedetails/?id=2792983364)
+
+```json
+"ExpansionGroupsFriendlyFireDisabled": 1
+```
+
+---
+
+## Raiding Settings
+
+### `AllowedRaidingPlayers`
+**Type:** `Array of String`  
+**Default:** `[]`  
+List of player GUIDs allowed to raid.
+
+```json
+"AllowedRaidingPlayers": [
+    "Survivor:cTr87v-C8DaLAV0gjF_zSKXRHBCjb4Qq94CK8DGw_R8="
+]
+```
+
+---
+
+## Lockpicking Settings
+
+### `OnlyAllowLockPickInPvP`
+**Type:** `Integer (0 or 1)`
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Restricts lockpicking to PvP zones only.
+
+```json
+"OnlyAllowLockPickInPvP": 0
+```
+
+---
+
+### `LockPickZoneDeletionTime`
+**Type:** `Float`  
+**Default:** `20.0`  
+Time in seconds before lockpicking zone is deleted.
+
+```json
+"LockPickZoneDeletionTime": 20.0
+```
+
+---
+
+### `LockpickingZoneRadius`
+**Type:** `Float`  
+**Default:** `100.0`  
+Radius of lockpicking zones in meters.
+
+```json
+"LockpickingZoneRadius": 100.0
+```
+
+---
+
+### `EnableLockpickingNotification`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables lockpicking notifications.
+
+```json
+"EnableLockpickingNotification": 1
+```
+
+---
+
+### `LockpickNotificationBroadcastRadius`
+**Type:** `Float`  
+**Default:** `500.0`  
+Broadcast radius for lockpicking notifications in meters.
+
+```json
+"LockpickNotificationBroadcastRadius": 500.0
+```
+
+---
+
+### `LockpickNotificationIconPath`
+**Type:** `String`  
+**Default:** `"NinjinsPvPPvE/gui/police.edds"`  
+Path to lockpicking notification icon.
+
+```json
+"LockpickNotificationIconPath": "NinjinsPvPPvE/gui/police.edds"
+```
+
+---
+
+### `LockpickNotificationTitle`
+**Type:** `String`  
+**Default:** `"Lockpicking"`  
+Title for lockpicking notifications.
+
+```json
+"LockpickNotificationTitle": "Lockpicking"
+```
+
+---
+
+### `LockpickNotificationMessage`
+**Type:** `String`  
+**Default:** `" is currently lockpicking a vehicle!"`  
+Message for lockpicking notifications.
+
+```json
+"LockpickNotificationMessage": " is currently lockpicking a vehicle!"
+```
+
+---
+
+### `LockpickNotificationColor`
+**Type:** `Integer`  
+**Default:** `-65536`  
+Color for lockpicking notifications (ARGB format).
+
+```json
+"LockpickNotificationColor": -65536
+```
+
+---
+
+## ATM Robbery Settings
+
+### `LB_ATMRobberyOnlyInPvP`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+
+Restricts ATM robbery to PvP zones only (LootBox integration).
+
+```json
+"LB_ATMRobberyOnlyInPvP": 0
+```
+
+---
+
+### `LB_ATMRobberyEnableZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables ATM robbery zone creation (LootBox integration).
+
+```json
+"LB_ATMRobberyEnableZoneCreation": 0
+```
+
+---
+
+## AI Damage Settings
+
+### `AiToPlayerDamageEverywhere`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Allows AI to damage players everywhere.
+
+```json
+"AiToPlayerDamageEverywhere": 1
+```
+**Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+---
+
+### `PlayerToAiDamageEverywhere`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Allows players to damage AI everywhere.
+
+```json
+"PlayerToAiDamageEverywhere": 1
+```
+**Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+---
+
+### `OnlyAllowAIToDoDamageIfPlayerIsPvP`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Only allows AI damage if player is in PvP status.
+
+```json
+"OnlyAllowAIToDoDamageIfPlayerIsPvP": 0
+```
+**Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+---
+
+### `OnlyAllowDamageToAIOnlyIfPlayerHasPvPStatus`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Only allows damage to AI if player has PvP status.
+
+```json
+"OnlyAllowDamageToAIOnlyIfPlayerHasPvPStatus": 0
+```
+**Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+---
+
+### `OnlyAllowAIToDoDamageIfPlayerIsPvE`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Only allows AI damage if player is in PvE status.
+
+```json
+"OnlyAllowAIToDoDamageIfPlayerIsPvE": 0
+```
+**Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+---
+
+### `OnlyAllowDamageToAIIfPlayerHasPvEStatus`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Only allows damage to AI if player has PvE status.
+
+```json
+"OnlyAllowDamageToAIIfPlayerHasPvEStatus": 0
+```
+**Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+---
+
+### `OnlyAllowAIToDamageInRaidMode`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Only allows AI damage in raid mode.
+
+```json
+"OnlyAllowAIToDamageInRaidMode": 0
+```
+**Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+---
+
+### `OnlyAllowPlayersToDamageAIInRaidMode`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `0`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Only allows players to damage AI in raid mode.
+
+```json
+"OnlyAllowPlayersToDamageAIInRaidMode": 0
+```
+**Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+---
+
+## Territory Flag Settings
+
+### `TerritoryFlagZoneCreateMode`
+**Type:** `Integer`  
+**Default:** `1`  
+Mode for creating territory flag zones.
+
+- `0` = Manual creation only
+- `1` = Automatic creation when flag is placed
+- `2` = Both manual and automatic
+
+```json
+"TerritoryFlagZoneCreateMode": 1
+```
+
+---
+
+### `TerritoryFlagPvPZoneCheckInterval`
+**Type:** `Float`  
+**Default:** `1000.0`  
+Check interval for territory flag PvP zones.
+
+```json
+"TerritoryFlagPvPZoneCheckInterval": 1000.0
+```
+
+---
+
+## Item Deployment Settings
+
+### `BlockItemDamageStateorZones`
+**Type:** `Integer`  
+**Default:** `0`  
+Blocks item damage in certain states or zones.
+
+```json
+"BlockItemDamageStateorZones": 0
+```
+
+---
+
+## Message Settings
 
 ### `MessageCannotDeployInSafeZone`
+**Type:** `String`  
+**Default:** `"You cannot deploy items in SafeZone."`  
+Message when item deployment is blocked in safe zones.
 
-**Type:** `String`
-Message displayed when item deployment is blocked in SafeZone.
+```json
+"MessageCannotDeployInSafeZone": "You cannot deploy items in SafeZone."
+```
 
 ---
 
-### `MessageBlockedItemDeployInPvE`, `MessageBlockedItemDeployInPvP`, `MessageBlockedItemDeployInRaid`
+### `NoBuildMessage`
+**Type:** `String`  
+**Default:** `"Building is not allowed here."`  
+Message when building is blocked.
 
-**Type:** `String`
-Custom messages for deployment blocks in each zone type.
+```json
+"NoBuildMessage": "Building is not allowed here."
+```
 
-> Supports `{item}` as a placeholder for the item class name.
+---
+
+### `MessageBlockedItemDeployInPvE`
+**Type:** `String`  
+**Default:** `"Deploying {item} is blocked in PvE zone."`  
+Message when item deployment is blocked in PvE zones.
+
+```json
+"MessageBlockedItemDeployInPvE": "Deploying {item} is blocked in PvE zone."
+```
+
+---
+
+### `MessageBlockedItemDeployInPvP`
+**Type:** `String`  
+**Default:** `"Deploying {item} is blocked in PvP zone."`  
+Message when item deployment is blocked in PvP zones.
+
+```json
+"MessageBlockedItemDeployInPvP": "Deploying {item} is blocked in PvP zone."
+```
+
+---
+
+### `MessageBlockedItemDeployInRaid`
+**Type:** `String`  
+**Default:** `"Deploying {item} is blocked in Raid mode."`  
+Message when item deployment is blocked in raid mode.
+
+```json
+"MessageBlockedItemDeployInRaid": "Deploying {item} is blocked in Raid mode."
+```
 
 ---
 
 ### `MessageItemRulesNotInitialized`
+**Type:** `String`  
+**Default:** `"Item rules are not initialized."`  
+Message when item rules are not initialized.
 
-**Type:** `String`
-Message shown when item rules system is not initialized.
+```json
+"MessageItemRulesNotInitialized": "Item rules are not initialized."
+```
 
 ---
 
-### `mapLegend`
+## Map Legend Settings
 
-**Type:** `Array<Object>`
-Define color-coded legends for zone types, visible in the player settings menu.
-> Needs to be adjust manually inside Mainconfig.json
-**Example:**
+### `mapLegend`
+**Type:** `Array of MapLegendEntry`  
+**Default:** `[Safezone, Blackmarket]`  
+Array of map legend entries with colors and names.
 
 ```json
 "mapLegend": [
     {
-        "name": "PVE Zones Color",
-        "ColorAlpha": 255,
-        "ColorRed": 0,
-        "ColorGreen": 255,
-        "ColorBlue": 0
-    },
-    {
-        "name": "PvP Zones",
-        "ColorAlpha": 255,
-        "ColorRed": 255,
-        "ColorGreen": 0,
-        "ColorBlue": 0
-    },
-    {
-        "name": "Visual Zones",
+        "name": "Safezone",
         "ColorAlpha": 255,
         "ColorRed": 255,
         "ColorGreen": 255,
-        "ColorBlue": 0
+        "ColorBlue": 255
+    },
+    {
+        "name": "Blackmarket",
+        "ColorAlpha": 255,
+        "ColorRed": 255,
+        "ColorGreen": 255,
+        "ColorBlue": 255
     }
 ]
 ```
@@ -823,13 +1907,27 @@ Define color-coded legends for zone types, visible in the player settings menu.
 ---
 
 ### `mapLegendTitle`
+**Type:** `String`  
+**Default:** `"Zone Legend"`  
+Title for the map legend.
 
-**Type:** `String`
-Title shown for the map legend section in the player settings menu.
-> Needs to be adjust manually inside Mainconfig.json
+```json
+"mapLegendTitle": "Zone Legend"
+```
 
 ---
 
+## Notes
 
+- All boolean values use `0` for false and `1` for true
+- Time values are typically in seconds otherwise ins MS
+- Array values are initialized with default entries as shown
+- Some settings require specific mod dependencies (marked in descriptions)
+- Float values may have precision differences due to JSON serialization
 
+## Helpful Resources
 
+### Color Tools
+- **HTML Color Picker:** [htmlcolorcodes.com/color-picker](https://htmlcolorcodes.com/color-picker/)
+- **ARGB Converter:** https://argb-int-calculator.netlify.app/
+- **Color Values:** https://argb-int-calculator.netlify.app/
