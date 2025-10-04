@@ -91,7 +91,7 @@ Defines precedence when zones overlap. Higher number wins. Use higher value for 
 Defines the zone shape:
 
 - `0`: Circle Zone (use `center` and `radius`)
-- `1`: Polygon Zone (use `vertices` array)
+- `1`: Polygon Zone (use `vertices` array) the `center` is than used to define the position of the label or 2D Marker.
 
 ```json
 "shape": 0
