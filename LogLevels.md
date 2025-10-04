@@ -1,72 +1,185 @@
-# Log Behavior by Log Level
+# Logging Behavior Documentation
 
-| **Log Level**   | **Logged Levels**             | **Explanation**                                                                                             |
-|------------------|-------------------------------|-------------------------------------------------------------------------------------------------------------|
-| **0 (Nothing)** | 0                             | Nothing will be logged and no logfile will be generated.                                                      |
-| **1 (Critical)** | 1                             | Only critical logs (`LogCritical`) will be logged.                                                         |
-| **2 (Warning)**  | 1, 2                         | Critical and warning logs (`LogCritical`, `LogWarning`) will be logged.                                    |
-| **3 (Info)**     | 1, 2, 3                     | Critical, warning, and informational logs (`LogCritical`, `LogWarning`, `LogInfo`) will be logged.         |
-| **4 (Debug)**    | 1, 2, 3, 4                  | Critical, warning, informational, and debug logs (`LogCritical`, `LogWarning`, `LogInfo`, `LogDebug`) will be logged. |
-| **5 (Kill/Damage)** | 2, 5                     | **Only** warnings (`LogWarning`) and Kill/Damage logs (`LogKillsDamage`) will be logged explicitly.         |
-| **6 (Everything)** | 1, 2, 3, 4, 5, 6          | **All logs** at all levels (`LogCritical`, `LogWarning`, `LogInfo`, `LogDebug`, `LogKillsDamage`, `LogEverything`) will be logged. |
+This document explains the logging behavior of the NinjinsPvPPvE mod based on different log levels.
 
----
+## Log Level Overview
 
-## Log Level Definitions
-0. **Nothing** (`LogCritical`): No logs will be generated at all and also no logfiles.
-1. **Critical** (`LogCritical`): Logs severe events requiring immediate attention.
-2. **Warning** (`LogWarning`): Logs potentially harmful situations or warnings.
-3. **Info** (`LogInfo`): Logs general informational messages about normal operations.
-4. **Debug** (`LogDebug`): Logs detailed debugging messages for developers.
-5. **Kill/Damage** (`LogKillsDamage`): Logs specific events related to kills or damage in the system.
-6. **Everything** (`LogEverything`): Logs everything, regardless of level.
+The logging system uses 7 different levels (0-6) to control what gets logged. Each level includes all lower levels plus its specific level.
+
+| Log Level | Name | Description | Logged Levels |
+|-----------|------|-------------|---------------|
+| **0** | Nothing | No logs generated, no logfile created | None |
+| **1** | Critical | Only critical errors requiring immediate attention | 1 |
+| **2** | Warning | Critical errors + warnings | 1, 2 |
+| **3** | Info | Critical + warnings + general information | 1, 2, 3 |
+| **4** | Debug | Critical + warnings + info + debug messages | 1, 2, 3, 4 |
+| **5** | Kill/Damage | **Special case** - Only warnings and kill/damage events | 2, 5 |
+| **6** | Everything | All log levels regardless of type | 1, 2, 3, 4, 5, 6 |
 
 ---
 
-## Special Cases
+## Log Level Details
 
-### Log Level 5 (Kill/Damage)
-When `LogLevel` is set to **5**, the logger explicitly behaves as follows:
-- Logs **Warnings** (`LogWarning`) with a log level of **2**.
-- Logs **Kill/Damage** (`LogKillsDamage`) with a log level of **5**.
-- **All other log levels** (1, 3, 4) are **ignored**.
+### Level 0 - Nothing
+- **Behavior**: Completely disables logging
+- **Logfile**: No logfile created
+- **Use Case**: Production servers where logging is not needed
 
-### Log Level 6 (Everything)
-When `LogLevel` is set to **6**, the logger explicitly behaves as follows:
-- Logs **everything**, regardless of log level.
+### Level 1 - Critical
+- **Behavior**: Only logs critical errors that require immediate attention
+- **Logfile**: Created with timestamp
+- **Use Case**: Minimal logging for critical issues only
+
+### Level 2 - Warning
+- **Behavior**: Logs critical errors and warnings
+- **Logfile**: Created with timestamp
+- **Use Case**: Basic error monitoring
+
+### Level 3 - Info
+- **Behavior**: Logs critical, warning, and informational messages
+- **Logfile**: Created with timestamp
+- **Use Case**: General server monitoring
+
+### Level 4 - Debug
+- **Behavior**: Logs critical, warning, info, and debug messages
+- **Logfile**: Created with timestamp
+- **Use Case**: Development and troubleshooting
+
+### Level 5 - Kill/Damage (Special Case)
+- **Behavior**: **Only** logs warnings (level 2) and kill/damage events (level 5)
+- **Logfile**: Created with timestamp
+- **Use Case**: PvP servers focusing on combat events
+- **Note**: This is a special case that does NOT follow the normal hierarchy
+
+### Level 6 - Everything
+- **Behavior**: Logs all messages regardless of level
+- **Logfile**: Created with timestamp
+- **Use Case**: Maximum logging for debugging
 
 ---
 
-# Examples
+## Log Function Reference
 
-## Log Level = 1 (Critical)
-- **LogCritical("Critical event.")** → Logged
-- **LogWarning("Potential issue.")** → Not logged
-- **LogInfo("System running smoothly.")** → Not logged
-- **LogDebug("Detailed debug information.")** → Not logged
-- **LogKillsDamage("Kill/Damage event.")** → Not logged
-- **LogEverything("Log all events.")** → Not logged
+| Function | Level | Description |
+|----------|-------|-------------|
+| `LogCritical()` | 1 | Critical errors requiring immediate attention |
+| `LogWarning()` | 2 | Potentially harmful situations or warnings |
+| `LogInfo()` | 3 | General informational messages about normal operations |
+| `LogDebug()` | 4 | Detailed debugging messages for developers |
+| `LogKillsDamage()` | 5 | Events related to kills or damage in the system |
+| `LogEverything()` | 6 | Everything, regardless of level |
 
-## Log Level = 3 (Info)
-- **LogCritical("Critical event.")** → Logged
-- **LogWarning("Potential issue.")** → Logged
-- **LogInfo("System running smoothly.")** → Logged
-- **LogDebug("Detailed debug information.")** → Not logged
-- **LogKillsDamage("Kill/Damage event.")** → Not logged
-- **LogEverything("Log all events.")** → Not logged
+---
 
-## Log Level = 5 (Kill/Damage)
-- **LogCritical("Critical event.")** → Not logged
-- **LogWarning("Potential issue.")** → Logged
-- **LogInfo("System running smoothly.")** → Not logged
-- **LogDebug("Detailed debug information.")** → Not logged
-- **LogKillsDamage("Kill/Damage event.")** → Logged
-- **LogEverything("Log all events.")** → Not logged
+## Examples by Log Level
 
-## Log Level = 6 (Everything)
-- **LogCritical("Critical event.")** → Logged
-- **LogWarning("Potential issue.")** → Logged
-- **LogInfo("System running smoothly.")** → Logged
-- **LogDebug("Detailed debug information.")** → Logged
-- **LogKillsDamage("Kill/Damage event.")** → Logged
-- **LogEverything("Log all events.")** → Logged
+### Level 0 - Nothing
+```
+LogCritical("Critical event.")     → Not logged
+LogWarning("Potential issue.")     → Not logged
+LogInfo("System running.")         → Not logged
+LogDebug("Debug information.")     → Not logged
+LogKillsDamage("Kill event.")      → Not logged
+LogEverything("All events.")       → Not logged
+```
+
+### Level 1 - Critical
+```
+LogCritical("Critical event.")     → ✅ Logged
+LogWarning("Potential issue.")     → Not logged
+LogInfo("System running.")         → Not logged
+LogDebug("Debug information.")     → Not logged
+LogKillsDamage("Kill event.")      → Not logged
+LogEverything("All events.")       → Not logged
+```
+
+### Level 2 - Warning
+```
+LogCritical("Critical event.")     → ✅ Logged
+LogWarning("Potential issue.")     → ✅ Logged
+LogInfo("System running.")         → Not logged
+LogDebug("Debug information.")     → Not logged
+LogKillsDamage("Kill event.")      → Not logged
+LogEverything("All events.")       → Not logged
+```
+
+### Level 3 - Info
+```
+LogCritical("Critical event.")     → ✅ Logged
+LogWarning("Potential issue.")     → ✅ Logged
+LogInfo("System running.")         → ✅ Logged
+LogDebug("Debug information.")     → Not logged
+LogKillsDamage("Kill event.")      → Not logged
+LogEverything("All events.")       → Not logged
+```
+
+### Level 4 - Debug
+```
+LogCritical("Critical event.")     → ✅ Logged
+LogWarning("Potential issue.")     → ✅ Logged
+LogInfo("System running.")         → ✅ Logged
+LogDebug("Debug information.")     → ✅ Logged
+LogKillsDamage("Kill event.")      → Not logged
+LogEverything("All events.")       → Not logged
+```
+
+### Level 5 - Kill/Damage (Special Case)
+```
+LogCritical("Critical event.")     → Not logged
+LogWarning("Potential issue.")     → ✅ Logged
+LogInfo("System running.")         → Not logged
+LogDebug("Debug information.")     → Not logged
+LogKillsDamage("Kill event.")      → ✅ Logged
+LogEverything("All events.")       → Not logged
+```
+
+### Level 6 - Everything
+```
+LogCritical("Critical event.")     → ✅ Logged
+LogWarning("Potential issue.")     → ✅ Logged
+LogInfo("System running.")         → ✅ Logged
+LogDebug("Debug information.")     → ✅ Logged
+LogKillsDamage("Kill event.")      → ✅ Logged
+LogEverything("All events.")       → ✅ Logged
+```
+
+---
+
+## Configuration
+
+The log level is controlled by the `LoggingLevel` setting in `MainConfig.json`:
+
+```json
+{
+    "LoggingLevel": 5
+}
+```
+
+## Log File Location
+
+Log files are created in the following location:
+```
+NinjinsPvPPvE/Logs/[timestamp].log
+```
+
+The timestamp format is: `YYYY-MM-DD_HH-MM-SS`
+
+## Special Notes
+
+- **Level 5 is special**: It only logs warnings and kill/damage events, not critical errors
+- **Level 0**: Completely disables logging and no logfile is created
+- **Level 6**: Logs everything regardless of the specific log function used
+- **Log files**: Created with timestamps and rotated per session
+- **Performance**: Higher log levels may impact server performance due to increased I/O
+
+---
+
+## Recommended Settings
+
+| Server Type | Recommended Level | Reason |
+|-------------|-------------------|---------|
+| **Production PvP** | 2-3 | Basic error monitoring without performance impact |
+| **Production PvE** | 1-2 | Minimal logging for stability |
+| **Development** | 4-5 | Full debugging information |
+| **PvP Focus** | 5 | Focus on combat events and warnings |
+| **Troubleshooting** | 6 | Maximum information for problem solving |
