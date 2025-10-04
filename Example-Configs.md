@@ -179,9 +179,7 @@
     "LoggingLevel": 5,
     "ExpansionReputationPenealtyPveEsPvE": 0,
     "EnableExpansionReputationPenaltyPvEvsPvE": 0,
-    "AllowedRaidingPlayers": [
-        "Survivor:cTr87v-C8DaLAV0gjF_zSKXRHBCjb4Qq94CK8DGw_R8="
-    ],
+    "AllowedRaidingPlayers": [],
     "OnlyAllowLockPickInPvP": 0,
     "EnableLockpickingZoneCreation": 1,
     "LockPickZoneDeletionTime": 20.0,
