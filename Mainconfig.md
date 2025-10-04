@@ -1132,6 +1132,73 @@ Interval in seconds for checking vehicle zones (requires NinjinsPvPPvE_Vehicles)
 
 **Mod Required:** [Ninjins-PvP-PvE-Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188)
 
+```json
+"VehicleZoneCheckInterval": 5.0
+```
+
+---
+
+### `AllowVehicleDamagePvE`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Allows vehicle damage from players in PvE zones.
+
+- `0` = Disabled (vehicles cannot be damaged in PvE zones)
+- `1` = Enabled (vehicles can be damaged in PvE zones)
+
+**Mod Required:** [Ninjins-PvP-PvE-Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188)
+
+```json
+"AllowVehicleDamagePvE": 0
+```
+
+---
+
+### `AllowVehicleDamagePvP`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Allows vehicle damage from players in PvP zones.
+
+- `0` = Disabled (vehicles cannot be damaged in PvP zones)
+- `1` = Enabled (vehicles can be damaged in PvP zones)
+
+**Mod Required:** [Ninjins-PvP-PvE-Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188)
+
+```json
+"AllowVehicleDamagePvP": 1
+```
+
+---
+
+### `AllowVehicleDamageRaid`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Allows vehicle damage from players in Raid zones.
+
+- `0` = Disabled (vehicles cannot be damaged in Raid zones)
+- `1` = Enabled (vehicles can be damaged in Raid zones)
+
+**Mod Required:** [Ninjins-PvP-PvE-Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188)
+
+```json
+"AllowVehicleDamageRaid": 1
+```
+
+---
+
+### `VehicleDamageLogging`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Enables logging of vehicle damage events.
+
+- `0` = Disabled (no vehicle damage logging)
+- `1` = Enabled (logs vehicle damage events)
+
+**Mod Required:** [Ninjins-PvP-PvE-Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188)
+
+```json
+"VehicleDamageLogging": 1
+```
 
 ---
 
