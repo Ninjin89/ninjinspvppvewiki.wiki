@@ -1276,13 +1276,12 @@ Default settings for territory flag zones.
 #### Custom Messages Not Showing
 - Set `enableCustomMessages` to `1`
 - Verify message text is not empty
-- Check notification color value
 
 #### Zone Behavior Issues
 - Verify `type` parameter matches desired zone behavior
 - Check `priority` is appropriate for your use case
 - Ensure `radius` is reasonable for the area
-- Ensure `name` is unique.
+- Ensure `name` is unique, see [FAQ](https://github.com/Ninjin89/ninjinspvppvewiki/wiki/FAQ#exit-countdown-notification-is-stuck)
 
 ### Debug Steps
 
