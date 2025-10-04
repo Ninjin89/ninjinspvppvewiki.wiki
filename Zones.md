@@ -257,6 +257,7 @@ Draw the no-build zone shape on maps.
 **Type:** `Boolean (0 or 1)`  
 **Default:** `0`  
 Forces player into first-person while inside the zone.
+IMPORTANT NOTE: LB Masters Admin Tools - Admin Mode, will avoid forcing into First-Person!
 
 ```json
 "forceFirstPerson": 0
