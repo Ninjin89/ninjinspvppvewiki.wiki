@@ -485,6 +485,7 @@ Icon that should be used to show in Server Marker List (only allows Expansion Ic
 **Type:** `Array of DayConfig`  
 **Default:** All days 0-24 hours  
 Defines the time schedule for the zone for each day of the week.
+
 Make sure Global PvP/PvE is correctly set in `Mainconfig.json `to fill the gaps between missing hours!
 
 ```json
