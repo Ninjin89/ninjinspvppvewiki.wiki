@@ -4,7 +4,6 @@ Welcome to the comprehensive documentation for the NinjinsPvPPvE mod. This wiki 
 
 ---
 
-## Documentation
 
 ### Core Configuration
 - [Item Rules](ItemRules_Wiki.md) - Configure item behavior and restrictions
