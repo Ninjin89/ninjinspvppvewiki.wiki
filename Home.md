@@ -49,7 +49,7 @@ View the latest updates and changes: [GitHub Releases](https://github.com/Ninjin
 
 For technical support, bug reports, or feature requests:
 - Check the [FAQ](FAQ) first
-- Join our [Discord community](https://discord.com/invite/mEPT9KNSxs)
+- Join my [Discord community](https://discord.com/invite/mEPT9KNSxs)
 
 ---
 
