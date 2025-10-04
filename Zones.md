@@ -18,7 +18,7 @@ The `Zones` array contains all active zones on the server. Each zone can be eith
 
 ### Dynamic Zone Defaults
 The file also includes default configurations for dynamic zones that are created automatically for events like airdrops, helicopter crashes, contaminated areas, and more.
-Everything that is not inside `Zones` array and is on its own is a Dynamic Zone.[Dynamic Zones Discord Guide](https://discord.com/channels/942804740767625277/1368960355111538819)
+Everything that is not inside `Zones` array and is on its own is a Dynamic Zone: [Dynamic Zones Discord Guide](https://discord.com/channels/942804740767625277/1368960355111538819)
 
 ---
 
