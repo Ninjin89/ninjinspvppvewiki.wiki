@@ -15,8 +15,10 @@ The Zones.json file controls all zone-related configurations in the NinjinsPvPPv
 ### Main Zones Array
 The `Zones` array contains all active zones on the server. Each zone can be either a Circle or Polygon shape with various configuration options.
 
+
 ### Dynamic Zone Defaults
 The file also includes default configurations for dynamic zones that are created automatically for events like airdrops, helicopter crashes, contaminated areas, and more.
+Everything that is not inside `Zones` array and is on its own is a Dynamic Zone.[Dynamic Zones Discord Guide](https://discord.com/channels/942804740767625277/1368960355111538819)
 
 ---
 
