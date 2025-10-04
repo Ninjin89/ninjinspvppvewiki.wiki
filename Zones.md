@@ -416,7 +416,7 @@ Hide zone when nested inside other zones.
 ```json
 "HideWhenNested": 0
 ```
-
+> THIS IS NO LONGER WORKING !!!
 ---
 
 ## Expansion Mod Integration
