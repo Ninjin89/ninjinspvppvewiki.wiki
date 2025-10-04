@@ -4,7 +4,23 @@ This document explains the logging behavior of the NinjinsPvPPvE mod based on di
 
 ## Log Level Overview
 
-The logging system uses 7 different levels (0-6) to control what gets logged. Each level includes all lower levels plus its specific level.
+The logging system uses **7 different levels (0-6)** to control what gets logged. Each level includes all lower levels plus its specific level.
+
+### Log File Location
+
+Log files are automatically created and stored in the following directory structure:
+
+```
+[Server Profile]/NinjinsPvPPvE/Logging/Logs/
+```
+
+**Common profile locations:**
+- `profiles/NinjinsPvPPvE/Logging/Logs/`
+- `config/NinjinsPvPPvE/Logging/Logs/`
+- `configs/NinjinsPvPPvE/Logging/Logs/`
+- `profile/NinjinsPvPPvE/Logging/Logs/`
+
+> **Note:** The exact path depends on your server's profile configuration. This is where all mod settings and logs are stored.
 
 | Log Level | Name | Description | Logged Levels |
 |-----------|------|-------------|---------------|
@@ -155,22 +171,38 @@ The log level is controlled by the `LoggingLevel` setting in `MainConfig.json`:
 }
 ```
 
-## Log File Location
+## Log File Details
 
-Log files are created in the following location:
+### File Naming Convention
+
+Log files are created with the following naming pattern:
 ```
-NinjinsPvPPvE/Logs/[timestamp].log
+[timestamp].log
 ```
 
-The timestamp format is: `YYYY-MM-DD_HH-MM-SS`
+**Timestamp format:** `YYYY-MM-DD_HH-MM-SS`
 
-## Special Notes
+**Example:** `2024-01-15_14-30-25.log`
+
+## Important Notes
+
+### Special Behavior
 
 - **Level 5 is special**: It only logs warnings and kill/damage events, not critical errors
 - **Level 0**: Completely disables logging and no logfile is created
 - **Level 6**: Logs everything regardless of the specific log function used
+
+### File Management
+
 - **Log files**: Created with timestamps and rotated per session
-- **Performance**: Higher log levels may impact server performance due to increased I/O
+- **Automatic cleanup**: Old log files are not automatically deleted
+- **Storage**: Logs accumulate over time, monitor disk space usage
+
+### Performance Considerations
+
+- **Higher log levels**: May impact server performance due to increased I/O operations
+- **Level 0**: Best performance, no logging overhead
+- **Level 6**: Maximum logging, highest performance impact
 
 ---
 
@@ -183,3 +215,40 @@ The timestamp format is: `YYYY-MM-DD_HH-MM-SS`
 | **Development** | 4-5 | Full debugging information |
 | **PvP Focus** | 5 | Focus on combat events and warnings |
 | **Troubleshooting** | 6 | Maximum information for problem solving |
+
+---
+
+## Quick Start Guide
+
+### For New Servers
+1. **Start with Level 3** for general monitoring
+2. **Monitor performance** and adjust as needed
+3. **Check log files** regularly for issues
+4. **Increase level** only when troubleshooting
+
+### For Existing Servers
+1. **Check current level** in MainConfig.json
+2. **Review log files** for any issues
+3. **Adjust level** based on your needs
+4. **Monitor performance** after changes
+
+---
+
+## Troubleshooting
+
+### Common Issues
+
+**Logs not appearing:**
+- Check if `LoggingLevel` is set to 0
+- Verify log file directory exists
+- Check file permissions
+
+**Performance issues:**
+- Lower the log level
+- Check disk space
+- Monitor I/O usage
+
+**Missing log files:**
+- Verify server profile path
+- Check directory permissions
+- Ensure mod is properly loaded
