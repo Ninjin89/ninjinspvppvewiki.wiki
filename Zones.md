@@ -68,11 +68,12 @@ Defines the zone type and behavior:
 ---
 
 ### `priority`
-**Type:** `Integer`  
+**Type:** `Integer`   
+**Lowest Value:** `1`
+**Highest Value:** `15` 
 **Default:** `10`  
-**Maximum:** `15`  
 
-Defines precedence when zones overlap. Higher number wins. Use higher value for the zone that should overlap, if you want to merge use same priority level.
+Defines precedence when zones overlap. Higher number wins. Use higher value for the zone that should overlap, if you want to merge use same priority level. **Make sure** it is not set to `0` otherwise it wont work.
 
 [Video Guide: Zone Priority](https://www.youtube.com/watch?v=8LBmpoxzPxA)
 
