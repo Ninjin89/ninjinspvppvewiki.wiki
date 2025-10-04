@@ -1261,3 +1261,26 @@ Default settings for territory flag zones.
 - **Safe Zones**: `type: 5` - No damage, safe area
 - **Raid Zones**: `type: 4` - Special raiding mechanics
 - **Visual Zones**: `type: 3` - Display only, no effects
+
+#### Zone Not Visible
+- Check `Hide` is set to `0`
+- Verify `drawShape` is set to `1`
+- Check zone color values are valid (0-255) and not transparent
+
+#### Custom Messages Not Showing
+- Set `enableCustomMessages` to `1`
+- Verify message text is not empty
+- Check notification color value
+
+#### Zone Behavior Issues
+- Verify `type` parameter matches desired zone behavior
+- Check `priority` is appropriate for your use case
+- Ensure `radius` is reasonable for the area
+- Ensure `name` is unique.
+
+### Debug Steps
+
+1. **Check Server Logs** - Look for zone creation messages
+2. **Verify Configuration** - Double-check JSON syntax
+
+---
