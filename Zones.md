@@ -29,6 +29,9 @@ Everything that is not inside `Zones` array and is on its own is a Dynamic Zone:
 **Required:** Yes  
 Unique name used internally for identifying the zone.
 
+> **Make sure it is unique! Otherwise, things like exit/enter notifications may break, look at:**
+[FAQ](https://github.com/Ninjin89/ninjinspvppvewiki/wiki/FAQ#exit-countdown-notification-is-stuck)
+
 ```json
 "name": "PVE AREA"
 ```
@@ -68,11 +71,6 @@ Defines the zone type and behavior:
 **Type:** `Integer`  
 **Default:** `10`  
 Defines precedence when zones overlap. Higher number wins. Use higher value for the zone that should overlap, if you want to merge use same priority level.
-
-**Example:**
-- Priority `10`: Normal zone
-- Priority `15`: Overlaps normal zones
-- Priority `20`: Overlaps both normal and priority 15 zones
 
 [Video Guide: Zone Priority](https://www.youtube.com/watch?v=8LBmpoxzPxA)
 
