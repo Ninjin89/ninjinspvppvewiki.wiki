@@ -1,4 +1,4 @@
-# NinjinsPvPPvE Mod Wiki
+# Ninjins-PvP-PvE Mod Wiki
 
 Welcome to the comprehensive documentation for the NinjinsPvPPvE mod. This wiki contains all the information you need to configure and manage your DayZ server with advanced PvP/PvE zone systems.
 
