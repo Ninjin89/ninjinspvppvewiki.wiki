@@ -587,24 +587,6 @@ Activates flagpole-based zone generation.
 
 ---
 
-### `TerritoryFlagZoneEnableCustomMessages`
-**Type:** `Boolean (0 or 1)`  
-Enables or disables custom notification messages for territory flag zones.
-
----
-
-### `TerritoryFlagEnterMessage`
-**Type:** `String`  
-Custom message shown when entering a flag-based territory zone.
-
----
-
-### `TerritoryFlagExitMessage`
-**Type:** `String`  
-Custom message shown when exiting a flag-based territory zone.
-
----
-
 ## `TerritoryFlagZoneCreateMode`
 **Type:** `Integer`
 
@@ -618,93 +600,6 @@ Custom message shown when exiting a flag-based territory zone.
 **Type:** `Float`
 
 Scan interval for flagpole status (in seconds).
-
----
-
-## `TerritoryFlagZoneRadius`
-**Type:** `Float`
-
-Size of the flag-generated zone.
-
----
-
-## `TerritoryFlagZoneType`
-**Type:** `Integer`
-
-- `1`: PvP
-- `2`: PvE
-- `3`: Visual
-- `4`: Raid
-
----
-
-## `TerritoryFlagZonePriority`
-**Type:** `Integer`
-
-Sets the zone override level.
-
----
-
-## `TerritoryFlagZoneForceFirstPerson`
-**Type:** `Boolean (0 or 1)`
-
-Enforce first-person mode in this zone.
-
----
-
-## `TFrNmFBpzPfDvDX8m4i7KdjsoNxzK2E62ages`
-**Type:** `Boolean (0 or 1)`
-
-Toggle for entry/exit messages in flag zones.
-
----
-
-## `TerritoryFlagNotificationTitle`, `EnterMessage`, `ExitMessage`
-**Type:** `String`
-
-Text strings for notifications.
-
----
-
-## `TerritoryFlagNotificationColor`
-**Type:** `Integer`
-
-Notification color for flag zone alerts.
-
----
-
-## `TerritoryFlagZoneIcon`
-**Type:** `String`
-
-Icon path for flag zone messages.
-
----
-
-## `TerritoryFlagZoneDays`
-**Type:** `String`
-
-Days this zone is active (e.g. `Monday Tuesday`).
-
----
-
-## `TerritoryFlagZoneStartHour`, `TerritoryFlagZoneEndHour`
-**Type:** `Integer`
-
-Time range the zone is active.
-
----
-
-## `TerritoryFlagZoneDrawCircle`
-**Type:** `Boolean (0 or 1)`
-
-Enables drawing the circle on the map.
-
----
-
-## `TerritoryFlagZoneAlpha`, `TerritoryFlagZoneRed`, `TerritoryFlagZoneGreen`, `TerritoryFlagZoneBlue`
-**Type:** `Integer`
-
-ARGB color config for visual representation.
 
 ---
 
