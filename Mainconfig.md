@@ -389,6 +389,8 @@ Disables AI Zone scanning. *(This is a beta setting and currently does nothing e
 
 Automatically kills zombies that enter safe zones.
 
+> DOES NOT WORK WITH POLYGON ZONES!
+
 ```json
 "KillZombiesInSafeZone": 1
 ```
@@ -404,6 +406,8 @@ Automatically kills zombies that enter safe zones.
 
 Automatically kills animals that enter safe zones.
 
+> DOES NOT WORK WITH POLYGON ZONES!
+
 ```json
 "KillAnimalsInSafeZone": 1
 ```
@@ -418,6 +422,8 @@ Automatically kills animals that enter safe zones.
 - `1` = Enabled
 
 Automatically deletes items that enter safe zones.
+
+> DOES NOT WORK WITH POLYGON ZONES!
 
 ```json
 "DeleteItemsInSafeZone": 1
