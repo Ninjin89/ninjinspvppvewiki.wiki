@@ -18,7 +18,7 @@ Welcome to the comprehensive documentation for the NinjinsPvPPvE mod. This wiki 
 - [Troubleshooting](FAQ) - Common issues and solutions
 
 ### Additional Resources
-- [Example Configs](Example-Configs) - Pre-configured examples for different server types
+- [Example Configs](Example-Configs) - Pre-configured examples for different cases
 - [FAQ](FAQ) - Frequently asked questions and answers
 
 ---
