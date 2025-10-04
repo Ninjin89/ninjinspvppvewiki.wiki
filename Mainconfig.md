@@ -2040,4 +2040,3 @@ Title for the map legend.
 ### Color Tools
 - **HTML Color Picker:** [htmlcolorcodes.com/color-picker](https://htmlcolorcodes.com/color-picker/)
 - **ARGB Converter:** https://argb-int-calculator.netlify.app/
-- **Color Values:** https://argb-int-calculator.netlify.app/
