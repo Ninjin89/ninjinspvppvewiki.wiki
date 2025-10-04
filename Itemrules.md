@@ -1,7 +1,6 @@
 # ItemRules Configuration Documentation
 
 This document provides comprehensive documentation for all ItemRules settings available in the ItemRules.c file with JSON examples.
-**Can be outdated sometimes!**
 
 ## Overview
 
@@ -174,6 +173,30 @@ Prevents deploying listed items when the player is in a **Raid state**.
 ```
 
 > ⚠️ **Note:** These checks are based on **player state**, not zone location. If Global PvP is active, restrictions apply globally unless zone-specific logic is added later.
+
+---
+
+## Animal Protection Settings
+
+### `CantBeDamagedAnimalsinPvE`
+**Type:** `Array of String`  
+**Default:** `[]`  
+Prevents damage to listed animal classes inside PvE zones. Requires the NinjinsPvPPvE-Animal Mod.
+
+**Mod Required:** [NinjinsPvPPvE-Animal](https://steamcommunity.com/sharedfiles/filedetails/?id=3440985685)
+
+```json
+"CantBeDamagedAnimalsinPvE": []
+```
+
+**Example with common animals:**
+```json
+"CantBeDamagedAnimalsinPvE": [
+    "Animal_Cat",
+    "Animal_Horse", 
+    "Doggo"
+]
+```
 
 ---
 
@@ -359,11 +382,13 @@ The ItemRules configuration uses a caching system (`cachedConfig`) to improve pe
 
 ### Mod Dependencies
 - **Paintball**: **Mod Required:** [Delta Paintball](https://steamcommunity.com/sharedfiles/filedetails/?id=3447867663)
+- **Animal Protection**: **Mod Required:** [NinjinsPvPPvE-Animal](https://steamcommunity.com/sharedfiles/filedetails/?id=3440985685)
 
 ### Common Item Classnames
 - **Explosives**: `ExplosivesBase`, `M67Grenade`, `LargeGasCanister`
 - **Vehicles**: `Transport`, `CarScript`, `ExpansionHelicopterScript`
 - **Paintball**: `DLT_Bullet_Paintball_*`, `DLT_Paintball_Grenade_*`
+- **Animals**: `Animal_Cat`, `Animal_Horse`, `Doggo`
 
 ### Color Values
 - Use ARGB format for color values (e.g., `-256` for red)
