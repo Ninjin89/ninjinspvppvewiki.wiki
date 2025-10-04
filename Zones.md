@@ -268,7 +268,7 @@ IMPORTANT NOTE: LB Masters Admin Tools - Admin Mode, will avoid forcing into Fir
 ### `NoLogOut`
 **Type:** `Boolean (0 or 1)`  
 **Default:** `0`  
-Sets player state to `NoLogOut` (prevents logging out in the zone).
+Sets player state to `NoLogOut` (logging out in the zone will port the player to set position inside `NoLogOutTeleportPos`).
 
 ```json
 "NoLogOut": 0
