@@ -569,7 +569,7 @@ Disables fall damage in PvE zones.
 - `0` = Disabled
 - `1` = Enabled
 
-Disables arming explosives in PvE zones.
+Disables arming explosives in PvE zones (deletes the item tht gets armed maybe)
 
 ```json
 "DisableArmExplosivePvE": 0
@@ -900,6 +900,9 @@ Enables creation of airdrop zones.
 - `1` = Enabled
 
 Enables creation of AI mission zones.
+
+**Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+**Mod Required:** [Dynamic AI Missions for DayZ Expansion AI](https://steamcommunity.com/sharedfiles/filedetails/?id=3277130230)
 
 ```json
 "EnableAIMissionZoneCreation": 1
@@ -1379,6 +1382,8 @@ Path to safe zone icon image.
 **Default:** `0.494`  
 X position of zone icons.
 
+> PLAYERS CAN CHANGE THIS IN THEIR PLAYER SETTINGS (IF THEY DONT THESE SETTINGS APPLY FROM SERVER)
+
 ```json
 "IconPositionX": 0.49399998784065249
 ```
@@ -1389,6 +1394,8 @@ X position of zone icons.
 **Type:** `Float`  
 **Default:** `0.849`  
 Y position of zone icons.
+
+> PLAYERS CAN CHANGE THIS IN THEIR PLAYER SETTINGS (IF THEY DONT THESE SETTINGS APPLY FROM SERVER)
 
 ```json
 "IconPositionY": 0.8489999771118164
@@ -1401,6 +1408,8 @@ Y position of zone icons.
 **Default:** `48.0`  
 Width of zone icons.
 
+> PLAYERS CAN CHANGE THIS IN THEIR PLAYER SETTINGS (IF THEY DONT THESE SETTINGS APPLY FROM SERVER)
+
 ```json
 "IconWidth": 48.0
 ```
@@ -1411,6 +1420,8 @@ Width of zone icons.
 **Type:** `Float`  
 **Default:** `48.0`  
 Height of zone icons.
+
+> PLAYERS CAN CHANGE THIS IN THEIR PLAYER SETTINGS (IF THEY DONT THESE SETTINGS APPLY FROM SERVER)
 
 ```json
 "IconHeight": 48.0
@@ -1744,7 +1755,9 @@ Allows AI to damage players everywhere.
 ```json
 "AiToPlayerDamageEverywhere": 1
 ```
+
 **Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+
 ---
 
 ### `PlayerToAiDamageEverywhere`
@@ -1759,7 +1772,9 @@ Allows players to damage AI everywhere.
 ```json
 "PlayerToAiDamageEverywhere": 1
 ```
+
 **Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+
 ---
 
 ### `OnlyAllowAIToDoDamageIfPlayerIsPvP`
@@ -1774,7 +1789,9 @@ Only allows AI damage if player is in PvP status.
 ```json
 "OnlyAllowAIToDoDamageIfPlayerIsPvP": 0
 ```
+
 **Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+
 ---
 
 ### `OnlyAllowDamageToAIOnlyIfPlayerHasPvPStatus`
@@ -1789,7 +1806,9 @@ Only allows damage to AI if player has PvP status.
 ```json
 "OnlyAllowDamageToAIOnlyIfPlayerHasPvPStatus": 0
 ```
+
 **Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+
 ---
 
 ### `OnlyAllowAIToDoDamageIfPlayerIsPvE`
@@ -1804,7 +1823,9 @@ Only allows AI damage if player is in PvE status.
 ```json
 "OnlyAllowAIToDoDamageIfPlayerIsPvE": 0
 ```
+
 **Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+
 ---
 
 ### `OnlyAllowDamageToAIIfPlayerHasPvEStatus`
@@ -1819,7 +1840,9 @@ Only allows damage to AI if player has PvE status.
 ```json
 "OnlyAllowDamageToAIIfPlayerHasPvEStatus": 0
 ```
+
 **Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+
 ---
 
 ### `OnlyAllowAIToDamageInRaidMode`
@@ -1834,7 +1857,9 @@ Only allows AI damage in raid mode.
 ```json
 "OnlyAllowAIToDamageInRaidMode": 0
 ```
+
 **Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+
 ---
 
 ### `OnlyAllowPlayersToDamageAIInRaidMode`
@@ -1849,7 +1874,9 @@ Only allows players to damage AI in raid mode.
 ```json
 "OnlyAllowPlayersToDamageAIInRaidMode": 0
 ```
+
 **Mod Required:** [DayZ-Expansion-AI](https://steamcommunity.com/sharedfiles/filedetails/?id=2792982069)
+
 ---
 
 ## Territory Flag Settings
@@ -1859,9 +1886,9 @@ Only allows players to damage AI in raid mode.
 **Default:** `1`  
 Mode for creating territory flag zones.
 
-- `0` = Manual creation only
-- `1` = Automatic creation when flag is placed
-- `2` = Both manual and automatic
+- `0` = Lowered
+- `1` = Raised
+- `2` = Always
 
 ```json
 "TerritoryFlagZoneCreateMode": 1
