@@ -96,9 +96,6 @@ The item is:
             "drawShape": 1,
             "drawStrikeZone": 1,
             "UsesDisallowedVehicles": 0,
-            "days": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday",
-            "startHour": 0,
-            "endHour": 24
         }
     }
 ```
