@@ -1261,7 +1261,7 @@ Default settings for territory flag zones.
 ### Expansion Mod
 - **Icon List**: https://github.com/salutesh/DayZ-Expansion-Scripts/wiki/%5BServer-Hosting%5D-List-of-default-icon-names
 
-### Common Zone Types
+### Zone Types
 - **PvP Zones**: `type: 1` - Full combat allowed
 - **PvE Zones**: `type: 2` - No player damage
 - **Safe Zones**: `type: 5` - No damage, safe area
