@@ -1125,6 +1125,16 @@ Disables toxic exposure damage in PvE zones.
 
 ## Vehicle Settings
 
+### `VehicleZoneCheckInterval`
+**Type:** `Float`  
+**Default:** `5.0`  
+Interval in seconds for checking vehicle zones (requires NinjinsPvPPvE_Vehicles).
+
+**Mod Required:** [Ninjins-PvP-PvE-Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3441017188)
+
+
+---
+
 ### `NoVehicleZoneExitBlockDelayMS`
 **Type:** `Integer`  
 **Default:** `1000`  
