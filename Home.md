@@ -6,16 +6,16 @@ Welcome to the comprehensive documentation for the NinjinsPvPPvE mod. This wiki 
 
 
 ### Core Configuration
-- [Item Rules](ItemRules_Wiki.md) - Configure item behavior and restrictions
-- [Main Config](MainConfig_Settings_Documentation.md) - Primary mod configuration settings
-- [Zones](Zones_Wiki.md) - Zone creation and management
-- [Admins](AdminConfig_Wiki.md) - Administrator configuration and permissions
+- [Item Rules](Itemrules) - Configure item behavior and restrictions
+- [Main Config](Mainconfig) - Primary mod configuration settings
+- [Zones](Zones) - Zone creation and management
+- [Admins](Admins) - Administrator configuration and permissions
 
 ### Resources
-- [GUI Icons](GUI_Icons_Reference.md) - Complete icon reference for UI elements
-- [Logging Levels](Logging_Behavior.md) - Logging configuration and behavior
-- [Event Item Guide](Event_Items_Guide.md) - Dynamic zone creation with event items
-- [Troubleshooting](Troubleshooting_Guide.md) - Common issues and solutions
+- [GUI Icons](Icons) - Complete icon reference for UI elements
+- [Logging Levels](LogLevels) - Logging configuration and behavior
+- [Event Item Guide](Event-Item-Guide-‐-Convoy,-Police-Situation) - Dynamic zone creation with event items
+- [Troubleshooting](FAQ) - Common issues and solutions
 
 ### Additional Resources
 - [Example Configs](Example-Configs) - Pre-configured examples for different server types
