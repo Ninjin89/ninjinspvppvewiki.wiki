@@ -240,16 +240,16 @@ You can setup what can be damaged and what not in Item-Rules Editor and in MainC
 
 If you're still experiencing issues:
 
-1. **Check the logs** with appropriate log level (see [Logging Behavior](Logging_Behavior.md))
+1. **Check the logs** with appropriate log level [Logging Behavior](https://github.com/Ninjin89/ninjinspvppvewiki/wiki/LogLevels)
 2. **Verify your configuration** matches the examples in the wiki
 3. **Test with a fresh zone** to rule out configuration issues
-4. **Join the Discord** for community support
+4. **Join the Discord** for community support: https://discord.gg/mEPT9KNSxs
 
 ---
 
 ## Related Documentation
 
-- [MainConfig Settings](MainConfig_Settings_Documentation.md)
-- [ItemRules Configuration](ItemRules_Wiki.md)
-- [Zones Configuration](Zones_Wiki.md)
-- [Logging Behavior](Logging_Behavior.md)
+- [MainConfig Settings](https://github.com/Ninjin89/ninjinspvppvewiki/wiki/Mainconfig)
+- [ItemRules Configuration](https://github.com/Ninjin89/ninjinspvppvewiki/wiki/Itemrules)
+- [Zones Configuration](https://github.com/Ninjin89/ninjinspvppvewiki/wiki/Zones)
+- [Logging Behavior](https://github.com/Ninjin89/ninjinspvppvewiki/wiki/LogLevels)
