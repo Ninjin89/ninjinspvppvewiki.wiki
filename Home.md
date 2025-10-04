@@ -15,7 +15,7 @@ Welcome to the comprehensive documentation for the NinjinsPvPPvE mod. This wiki 
 - [GUI Icons](Icons) - Complete icon reference for UI elements
 - [Logging Levels](LogLevels) - Logging configuration and behavior
 - [Event Item Guide](Event-Item-Guide-‐-Convoy,-Police-Situation) - Dynamic zone creation with event items
-- [Troubleshooting](FAQ) - Common issues and solutions
+- [FAQ](FAQ) - Frequently asked questions and answers
 
 ### Additional Resources
 - [Example Configs](Example-Configs) - Pre-configured examples for different cases
