@@ -1295,6 +1295,8 @@ Warning text for no-vehicle zones.
 "NoVehicleWarningText": "Warning: Half time over, exit the Zone with Vehicle in {countdown} seconds!"
 ```
 
+> `{countdown}` will show left time (countdown), if you do not want to show it, remove this.
+
 ---
 
 ### `NoVehicleWarningEffect`
@@ -1955,6 +1957,8 @@ Message when item deployment is blocked in PvE zones.
 "MessageBlockedItemDeployInPvE": "Deploying {item} is blocked in PvE zone."
 ```
 
+> `{item}` will show the item used to deploy, remove that if you do not want to show it in the Notification.
+
 ---
 
 ### `MessageBlockedItemDeployInPvP`
@@ -1966,6 +1970,8 @@ Message when item deployment is blocked in PvP zones.
 "MessageBlockedItemDeployInPvP": "Deploying {item} is blocked in PvP zone."
 ```
 
+> `{item}` will show the item used to deploy, remove that if you do not want to show it in the Notification.
+
 ---
 
 ### `MessageBlockedItemDeployInRaid`
@@ -1976,6 +1982,8 @@ Message when item deployment is blocked in raid mode.
 ```json
 "MessageBlockedItemDeployInRaid": "Deploying {item} is blocked in Raid mode."
 ```
+
+> `{item}` will show the item used to deploy, remove that if you do not want to show it in the Notification.
 
 ---
 
