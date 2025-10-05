@@ -1537,20 +1537,6 @@ Sets the logging level for debug output.
 
 ## Expansion Mod Integration
 
-### `ExpansionReputationPenealtyPveEsPvE`
-**Type:** `Integer`  
-**Default:** `0`  
-Reputation penalty for PvE vs PvE in Expansion mod.
-
-**Range:** `-1000` to `1000` (negative values reduce reputation, positive values increase it)
-
-**Mod Required:** [DayZ-Expansion-Hardline](https://steamcommunity.com/sharedfiles/filedetails/?id=2828487396)
-
-```json
-"ExpansionReputationPenealtyPveEsPvE": 0
-```
-
----
 
 ### `EnableExpansionReputationPenaltyPvEvsPvE`
 **Type:** `Boolean (0 or 1)` 
@@ -1567,6 +1553,22 @@ Enables reputation penalty for PvE vs PvE in Expansion mod.
 ```
 
 ---
+
+### `ExpansionReputationPenealtyPveEsPvE`
+**Type:** `Integer`  
+**Default:** `0`  
+Reputation penalty for PvE vs PvE in Expansion mod.
+
+**Amount:** How much Reputation points should be removed.
+
+**Mod Required:** [DayZ-Expansion-Hardline](https://steamcommunity.com/sharedfiles/filedetails/?id=2828487396)
+
+```json
+"ExpansionReputationPenealtyPveEsPvE": 0
+```
+
+---
+
 
 ### `ExpansionGroupsFriendlyFireDisabled`
 **Type:** `Boolean (0 or 1)` 
