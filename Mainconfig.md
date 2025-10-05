@@ -193,7 +193,7 @@ Enables drawing zone names on the map.
 ### `LB_AdminMapZones`
 **Type:** `Boolean (0 or 1)`  
 **Default:** `1`  
-Enables zone display on admin map (LootBox integration).
+Enables zone display on admin map.
 
 - `0` = Disabled
 - `1` = Enabled
@@ -209,7 +209,7 @@ Enables zone display on admin map (LootBox integration).
 ### `LB_DrawMiniMapZones`
 **Type:** `Integer`  
 **Default:** `0`  
-Controls mini-map zone drawing (LootBox integration).
+Controls mini-map zone drawing.
 
 - `0` = Disabled
 - `1` = Enabled
@@ -225,7 +225,7 @@ Controls mini-map zone drawing (LootBox integration).
 ### `LB_MiniMapDrawNames`
 **Type:** `Integer`  
 **Default:** `0`  
-Controls mini-map zone name drawing (LootBox integration).
+Controls mini-map zone name drawing.
 
 - `0` = Disabled
 - `1` = Enabled
@@ -1722,7 +1722,7 @@ Color for lockpicking notifications (ARGB format).
 - `1` = Enabled
 
 
-Restricts ATM robbery to PvP zones only (LootBox integration).
+Restricts ATM robbery to PvP zones only.
 
 ```json
 "LB_ATMRobberyOnlyInPvP": 0
@@ -1737,7 +1737,7 @@ Restricts ATM robbery to PvP zones only (LootBox integration).
 - `0` = Disabled
 - `1` = Enabled
 
-Enables ATM robbery zone creation (LootBox integration).
+Enables ATM robbery zone creation.
 
 ```json
 "LB_ATMRobberyEnableZoneCreation": 0
