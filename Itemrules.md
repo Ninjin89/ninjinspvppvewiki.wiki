@@ -275,81 +275,87 @@ Creates a temporary zone around an item when it's spawned to the ground. The ite
 
 **Example:**
 ```json
-"CreateZoneWhenItemSpawned": {
-    "ItemClassNameHere": {
-        "zoneMinHeight": 0.0,
-        "zoneMaxHeight": 0.0,
-        "ignoreHeightCheck": 0,
-        "ZonelabelOffsetX_Meters": 0.0,
-        "ZonelabelOffsetZ_Meters": 0.0,
-        "ZoneLabelColor": -256,
-        "type": 1,
-        "priority": 5,
-        "NoLogOut": 0,
-        "NoLogOutTeleportPos": [0.0, 0.0, 0.0],
-        "Hide": 0,
-        "HideWhenNested": 1,
-        "DrawNoBuildShape": 0,
-        "enableCustomMessages": 0,
-        "customTitle": " ",
-        "customMessageEnter": "You entered an Item-based Zone!",
-        "customMessageExit": "You exited the Item-based Zone!",
-        "customIcon": "Helicopter",
-        "notificationColor": -256,
-        "dayConfigs": [
-            {
-                "dayName": "Monday",
-                "startHour": 0,
-                "endHour": 24
-            },
-            {
-                "dayName": "Tuesday",
-                "startHour": 0,
-                "endHour": 24
-            },
-            {
-                "dayName": "Wednesday",
-                "startHour": 0,
-                "endHour": 24
-            },
-            {
-                "dayName": "Thursday",
-                "startHour": 0,
-                "endHour": 24
-            },
-            {
-                "dayName": "Friday",
-                "startHour": 0,
-                "endHour": 24
-            },
-            {
-                "dayName": "Saturday",
-                "startHour": 0,
-                "endHour": 24
-            },
-            {
-                "dayName": "Sunday",
-                "startHour": 0,
-                "endHour": 24
-            }
-        ],
-        "zoneAlpha": 255,
-        "zoneRed": 255,
-        "zoneGreen": 0,
-        "zoneBlue": 0,
-        "forceFirstPerson": 1,
-        "radius": 250.0,
-        "offsetMinMultiplier": 0.0,
-        "offsetMaxMultiplier": 0.0,
-        "EnableExpansion3DMarker": 1,
-        "OnlyAllowExpansion2DMarker": 0,
-        "ExpansionMarkerName": "",
-        "Expansion3DIcon": "",
-        "drawShape": 1,
-        "drawStrikeZone": 1,
-        "UsesDisallowedVehicles": 0
+   "CreateZoneWhenItemSpawned": {
+        "Ninjin_EventItem1": {
+            "zoneMinHeight": 0.0,
+            "zoneMaxHeight": 0.0,
+            "ignoreHeightCheck": 0,
+            "ZonelabelOffsetX_Meters": 0.0,
+            "ZonelabelOffsetZ_Meters": 0.0,
+            "ZoneLabelColor": -256,
+            "type": 1,
+            "priority": 10,
+            "NoLogOut": 0,
+            "NoLogOutTeleportPos": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Hide": 0,
+            "HideWhenNested": 0,
+            "DrawNoBuildShape": 0,
+            "enableCustomMessages": 1,
+            "customTitle": " ",
+            "customMessageEnter": "You entered an Item-based Zone!",
+            "customMessageExit": "You exited the Item-based Zone!",
+            "customIcon": "Helicopter",
+            "notificationColor": -256,
+            "dayConfigs": [
+                {
+                    "dayName": "Monday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Tuesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Wednesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Thursday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Friday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Saturday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Sunday",
+                    "startHour": 0,
+                    "endHour": 24
+                }
+            ],
+            "zoneAlpha": 255,
+            "zoneRed": 255,
+            "zoneGreen": 0,
+            "zoneBlue": 0,
+            "forceFirstPerson": 1,
+            "radius": 250.0,
+            "offsetMinMultiplier": 0.0,
+            "offsetMaxMultiplier": 0.0,
+            "EnableExpansion3DMarker": 1,
+            "OnlyAllowExpansion2DMarker": 0,
+            "ExpansionMarkerName": "Helicopter Crash",
+            "Expansion3DIcon": "Helicopter",
+            "drawShape": 1,
+            "drawStrikeZone": 1,
+            "UsesDisallowedVehicles": 0,
+            "allowedWeapons": [],
+            "blacklistedWeapons": []
+        }
     }
-}
 ```
 
 ---
