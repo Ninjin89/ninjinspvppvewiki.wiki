@@ -588,93 +588,6 @@ Add your event item configuration to the `CreateZoneWhenItemSpawned` section:
 
 ---
 
-## 🔧 Configuration Parameters
-
-### Zone Properties
-
-| Parameter | Type | Description | Default |
-|-----------|------|-------------|---------|
-| `radius` | Float | Zone radius in meters | 250.0 |
-| `type` | Integer | Zone type (1=PvE, 2=PvP, 3=Safe, etc.) | 1 |
-| `priority` | Integer | Zone priority (higher = more important) | 5 |
-| `zoneAlpha` | Integer | Zone transparency (0-255) | 255 |
-| `zoneRed` | Integer | Red color component (0-255) | 255 |
-| `zoneGreen` | Integer | Green color component (0-255) | 0 |
-| `zoneBlue` | Integer | Blue color component (0-255) | 0 |
-
-### Height and Position Settings
-
-| Parameter | Type | Description | Default |
-|-----------|------|-------------|---------|
-| `zoneMinHeight` | Float | Minimum height for zone activation | 0.0 |
-| `zoneMaxHeight` | Float | Maximum height for zone activation | 0.0 |
-| `ignoreHeightCheck` | Integer | Ignore height restrictions (0/1) | 0 |
-| `ZonelabelOffsetX_Meters` | Float | X offset for zone label in meters | 0.0 |
-| `ZonelabelOffsetZ_Meters` | Float | Z offset for zone label in meters | 0.0 |
-| `offsetMinMultiplier` | Float | Minimum offset multiplier for zone center | 0.0 |
-| `offsetMaxMultiplier` | Float | Maximum offset multiplier for zone center | 0.0 |
-
-### Behavior Settings
-
-| Parameter | Type | Description | Default |
-|-----------|------|-------------|---------|
-| `forceFirstPerson` | Integer | Force first person view (0/1) | 1 |
-| `NoLogOut` | Integer | Prevent logout in zone (0/1) | 0 |
-| `NoLogOutTeleportPos` | Array | Teleport position when logout blocked | [0.0, 0.0, 0.0] |
-| `Hide` | Integer | Hide zone from players (0/1) | 0 |
-| `HideWhenNested` | Integer | Hide when inside another zone (0/1) | 1 |
-| `DrawNoBuildShape` | Integer | Draw no-build zone shape (0/1) | 0 |
-| `drawShape` | Integer | Draw zone shape (0/1) | 1 |
-| `drawStrikeZone` | Integer | Draw strike zone lines (0/1) | 1 |
-| `UsesDisallowedVehicles` | Integer | Use vehicle restrictions (0/1) | 0 |
-
-### Custom Messages and Notifications
-
-| Parameter | Type | Description | Default |
-|-----------|------|-------------|---------|
-| `enableCustomMessages` | Integer | Enable custom messages (0/1) | 0 |
-| `customTitle` | String | Custom notification title | " " |
-| `customMessageEnter` | String | Message when entering zone | "You entered an Item-based Zone!" |
-| `customMessageExit` | String | Message when exiting zone | "You exited the Item-based Zone!" |
-| `customIcon` | String | Custom icon name | "Helicopter" |
-| `notificationColor` | Integer | Notification color | -256 |
-| `ZoneLabelColor` | Integer | Zone label color | -256 |
-
-### Expansion Mod Integration
-
-| Parameter | Type | Description | Default |
-|-----------|------|-------------|---------|
-| `EnableExpansion3DMarker` | Integer | Enable 3D map marker (0/1) | 1 |
-| `OnlyAllowExpansion2DMarker` | Integer | Only allow 2D marker (0/1) | 0 |
-| `ExpansionMarkerName` | String | Name for expansion marker | "" |
-| `Expansion3DIcon` | String | Icon for expansion 3D marker | "" |
-
-### Day and Time Configuration
-
-| Parameter | Type | Description | Default |
-|-----------|------|-------------|---------|
-| `dayConfigs` | Array | Day-specific time configurations | All days 0-24h |
-| `dayName` | String | Day of the week | "Monday" |
-| `startHour` | Integer | Start hour (0-23) | 0 |
-| `endHour` | Integer | End hour (0-23) | 24 |
-
-### Zone Types Reference
-
-| Type | Description | Common Use Cases |
-|------|-------------|------------------|
-| `1` | PvE Zone | Player vs Environment, no PvP damage |
-| `2` | PvP Zone | Player vs Player, full combat allowed |
-| `3` | Safe Zone | No damage, no building, safe area |
-| `4` | Raid Zone | Special raiding rules, temporary |
-| `5` | No-Build Zone | Prevents construction |
-| `6` | Contaminated Zone | Toxic area with special effects |
-| `7` | Airdrop Zone | Special loot spawning area |
-| `8` | AI Mission Zone | AI-controlled mission area |
-| `9` | Lockpicking Zone | Vehicle lockpicking restrictions |
-| `10` | Custom Zone | User-defined behavior |
-
----
-
 ## Advanced Examples and Tips
 
 ### Example 8: Multi-Day Event with Different Times
@@ -765,12 +678,6 @@ Add your event item configuration to the `CreateZoneWhenItemSpawned` section:
 
 #### 5. **Random Zone Placement**
 - Use `offsetMinMultiplier` and `offsetMaxMultiplier` for random center placement
-
-#### 6. **Expansion Mod Integration**
-- Set `EnableExpansion3DMarker` to 1 for map markers
-- Use descriptive `ExpansionMarkerName` for better visibility
-- Choose appropriate `Expansion3DIcon` for zone type
----
 
 ## 🛠️ Troubleshooting
 
