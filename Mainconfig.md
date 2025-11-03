@@ -888,8 +888,7 @@ Enables creation of UH1Y helicopter zones.
 Enables creation of UHCJ187C130 wreck zones.
 
 ```json
-"    "EnableCJ187C130ZoneCreation": 1,
-": 1
+"EnableCJ187C130ZoneCreation": 1,
 ```
 
 ---
