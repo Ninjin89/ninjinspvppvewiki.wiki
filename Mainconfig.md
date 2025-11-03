@@ -877,6 +877,55 @@ Enables creation of UH1Y helicopter zones.
 
 ---
 
+### `    "EnableCJ187C130ZoneCreation": 1,
+`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of UHCJ187C130 wreck zones.
+
+```json
+"    "EnableCJ187C130ZoneCreation": 1,
+": 1
+```
+
+---
+
+
+### `EnableCJ187Mi8ZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of CJ187 Mi8 wreck zones.
+
+```json
+"EnableCJ187Mi8ZoneCreation": 1
+```
+
+---
+
+
+### `EnableCJ187UH1ZoneCreation`
+**Type:** `Boolean (0 or 1)` 
+**Default:** `1`  
+
+- `0` = Disabled
+- `1` = Enabled
+
+Enables creation of CJ187 UH1 wreck zones.
+
+```json
+"EnableCJ187UH1ZoneCreation": 1
+```
+
+---
+
 ### `EnableAirdropZoneCreation`
 **Type:** `Boolean (0 or 1)` 
 **Default:** `1`  
