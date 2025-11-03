@@ -300,6 +300,36 @@ If `1`, vehicles from `DisallowedVehicles` in `ItemRules.json` are blocked from 
 
 ---
 
+## Weapon Restrictions
+
+### `allowedWeapons`
+**Type:** `Strings Array`  
+
+Only allow the weapons listed here in the zone you have set up. You can use the exact classname, base class, or—if there are color variants like M4A1_Green, just using "M4A1" will allow all variants.
+
+```json
+"allowedWeapons": 
+[
+"M4A1"
+],
+```
+
+---
+
+### `blacklistedWeapons`
+**Type:** `Strings Array`  
+
+Will blacklist only a classname or base class, similar to allowedWeapons, but in reverse (it blocks only the specified ones and allows all others).
+
+```json
+"blacklistedWeapons": 
+[
+"M4A1",
+],
+```
+
+---
+
 ## Notification Settings
 
 ### `enableCustomMessages`
