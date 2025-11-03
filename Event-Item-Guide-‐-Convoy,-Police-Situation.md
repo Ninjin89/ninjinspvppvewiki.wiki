@@ -714,6 +714,10 @@ Add your event item configuration to the `CreateZoneWhenItemSpawned` section:
 ---
 
 ### Available Event Items
+- `Ninjin_EventItemPolice`
+- `Ninjin_EventItemConvoy`
+- `Ninjin_EventItemTrain`
+- `Ninjin_EventItemCustom`
 - `Ninjin_EventItem1`
 - `Ninjin_EventItem2`
 - `Ninjin_EventItem3`
