@@ -360,20 +360,6 @@ Creates a temporary zone around an item when it's spawned to the ground. The ite
 
 ---
 
-## Configuration Management
-
-### Automatic Initialization
-When ItemRules.json is first created, the system automatically populates default values for:
-- **PvEBlockedExplosivesDamage**: Common explosive types
-- **BypassZoneChecksGrenades**: Paintball grenades
-- **AllowedAmmoInPaintBallState**: Paintball ammo types
-- **DisallowedVehicles**: Common vehicle classes
-
-### Caching System
-The ItemRules configuration uses a caching system (`cachedConfig`) to improve performance. The cache is automatically refreshed when `LoadConfig(true)` is called with `forceReload = true`.
-
----
-
 ## Notes
 
 - Items must be on the ground to trigger zone creation via `CreateZoneWhenItemSpawned`
