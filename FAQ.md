@@ -26,7 +26,8 @@ If you're using a static zone and want to remove the name shown on the map, set:
 
 (A single space character.)
 
-> YOU HAVE TO USE EITHER EXPANSION MARKER SYSTEM OR MY LABEL SYSTEM. MY LABEL JUST PLACES THE NAME AT CENTER COORDINATES OF THE ZONE - No ICON DELIVERED.
+>** You have to use either the expansion marker system or my label system.**
+> **My label just places the name at the center coordinates of the zone — no icon function is delivered with my labels.**
 
 This suppresses map label rendering.
 
