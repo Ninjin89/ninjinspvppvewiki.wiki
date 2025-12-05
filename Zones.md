@@ -1094,6 +1094,178 @@ Default settings for territory flag zones.
 
 ---
 
+### `AnimatedDynamicHelicoptersMI8`
+Default settings for AnimatedDynamicHelicopters zones.
+```json
+      "AnimatedDynamicHelicoptersMI8": {
+        "zoneMinHeight": 0.0,
+        "zoneMaxHeight": 0.0,
+        "ignoreHeightCheck": 0,
+        "ZonelabelOffsetX_Meters": 0.0,
+        "ZonelabelOffsetZ_Meters": 0.0,
+        "ZoneLabelColor": -65536,
+        "type": 1,
+        "priority": 10,
+        "NoLogOut": 0,
+        "NoLogOutTeleportPos": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "Hide": 0,
+        "HideWhenNested": 0,
+        "DrawNoBuildShape": 0,
+        "enableCustomMessages": 1,
+        "customTitle": "Animated MI8 Crash Zone",
+        "customMessageEnter": "You entered the Animated MI8 crash zone!",
+        "customMessageExit": "You exited the Animated MI8 crash zone!",
+        "customIcon": "NinjinsPvPPvE/gui/helicopter.edds",
+        "notificationColor": -39886,
+        "dayConfigs": [
+            {
+                "dayName": "Monday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Tuesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Wednesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Thursday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Friday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Saturday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Sunday",
+                "startHour": 0,
+                "endHour": 24
+            }
+        ],
+        "zoneAlpha": 255,
+        "zoneRed": 255,
+        "zoneGreen": 100,
+        "zoneBlue": 50,
+        "forceFirstPerson": 1,
+        "radius": 100.0,
+        "offsetMinMultiplier": 0.0,
+        "offsetMaxMultiplier": 0.0,
+        "EnableExpansion3DMarker": 0,
+        "OnlyAllowExpansion2DMarker": 0,
+        "ExpansionMarkerName": "Animated MI8 Zone",
+        "Expansion3DIcon": "Helicopter",
+        "drawShape": 1,
+        "drawStrikeZone": 0,
+        "UsesDisallowedVehicles": 0,
+        "allowedWeapons": [],
+        "blacklistedWeapons": []
+    },
+```
+
+---
+
+### `AnimatedDynamicHelicoptersUH1`
+Default settings for AnimatedDynamicHelicopters zones.
+```json
+    "AnimatedDynamicHelicoptersUH1": {
+        "zoneMinHeight": 0.0,
+        "zoneMaxHeight": 0.0,
+        "ignoreHeightCheck": 0,
+        "ZonelabelOffsetX_Meters": 0.0,
+        "ZonelabelOffsetZ_Meters": 0.0,
+        "ZoneLabelColor": -65536,
+        "type": 1,
+        "priority": 10,
+        "NoLogOut": 0,
+        "NoLogOutTeleportPos": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "Hide": 0,
+        "HideWhenNested": 0,
+        "DrawNoBuildShape": 0,
+        "enableCustomMessages": 1,
+        "customTitle": "Animated UH1 Crash Zone",
+        "customMessageEnter": "You entered the Animated UH1 crash zone!",
+        "customMessageExit": "You exited the Animated UH1 crash zone!",
+        "customIcon": "NinjinsPvPPvE/gui/helicopter.edds",
+        "notificationColor": -10158286,
+        "dayConfigs": [
+            {
+                "dayName": "Monday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Tuesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Wednesday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Thursday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Friday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Saturday",
+                "startHour": 0,
+                "endHour": 24
+            },
+            {
+                "dayName": "Sunday",
+                "startHour": 0,
+                "endHour": 24
+            }
+        ],
+        "zoneAlpha": 255,
+        "zoneRed": 100,
+        "zoneGreen": 255,
+        "zoneBlue": 50,
+        "forceFirstPerson": 1,
+        "radius": 100.0,
+        "offsetMinMultiplier": 0.0,
+        "offsetMaxMultiplier": 0.0,
+        "EnableExpansion3DMarker": 0,
+        "OnlyAllowExpansion2DMarker": 0,
+        "ExpansionMarkerName": "Animated UH1 Zone",
+        "Expansion3DIcon": "Helicopter",
+        "drawShape": 1,
+        "drawStrikeZone": 0,
+        "UsesDisallowedVehicles": 0,
+        "allowedWeapons": [],
+        "blacklistedWeapons": []
+    }
+```
+
+---
+
 ## Complete Zone Examples
 
 ### Circle Zone Example
