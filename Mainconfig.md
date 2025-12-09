@@ -1535,6 +1535,95 @@ Color of safe zone icons (ARGB format).
 
 ---
 
+### `TerritoryImagePath`
+**Type:** `String`  
+**Default:** `""`  
+Territories now support an image path for icons.
+
+Path to territory icon image. If empty, no territory icon will be displayed.
+
+```json
+"TerritoryImagePath": ""
+```
+
+---
+
+### `TerritoryImagePathEnable`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Enables the territory image path.
+
+- `0` = Disabled (territory icon not shown)
+- `1` = Enabled (territory icon shown when player is in own territory)
+
+```json
+"TerritoryImagePathEnable": 0
+```
+
+---
+
+### `TerritoryIconOffsetX`
+**Type:** `Float`  
+**Default:** `0.06`  
+Territory icons can be X-offset.
+
+X position offset for territory icons.
+
+```json
+"TerritoryIconOffsetX": 0.06
+```
+
+---
+
+### `TerritoryIconOffsetY`
+**Type:** `Float`  
+**Default:** `0.0`  
+Territory icons can be Y-offset.
+
+Y position offset for territory icons.
+
+```json
+"TerritoryIconOffsetY": 0.0
+```
+
+---
+
+### `TerritoryIconWidth`
+**Type:** `Float`  
+**Default:** `48.0`  
+Width of territory icons.
+
+```json
+"TerritoryIconWidth": 48.0
+```
+
+---
+
+### `TerritoryIconHeight`
+**Type:** `Float`  
+**Default:** `48.0`  
+Height of territory icons.
+
+```json
+"TerritoryIconHeight": 48.0
+```
+
+---
+
+### `TerritoryIconColor`
+**Type:** `Integer`  
+**Default:** `-256`  
+Color of territory icons (ARGB format).
+
+**Default Color:** `-256` = Yellow  
+**Color Calculator:** Use [Color Picker](https://argb-int-calculator.netlify.app/)
+
+```json
+"TerritoryIconColor": -256
+```
+
+---
+
 ## Dynamic Zone Settings
 
 ### `RemoveDynamicZoneOnlyifNoPlayerInside`
@@ -1959,6 +2048,111 @@ Check interval for territory flag PvP zones.
 
 ---
 
+## Expansion Territory Settings
+
+### `CheckExpansionTerritories`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Expansion territories now validate presence and status for players.
+
+- `0` = Disabled
+- `1` = Enabled
+
+> This is a core feature for all Expansion Territory related settings. Must be enabled for other Expansion Territory features to work.
+
+```json
+"CheckExpansionTerritories": 0
+```
+
+---
+
+### `DrawExpansionTerritories`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Expansion territories can be drawn on the map.
+
+- `0` = Disabled
+- `1` = Enabled
+
+
+```json
+"DrawExpansionTerritories": 0
+```
+
+---
+
+### `DrawExpansionTerritoriesAdminsOnly`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Option to show expansion territories on the map only for admins.
+
+- `0` = Disabled (all players see territories if DrawExpansionTerritories is enabled)
+- `1` = Enabled (only admins see territories on the map)
+
+```json
+"DrawExpansionTerritoriesAdminsOnly": 0
+```
+
+---
+
+### `ExpansionTerritoryColor`
+**Type:** `Integer`  
+**Default:** `-256`  
+Territories can now have specified colors (ARGB format).
+
+**Default Color:** `-256` = Yellow  
+**Color Calculator:** https://argb-int-calculator.netlify.app/
+
+```json
+"ExpansionTerritoryColor": -256
+```
+
+---
+
+### `ShowExpansionTerritoryOwnerAsAdmin`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Show the owner on the map for admins.
+
+- `0` = Disabled
+- `1` = Enabled (admins see territory owner names on the map)
+
+```json
+"ShowExpansionTerritoryOwnerAsAdmin": 0
+```
+
+---
+
+### `ShowExpansionTerritoryMembersCountAsAdmin`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Show member count on the map for admins.
+
+- `0` = Disabled
+- `1` = Enabled (admins see territory member counts on the map)
+
+```json
+"ShowExpansionTerritoryMembersCountAsAdmin": 0
+```
+
+---
+
+### `AllowTrapSnapInOwnTerritory`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Traps can now snap in your own territory, but only for foreign players.
+
+- `0` = Disabled
+- `1` = Enabled (traps can snap in your own territory for foreign players)
+
+> Requires `CheckExpansionTerritories` to be enabled.
+
+```json
+"AllowTrapSnapInOwnTerritory": 0
+```
+
+---
+
 ## Item Deployment Settings
 
 ### `BlockItemDamageStateorZones`
@@ -2081,6 +2275,76 @@ Title for the map legend.
 
 ```json
 "mapLegendTitle": "Zone Legend"
+```
+
+---
+
+## Backup Settings
+
+### `EnableConfigBackups`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Enables automatic backup creation for configuration files.
+
+- `0` = Disabled (no automatic backups)
+- `1` = Enabled (creates backups on each server start)
+
+On each server start, creates a backup of all `.json` files in the config folder. Backups are stored in timestamped subfolders inside `AutomatedBackups`.
+
+```json
+"EnableConfigBackups": 1
+```
+
+---
+
+## Item Damage Settings
+
+### `AlwaysAllowDamageToItemsInPvE`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `0`  
+Always allow damage to clothing/items in PvE by other players.
+
+- `0` = Disabled (normal PvE item damage rules apply)
+- `1` = Enabled (items can always be damaged in PvE zones)
+
+> Requested for RP servers. This setting is not available in the Admin UI yet, only in mainconfig.json.
+
+```json
+"AlwaysAllowDamageToItemsInPvE": 0
+```
+
+---
+
+## Zone Creation Settings (Animated Dynamic Helicopters)
+
+### `EnableAnimatedDynamicHelicoptersMI8ZoneCreation`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Enables creation of Animated Dynamic Helicopters MI8 zones.
+
+- `0` = Disabled
+- `1` = Enabled
+
+**Mod Required:** [AnimatedDynamicHelicopters](https://steamcommunity.com/sharedfiles/filedetails/?id=YOUR_MOD_ID)
+
+```json
+"EnableAnimatedDynamicHelicoptersMI8ZoneCreation": 1
+```
+
+---
+
+### `EnableAnimatedDynamicHelicoptersUH1ZoneCreation`
+**Type:** `Boolean (0 or 1)`  
+**Default:** `1`  
+Enables creation of Animated Dynamic Helicopters UH1 zones.
+
+- `0` = Disabled
+- `1` = Enabled
+
+**Mod Required:** [AnimatedDynamicHelicopters](https://steamcommunity.com/sharedfiles/filedetails/?id=YOUR_MOD_ID)
+
+```json
+"EnableAnimatedDynamicHelicoptersUH1ZoneCreation": 1
 ```
 
 ---
