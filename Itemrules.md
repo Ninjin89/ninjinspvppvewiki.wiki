@@ -229,6 +229,30 @@ Paintball-compatible ammo types allowed if both players are in the Paintball sta
 
 ---
 
+## Trap Settings
+
+### `AllowedTrapsInPvE`
+**Type:** `Array of String`  
+**Default:** `[]`  
+Traps can now be allowed in PvE zones.
+
+List of trap classnames that are allowed to be deployed and function in PvE zones. Traps not in this list will be blocked in PvE zones.
+
+```json
+"AllowedTrapsInPvE": []
+```
+
+**Example with common traps:**
+```json
+"AllowedTrapsInPvE": [
+    "BearTrap",
+    "TripwireTrap",
+    "LandMineTrap"
+]
+```
+
+---
+
 ## Dynamic Zone Creation
 
 ### `CreateZoneWhenItemSpawned`
