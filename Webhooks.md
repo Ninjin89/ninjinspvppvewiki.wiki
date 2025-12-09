@@ -596,16 +596,3 @@ This example shows how to configure multiple endpoints, with one endpoint filter
 3. **Verify JSON syntax:**
    - Use a JSON validator to ensure your configuration file is valid
    - Common issues: missing commas, trailing commas, incorrect quotes
-
----
-
-## Notes
-
-- All boolean values use `0` for false and `1` for true
-- The configuration file is automatically created with default settings if it doesn't exist
-- Multiple endpoints can be configured in a single file
-- Each endpoint operates independently with its own settings
-- Zone filtering works in combination with event settings (both must match for a notification to be sent)
-- Privacy settings apply to all fields containing the relevant information (player names, coordinates, zone names)
-- Discord has rate limits; if you enable many events, you may hit limits
-- Never share your webhook URLs publicly; anyone with the URL can post to your channel
