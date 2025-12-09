@@ -10,6 +10,7 @@ Welcome to the comprehensive documentation for the NinjinsPvPPvE mod. This wiki 
 - [Main Config](Mainconfig) - Primary mod configuration settings
 - [Zones](Zones) - Zone creation and management
 - [Admins](Admins) - Administrator configuration and permissions
+- [Webhooks](Webhooks) - Alla bout Webhooks
 
 ### Resources
 - [GUI Icons](Icons) - Complete icon reference for UI elements
