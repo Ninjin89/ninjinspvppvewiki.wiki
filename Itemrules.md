@@ -386,7 +386,6 @@ Creates a temporary zone around an item when it's spawned to the ground. The ite
 ### CreateZoneWhenZombieSpawned
 
 ```json
-{
     "CreateZoneWhenZombieSpawned": {
         "ZmbF_PatientOld": {
             "zoneMinHeight": 0.0,
