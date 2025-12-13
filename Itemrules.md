@@ -382,6 +382,170 @@ Creates a temporary zone around an item when it's spawned to the ground. The ite
     }
 ```
 
+
+### CreateZoneWhenZombieSpawned
+
+```json
+{
+    "CreateZoneWhenZombieSpawned": {
+        "ZombieBase": {
+            "zoneMinHeight": 0.0,
+            "zoneMaxHeight": 0.0,
+            "ignoreHeightCheck": 0.0,
+            "ZonelabelOffsetX_Meters": 0.0,
+            "ZonelabelOffsetZ_Meters": 0.0,
+            "ZoneLabelColor": -65536,
+            "type": 1,
+            "priority": 10,
+            "NoLogOut": false,
+            "NoLogOutTeleportPos": "0 0 0",
+            "Hide": false,
+            "HideWhenNested": false,
+            "DrawNoBuildShape": false,
+            "enableCustomMessages": true,
+            "customTitle": "Zombie Zone",
+            "customMessageEnter": "You entered a zombie zone!",
+            "customMessageExit": "You left the zombie zone.",
+            "customIcon": "NinjinsPvPPvE/gui/zombie.edds",
+            "notificationColor": -65536,
+            "dayConfigs": [
+                {
+                    "dayName": "Monday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Tuesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Wednesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Thursday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Friday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Saturday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Sunday",
+                    "startHour": 0,
+                    "endHour": 24
+                }
+            ],
+            "zoneAlpha": 255,
+            "zoneRed": 255,
+            "zoneGreen": 0,
+            "zoneBlue": 0,
+            "forceFirstPerson": true,
+            "radius": 50.0,
+            "offsetMinMultiplier": 0.0,
+            "offsetMaxMultiplier": 0.0,
+            "EnableExpansion3DMarker": false,
+            "OnlyAllowExpansion2DMarker": false,
+            "ExpansionMarkerName": "",
+            "Expansion3DIcon": "",
+            "drawShape": true,
+            "drawStrikeZone": false,
+            "UsesDisallowedVehicles": false,
+            "allowedWeapons": [],
+            "blacklistedWeapons": []
+        },
+        "ZombieMummy": {
+            "zoneMinHeight": 0.0,
+            "zoneMaxHeight": 0.0,
+            "ignoreHeightCheck": 0.0,
+            "ZonelabelOffsetX_Meters": 0.0,
+            "ZonelabelOffsetZ_Meters": 0.0,
+            "ZoneLabelColor": -65536,
+            "type": 2,
+            "priority": 15,
+            "NoLogOut": false,
+            "NoLogOutTeleportPos": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Hide": false,
+            "HideWhenNested": false,
+            "DrawNoBuildShape": false,
+            "enableCustomMessages": true,
+            "customTitle": "Mummy PvE Zone",
+            "customMessageEnter": "Entered Mummy PvE Zone - Safe from PvP!",
+            "customMessageExit": "Left Mummy PvE Zone",
+            "customIcon": "NinjinsPvPPvE/gui/alarm.edds",
+            "notificationColor": -16711936,
+            "dayConfigs": [
+                {
+                    "dayName": "Monday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Tuesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Wednesday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Thursday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Friday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Saturday",
+                    "startHour": 0,
+                    "endHour": 24
+                },
+                {
+                    "dayName": "Sunday",
+                    "startHour": 0,
+                    "endHour": 24
+                }
+            ],
+            "zoneAlpha": 200,
+            "zoneRed": 0,
+            "zoneGreen": 255,
+            "zoneBlue": 0,
+            "forceFirstPerson": true,
+            "radius": 75.0,
+            "offsetMinMultiplier": 0.0,
+            "offsetMaxMultiplier": 0.0,
+            "EnableExpansion3DMarker": false,
+            "OnlyAllowExpansion2DMarker": false,
+            "ExpansionMarkerName": "",
+            "Expansion3DIcon": "",
+            "drawShape": true,
+            "drawStrikeZone": false,
+            "UsesDisallowedVehicles": true,
+            "allowedWeapons": [],
+            "blacklistedWeapons": []
+        }
+    }
+}
+```
+
 ---
 
 ## Notes
