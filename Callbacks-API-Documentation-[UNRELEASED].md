@@ -732,7 +732,7 @@ For issues or questions:
 
 ## Version Information
 
-This API is available in NinjinsPvPPvE version 1.0.0 and later.
+This API is available in NinjinsPvPPvE version 4.10 and later. (Unreleased yet)
 
 Last updated: 2025-12-15
 
