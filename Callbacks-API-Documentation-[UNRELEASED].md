@@ -1171,7 +1171,6 @@ void UIModInit()
    - Cache frequently accessed data
 
 4. **Error Handling**: 
-   - Wrap callback logic in try-catch if needed
    - Log errors for debugging
 
 5. **Unregistration**: 
@@ -1194,7 +1193,7 @@ For issues or questions:
 
 ## Version Information
 
-This API is available in NinjinsPvPPvE version 1.0.0 and later.
+This API is available in NinjinsPvPPvE version 4.10 and later.
 
 Last updated: 2025-12-15
 
