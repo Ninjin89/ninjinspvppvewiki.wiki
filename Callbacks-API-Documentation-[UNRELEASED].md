@@ -1155,6 +1155,132 @@ void UIModInit()
 }
 ```
 
+### Example 4: No Vehicle Zone
+
+Teleport Players out of zone to Green Mountain while in disallowed vehicleType.
+
+This example shows how to detect when players enter a specific zone and teleport them (and their vehicle) to a safe location if they're in a disallowed vehicle type. Players on foot or in allowed vehicles are not teleported.
+
+**File**: `NinjinsCallBackTestMod/scripts/5_Mission/NinjinsCallBackTest.c`
+
+```cpp
+// Handles zone enter/exit events and teleports the player to Green Mountain
+
+class NinjinsCallBackTest : ZoneEventCallback
+{
+    override void OnZoneEnter(PlayerBase player, ZoneBase zone)
+    {
+        if (!player || !zone)
+            return;
+        
+        string zoneName = zone.GetName();
+        
+        // Only teleport player for specific zone name
+        if (zoneName != "SoundZone")
+            return;
+        
+        string playerName = "Unknown";
+        if (player.GetIdentity())
+            playerName = player.GetIdentity().GetName();
+        
+        Print("[NinjinsCallBackTest] Player " + playerName + " entered zone: " + zoneName);
+        
+        // Teleport player to Green Mountain
+        vector greenMountainPos = "3710.86 402 5998.8";
+        
+        // List of disallowed vehicles, players in these vehicles WILL be teleported out
+        array<string> disallowedVehicles = {
+            "Boat_01_Orange",
+            "OffroadHatchback",
+            "CivilianSedan",
+            "Truck_01_Covered"
+        };
+        
+        // Handle vehicle teleportation, teleport OUT if player is IN a disallowed vehicle
+        HumanCommandVehicle hcv;
+        Transport transport;
+        bool isDisallowed = false;
+        string vehicleType = "";
+        
+        if (player.IsInTransport())
+        {
+            hcv = player.GetCommand_Vehicle();
+            if (hcv)
+            {
+                transport = hcv.GetTransport();
+                if (transport)
+                {
+                    vehicleType = transport.GetType();
+                    
+                    // Check if vehicle is in the disallowed list
+                    for (int i = 0; i < disallowedVehicles.Count(); i++)
+                    {
+                        if (vehicleType == disallowedVehicles[i])
+                        {
+                            isDisallowed = true;
+                            break;
+                        }
+                    }
+                    
+                    if (isDisallowed)
+                    {
+                        // Player is in a disallowed vehicle, teleport them out (teleport the vehicle with player)
+                        Print("[NinjinsCallBackTest] Player " + playerName + " is in disallowed vehicle (" + vehicleType + ") - TELEPORTING OUT to Green Mountain");
+                        transport.SetPosition(greenMountainPos);
+                    }
+                    else
+                    {
+                        // Player is in a vehicle but not a disallowed one, don't teleport
+                        Print("[NinjinsCallBackTest] Player " + playerName + " is in vehicle (" + vehicleType + ") but it's not disallowed - NOT teleporting");
+                    }
+                }
+            }
+        }
+        else
+        {
+            // Player is not in a vehicle, don't teleport
+            Print("[NinjinsCallBackTest] Player " + playerName + " is not in a vehicle - NOT teleporting");
+        }
+    }
+}
+```
+
+**File**: `NinjinsCallBackTestMod/scripts/5_Mission/MissionServer.c`
+
+```cpp
+modded class MissionServer extends MissionBase
+{
+	private ref NinjinsCallBackTest m_NinjinsCallBackTest;
+	
+	void ~MissionServer() {
+	}
+
+	void MissionServer()
+	{
+		Print("NinjinsCallBackTestMod mod has started !");
+	}
+	
+	override void OnInit()
+	{
+		super.OnInit();
+		
+		// Register zone event callback for teleportation
+		m_NinjinsCallBackTest = new NinjinsCallBackTest();
+		PlayerZoneController.RegisterZoneEventCallback(m_NinjinsCallBackTest);
+		
+		Print("[NinjinsCallBackTestMod] Zone callback registered successfully.");
+	}
+};
+```
+
+**Key Points:**
+
+1. **Vehicle Detection**: Uses `player.IsInTransport()` to check if player is in a vehicle
+2. **Vehicle Type Checking**: Compares vehicle type against a disallowed list
+3. **Teleportation**: Teleports the entire vehicle (with player inside) using `transport.SetPosition()`
+4. **Zone Filtering**: Only processes events for the specific zone name "SoundZone"
+5. **Safe Teleportation**: Players on foot or in allowed vehicles are not affected
+
 ---
 
 ## Best Practices
