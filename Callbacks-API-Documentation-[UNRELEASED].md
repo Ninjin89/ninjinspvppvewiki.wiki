@@ -1,6 +1,8 @@
-# NinjinsPvPPvE Callbacks API Documentation
+# NinjinsPvPPvE Callbacks API Documentation [UNRELEASED]
 
-This document provides a comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
+A comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
+
+(Currently this is fully AI written bcause i am lazy, i will double check this as soon as i can and its released)
 
 ## Table of Contents
 
