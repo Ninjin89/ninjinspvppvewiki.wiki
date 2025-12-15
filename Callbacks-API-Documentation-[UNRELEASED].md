@@ -1,6 +1,6 @@
-# NinjinsPvPPvE Callbacks API Documentation _**[UNRELEASED]**_
+# NinjinsPvPPvE Callbacks API Documentation
 
-A comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
+This document provides a comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
 
 ## Table of Contents
 
@@ -30,6 +30,49 @@ The NinjinsPvPPvE mod provides a callback system that allows other mods to hook 
 3. **ExitTimerCallback** - Fires when exit timers start, update, or expire
 4. **ZoneDrawingCallback** - Allows drawing custom zones on the map
 
+### Quick Start: Registering All Callbacks
+
+Here's an example of how to register all callback types in your mod's initialization:
+
+```cpp
+// In your mod's MissionServer.c file
+modded class MissionServer
+{
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Create callback instances
+        // NOTE: Enforce Script doesn't support multiple inheritance, so we use separate classes
+        MyZoneEventCallback zoneCallback = new MyZoneEventCallback();
+        MyPlayerStateChangeCallback stateCallback = new MyPlayerStateChangeCallback();
+        MyExitTimerCallback timerCallback = new MyExitTimerCallback();
+        
+        // Register server-side callbacks
+        PlayerZoneController.RegisterZoneEventCallback(zoneCallback);
+        PlayerZoneController.RegisterPlayerStateChangeCallback(stateCallback);
+        PlayerZoneController.RegisterExitTimerCallback(timerCallback);
+        
+        Print("[MyMod] All server-side callbacks registered successfully (zone, state, timer).");
+    }
+}
+
+// For client-side map drawing callbacks (e.g., in MissionGameplay.c or map menu Init)
+void MyModClientInit()
+{
+    MyZoneDrawingCallback drawingCallback = new MyZoneDrawingCallback();
+    MapDrawer.RegisterZoneDrawingCallback(drawingCallback);
+    
+    Print("[MyMod] Drawing callback registered successfully.");
+}
+```
+
+**Important Notes:**
+- **Server-side callbacks** (ZoneEvent, PlayerStateChange, ExitTimer) must be registered in `MissionServer.OnInit()` on the **server**
+- **Client-side callbacks** (ZoneDrawing) must be registered on the **client** (e.g., in `MissionGameplay.c` or map menu `Init()`)
+- Each callback type requires a separate class (Enforce Script doesn't support multiple inheritance)
+- Callbacks are registered globally and will fire for all players/events
+
 ---
 
 ## Zone Event Callbacks
@@ -58,7 +101,20 @@ class ZoneEventCallback
 **Server-side only** (zone events are server-side):
 
 ```cpp
-// In your mod's initialization (e.g., MissionServer.c)
+// In your mod's MissionServer.c file
+modded class MissionServer
+{
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Create and register the callback
+        MyZoneCallback myCallback = new MyZoneCallback();
+        PlayerZoneController.RegisterZoneEventCallback(myCallback);
+    }
+}
+
+// Define your callback class
 class MyZoneCallback : ZoneEventCallback
 {
     override void OnZoneEnter(PlayerBase player, ZoneBase zone)
@@ -82,13 +138,6 @@ class MyZoneCallback : ZoneEventCallback
         
         // Your custom logic here
     }
-}
-
-// Register the callback
-void MyModInit()
-{
-    MyZoneCallback myCallback = new MyZoneCallback();
-    PlayerZoneController.RegisterZoneEventCallback(myCallback);
 }
 ```
 
@@ -132,6 +181,20 @@ class PlayerStateChangeCallback
 **Server-side only**:
 
 ```cpp
+// In your mod's MissionServer.c file
+modded class MissionServer
+{
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Create and register the callback
+        MyStateCallback myCallback = new MyStateCallback();
+        PlayerZoneController.RegisterPlayerStateChangeCallback(myCallback);
+    }
+}
+
+// Define your callback class
 class MyStateCallback : PlayerStateChangeCallback
 {
     override void OnPlayerEnteredPvP(PlayerBase player)
@@ -153,12 +216,6 @@ class MyStateCallback : PlayerStateChangeCallback
     }
     
     // Implement all other methods...
-}
-
-void MyModInit()
-{
-    MyStateCallback myCallback = new MyStateCallback();
-    PlayerZoneController.RegisterPlayerStateChangeCallback(myCallback);
 }
 ```
 
@@ -213,6 +270,20 @@ ZONE_TYPE_SAFEZONE  // SafeZone
 **Server-side only**:
 
 ```cpp
+// In your mod's MissionServer.c file
+modded class MissionServer
+{
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Create and register the callback
+        MyTimerCallback myCallback = new MyTimerCallback();
+        PlayerZoneController.RegisterExitTimerCallback(myCallback);
+    }
+}
+
+// Define your callback class
 class MyTimerCallback : ExitTimerCallback
 {
     override void OnExitTimerStarted(PlayerBase player, int zoneType, float duration)
@@ -243,12 +314,6 @@ class MyTimerCallback : ExitTimerCallback
         // Example: Play sound, show notification
         Print("[MyMod] Exit timer expired!");
     }
-}
-
-void MyModInit()
-{
-    MyTimerCallback myCallback = new MyTimerCallback();
-    PlayerZoneController.RegisterExitTimerCallback(myCallback);
 }
 ```
 
@@ -576,6 +641,43 @@ modded class MyCustomMapMenu  // Replace with your map menu class name
 
 ## Complete Examples
 
+### Example: Registering All Callback Types
+
+Here's a complete example showing how to register all callback types in your mod's initialization:
+
+```cpp
+// In your mod's MissionServer.c file
+modded class MissionServer
+{
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Register callbacks for zone events (for testing/debugging or production use)
+        // NOTE: Enforce Script doesn't support multiple inheritance, so we use separate classes
+        MyZoneEventCallback zoneCallback = new MyZoneEventCallback();
+        MyPlayerStateChangeCallback stateCallback = new MyPlayerStateChangeCallback();
+        MyExitTimerCallback timerCallback = new MyExitTimerCallback();
+        
+        // Register server-side callbacks
+        PlayerZoneController.RegisterZoneEventCallback(zoneCallback);
+        PlayerZoneController.RegisterPlayerStateChangeCallback(stateCallback);
+        PlayerZoneController.RegisterExitTimerCallback(timerCallback);
+        
+        Print("[MyMod] All server-side callbacks registered successfully (zone, state, timer).");
+    }
+}
+
+// For client-side map drawing (e.g., in MissionGameplay.c or map menu Init)
+void MyModClientInit()
+{
+    MyZoneDrawingCallback drawingCallback = new MyZoneDrawingCallback();
+    MapDrawer.RegisterZoneDrawingCallback(drawingCallback);
+    
+    Print("[MyMod] Drawing callback registered successfully.");
+}
+```
+
 ### Example 1: Sound Mod Integration
 
 ```cpp
@@ -732,7 +834,7 @@ For issues or questions:
 
 ## Version Information
 
-This API is available in NinjinsPvPPvE version 4.10 and later. (Unreleased yet)
+This API is available in NinjinsPvPPvE version 1.0.0 and later.
 
 Last updated: 2025-12-15
 
