@@ -1,6 +1,6 @@
-# NinjinsPvPPvE Callbacks API Documentation
+# NinjinsPvPPvE Callbacks API Documentation [UNRELEASED]
 
-This document provides a comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
+A comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
 
 ## Table of Contents
 
@@ -57,13 +57,19 @@ modded class MissionServer
     }
 }
 
-// For client-side map drawing callbacks (e.g., in MissionGameplay.c or map menu Init)
-void MyModClientInit()
+// For client-side map drawing callbacks in MissionGameplay.c
+modded class MissionGameplay
 {
-    MyZoneDrawingCallback drawingCallback = new MyZoneDrawingCallback();
-    MapDrawer.RegisterZoneDrawingCallback(drawingCallback);
-    
-    Print("[MyMod] Drawing callback registered successfully.");
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Register drawing callback on client side
+        MyZoneDrawingCallback drawingCallback = new MyZoneDrawingCallback();
+        MapDrawer.RegisterZoneDrawingCallback(drawingCallback);
+        
+        Print("[MyMod] Drawing callback registered successfully.");
+    }
 }
 ```
 
@@ -330,6 +336,8 @@ class MyTimerCallback : ExitTimerCallback
 
 Zone drawing callbacks allow you to draw custom zones, shapes, and labels on the map. This works with all map mods that integrate with MapDrawer.
 
+**Important**: Zone drawing callbacks are **only for drawing visual elements on the map**. They do NOT provide zone-related functionality like zone entry/exit events, player state changes, or exit timers. For those features, use the server-side callbacks (ZoneEventCallback, PlayerStateChangeCallback, ExitTimerCallback) registered in `MissionServer.OnInit()`.
+
 ### Interface
 
 ```cpp
@@ -392,7 +400,29 @@ void DrawLabel(
 
 **Client-side only** (map drawing happens on client):
 
+You can register drawing callbacks in `MissionGameplay.OnInit()` or in your map menu's `Init()` method. 
+
+**Note**: If you're integrating with a custom map menu (unsupported map mod), use the map menu example below instead of `MissionGameplay.OnInit()`. This ensures the callback is registered when your specific map menu initializes.
+
+**Option 1: Register in MissionGameplay.OnInit()** (Recommended for supported map mods)
+
 ```cpp
+// In your mod's MissionGameplay.c file
+modded class MissionGameplay
+{
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Register drawing callback on client side
+        MyDrawingCallback myCallback = new MyDrawingCallback();
+        MapDrawer.RegisterZoneDrawingCallback(myCallback);
+        
+        Print("[MyMod] Drawing callback registered successfully.");
+    }
+}
+
+// Define your callback class
 class MyDrawingCallback : ZoneDrawingCallback
 {
     override void OnBeforeZonesDrawn(MapDrawer mapDrawer, array<ref ZoneBase> zones)
@@ -419,14 +449,34 @@ class MyDrawingCallback : ZoneDrawingCallback
         mapDrawer.DrawLabel(labelPos, "My Custom Zone", ARGB(255, 255, 255, 255));
     }
 }
+```
 
-// Register on client side (e.g., in MissionGameplay.c or map menu Init)
-void MyModClientInit()
+**Option 2: Register in your map menu's Init() method** (Required for custom/unsupported map mods)
+
+If you're integrating with a custom map menu that isn't natively supported, register the callback in your map menu's `Init()` method. This ensures the callback is available when your specific map menu is used:
+
+```cpp
+// In your map menu modded class (e.g., MapMenu, ExpansionMapMenu, MyCustomMapMenu, etc.)
+modded class MyCustomMapMenu  // Replace with your map menu class name
 {
-    MyDrawingCallback myCallback = new MyDrawingCallback();
-    MapDrawer.RegisterZoneDrawingCallback(myCallback);
+    override Widget Init()  // Or OnInit(), or whatever initialization method exists
+    {
+        super.Init();
+        
+        // Register drawing callback
+        MyDrawingCallback myCallback = new MyDrawingCallback();
+        MapDrawer.RegisterZoneDrawingCallback(myCallback);
+        
+        Print("[MyMod] Drawing callback registered for custom map menu.");
+        
+        return layoutRoot;
+    }
 }
 ```
+
+**When to use each option:**
+- Use **Option 1** (`MissionGameplay.OnInit()`) if you want the callback to work with all supported map mods (vanilla, Expansion, VPP, LB, COT, etc.)
+- Use **Option 2** (map menu `Init()`) if you're integrating with a custom/unsupported map mod and want the callback registered specifically when that map menu initializes
 
 ### Color Format
 
@@ -668,13 +718,19 @@ modded class MissionServer
     }
 }
 
-// For client-side map drawing (e.g., in MissionGameplay.c or map menu Init)
-void MyModClientInit()
+// For client-side map drawing in MissionGameplay.c
+modded class MissionGameplay
 {
-    MyZoneDrawingCallback drawingCallback = new MyZoneDrawingCallback();
-    MapDrawer.RegisterZoneDrawingCallback(drawingCallback);
-    
-    Print("[MyMod] Drawing callback registered successfully.");
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Register drawing callback on client side
+        MyZoneDrawingCallback drawingCallback = new MyZoneDrawingCallback();
+        MapDrawer.RegisterZoneDrawingCallback(drawingCallback);
+        
+        Print("[MyMod] Drawing callback registered successfully.");
+    }
 }
 ```
 
