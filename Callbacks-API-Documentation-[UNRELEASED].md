@@ -1,6 +1,6 @@
-# NinjinsPvPPvE Callbacks API Documentation  [UNRELEASED]
+# NinjinsPvPPvE Callbacks API Documentation
 
-A comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
+This document provides a comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
 
 ## Table of Contents
 
@@ -839,6 +839,8 @@ modded class MissionGameplay
 
 ### Example 1: Sound Mod Integration
 
+This example shows how to play a sound when a player enters a specific zone named "Sound Zone":
+
 ```cpp
 // SoundMod.c
 class SoundModZoneCallback : ZoneEventCallback
@@ -850,11 +852,16 @@ class SoundModZoneCallback : ZoneEventCallback
         
         string zoneName = zone.GetName();
         
-        // Play sound only for the entering player
-        if (player == GetGame().GetPlayer())
+        // Check if player entered the "Sound Zone"
+        if (zoneName == "Sound Zone")
         {
-            // Your sound playing code here
-            Print("[SoundMod] Playing zone enter sound for: " + zoneName);
+            // Play sound for the entering player
+            // Note: This runs on server, so you may need to send RPC to client to play sound
+            
+            // Send RPC to client to play sound
+            GetRPCManager().SendRPC("MySoundMod", "PlayZoneEnterSound", new Param1<string>(zoneName), true, player.GetIdentity());
+            
+            Print("[SoundMod] Player " + player.GetIdentity().GetName() + " entered Sound Zone - playing sound");
         }
     }
     
@@ -863,19 +870,133 @@ class SoundModZoneCallback : ZoneEventCallback
         if (!player || !zone)
             return;
         
-        if (player == GetGame().GetPlayer())
+        string zoneName = zone.GetName();
+        
+        // Check if player exited the "Sound Zone"
+        if (zoneName == "Sound Zone")
         {
-            // Your sound playing code here
-            Print("[SoundMod] Playing zone exit sound");
+            // Send RPC to client to play exit sound
+            GetRPCManager().SendRPC("MySoundMod", "PlayZoneExitSound", new Param1<string>(zoneName), true, player.GetIdentity());
+            
+            Print("[SoundMod] Player " + player.GetIdentity().GetName() + " exited Sound Zone - playing sound");
         }
     }
 }
 
-// In MissionServer.c
-void SoundModInit()
+// In MissionServer.c - Register the callback
+modded class MissionServer
 {
-    SoundModZoneCallback callback = new SoundModZoneCallback();
-    PlayerZoneController.RegisterZoneEventCallback(callback);
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Register sound callback
+        SoundModZoneCallback callback = new SoundModZoneCallback();
+        PlayerZoneController.RegisterZoneEventCallback(callback);
+    }
+}
+
+// Client-side RPC handler and sound playing (in MissionGameplay.c)
+modded class MissionGameplay
+{
+    // RPC handler for zone enter sound
+    void PlayZoneEnterSound(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
+    {
+        Param1<string> data;
+        if (!ctx.Read(data))
+            return;
+        
+        string zoneName = data.param1;
+        
+        // Get the local player
+        PlayerBase player = GetGame().GetPlayer();
+        if (!player)
+            return;
+        
+        // Play sound at player's position
+        // Adjust the sound path to your actual sound file location
+        string soundPath = "MySoundMod_SoundZoneEnter.ogg";
+        vector playerPos = player.GetPosition();
+        
+        // Play 3D sound at player position
+        SEffectManager.PlaySound(soundPath, playerPos);
+        
+        // Alternative: Play 2D sound (no position)
+        // SEffectManager.PlaySoundOnObject(soundPath, player);
+        
+        Print("[SoundMod] Playing enter sound for zone: " + zoneName);
+    }
+    
+    // RPC handler for zone exit sound
+    void PlayZoneExitSound(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
+    {
+        Param1<string> data;
+        if (!ctx.Read(data))
+            return;
+        
+        string zoneName = data.param1;
+        
+        // Get the local player
+        PlayerBase player = GetGame().GetPlayer();
+        if (!player)
+            return;
+        
+        // Play sound at player's position
+        string soundPath = "MySoundMod_SoundZoneExit.ogg";
+        vector playerPos = player.GetPosition();
+        
+        SEffectManager.PlaySound(soundPath, playerPos);
+        
+        Print("[SoundMod] Playing exit sound for zone: " + zoneName);
+    }
+    
+    override void OnInit()
+    {
+        super.OnInit();
+        
+        // Register RPCs for sound playback
+        GetRPCManager().AddRPC("MySoundMod", "PlayZoneEnterSound", this, SingleplayerExecutionType.Client);
+        GetRPCManager().AddRPC("MySoundMod", "PlayZoneExitSound", this, SingleplayerExecutionType.Client);
+    }
+}
+```
+
+**Alternative: Simple Example (if you have direct sound access)**
+
+If your mod has direct access to play sounds on the server or uses a different sound system:
+
+```cpp
+class SoundModZoneCallback : ZoneEventCallback
+{
+    override void OnZoneEnter(PlayerBase player, ZoneBase zone)
+    {
+        if (!player || !zone)
+            return;
+        
+        string zoneName = zone.GetName();
+        
+        // Check for specific zone name
+        if (zoneName == "Sound Zone")
+        {
+            // Play sound - adjust this to your mod's sound system
+            // Example: player.PlaySound("sound_zone_enter", 0);
+            // Or: GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Call(PlaySoundForPlayer, player, "sound_zone_enter");
+            
+            Print("[SoundMod] Playing sound for zone: " + zoneName);
+        }
+    }
+    
+    override void OnZoneExit(PlayerBase player, ZoneBase zone)
+    {
+        if (!player || !zone)
+            return;
+        
+        if (zone.GetName() == "Sound Zone")
+        {
+            // Play exit sound
+            Print("[SoundMod] Playing exit sound");
+        }
+    }
 }
 ```
 
