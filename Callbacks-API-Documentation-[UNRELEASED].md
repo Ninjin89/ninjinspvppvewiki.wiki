@@ -1,8 +1,8 @@
-# NinjinsPvPPvE Callbacks API Documentation [UNRELEASED]
+# NinjinsPvPPvE Callbacks API Documentation
 
 A comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
 
-(Currently this is fully AI written bcause i am lazy, i will double check this as soon as i can and its released)
+_**Currently mostly AI written because i am lazy i will adjust this as soon as i can and fix issues.**_
 
 ## Table of Contents
 
@@ -841,11 +841,65 @@ modded class MissionGameplay
 
 ### Example 1: Sound Mod Integration
 
-This example shows how to play a sound when a player enters a specific zone named "Sound Zone":
+This example shows how to play a sound when a player enters/exits a specific zone. This is a complete, working implementation based on the NinjinsSoundMod test mod.
+
+**Important**: DayZ requires `CfgSoundShaders` and `CfgSoundSets` (not `CfgSounds`) for `SEffectManager.PlaySound()` to work correctly. The sound name must end with `_SoundSet`.
+
+#### Step 1: Configure Sounds in config.cpp
 
 ```cpp
-// SoundMod.c
-class SoundModZoneCallback : ZoneEventCallback
+// config.cpp
+class CfgSoundShaders
+{
+	class MySoundMod_SoundShader_ZoneEnter
+	{
+		samples[] = { {"MySoundMod\sounds\zone_enter.ogg", 1} };
+		range = 30;        // Sound radius in meters
+		volume = 1.0;      // Volume level (0.0 to 1.0)
+		rangeCurve[] = {
+			{0, 1},        // At 0m: 100% volume
+			{15, 0.5},     // At 15m: 50% volume
+			{30, 0.1}      // At 30m: 10% volume
+		};
+	};
+	
+	class MySoundMod_SoundShader_ZoneExit
+	{
+		samples[] = { {"MySoundMod\sounds\zone_exit.ogg", 1} };
+		range = 30;
+		volume = 1.0;
+		rangeCurve[] = {
+			{0, 1},
+			{15, 0.5},
+			{30, 0.1}
+		};
+	};
+};
+
+class CfgSoundSets
+{
+	class MySoundMod_SoundZoneEnter_SoundSet
+	{
+		soundShaders[] = {"MySoundMod_SoundShader_ZoneEnter"};
+	};
+	
+	class MySoundMod_SoundZoneExit_SoundSet
+	{
+		soundShaders[] = {"MySoundMod_SoundShader_ZoneExit"};
+	};
+};
+```
+
+**Note**: 
+- Place your `.ogg` sound files in `MySoundMod\sounds\` directory
+- The path in `samples[]` should use backslashes: `"MySoundMod\sounds\zone_enter.ogg"`
+- SoundSet names must end with `_SoundSet` suffix
+
+#### Step 2: Create Zone Callback (Server-side)
+
+```cpp
+// ZoneSoundCallback.c
+class ZoneSoundCallback : ZoneEventCallback
 {
     override void OnZoneEnter(PlayerBase player, ZoneBase zone)
     {
@@ -854,16 +908,21 @@ class SoundModZoneCallback : ZoneEventCallback
         
         string zoneName = zone.GetName();
         
-        // Check if player entered the "Sound Zone"
-        if (zoneName == "Sound Zone")
+        // Only play sound for specific zone name
+        if (zoneName != "SoundZone")
+            return;
+        
+        string playerName = "Unknown";
+        if (player.GetIdentity())
+            playerName = player.GetIdentity().GetName();
+        
+        Print("[ZoneSoundCallback] Player " + playerName + " entered zone: " + zoneName);
+        
+        // Send RPC to client to play enter sound
+        PlayerIdentity playerIdentity = player.GetIdentity();
+        if (playerIdentity)
         {
-            // Play sound for the entering player
-            // Note: This runs on server, so you may need to send RPC to client to play sound
-            
-            // Send RPC to client to play sound
-            GetRPCManager().SendRPC("MySoundMod", "PlayZoneEnterSound", new Param1<string>(zoneName), true, player.GetIdentity());
-            
-            Print("[SoundMod] Player " + player.GetIdentity().GetName() + " entered Sound Zone - playing sound");
+            GetRPCManager().SendRPC("MySoundMod", "PlayZoneEnterSound", new Param1<string>(zoneName), true, playerIdentity);
         }
     }
     
@@ -874,133 +933,140 @@ class SoundModZoneCallback : ZoneEventCallback
         
         string zoneName = zone.GetName();
         
-        // Check if player exited the "Sound Zone"
-        if (zoneName == "Sound Zone")
+        // Only play sound for specific zone name
+        if (zoneName != "SoundZone")
+            return;
+        
+        string playerName = "Unknown";
+        if (player.GetIdentity())
+            playerName = player.GetIdentity().GetName();
+        
+        Print("[ZoneSoundCallback] Player " + playerName + " exited zone: " + zoneName);
+        
+        // Send RPC to client to play exit sound
+        PlayerIdentity playerIdentity = player.GetIdentity();
+        if (playerIdentity)
         {
-            // Send RPC to client to play exit sound
-            GetRPCManager().SendRPC("MySoundMod", "PlayZoneExitSound", new Param1<string>(zoneName), true, player.GetIdentity());
-            
-            Print("[SoundMod] Player " + player.GetIdentity().GetName() + " exited Sound Zone - playing sound");
+            GetRPCManager().SendRPC("MySoundMod", "PlayZoneExitSound", new Param1<string>(zoneName), true, playerIdentity);
         }
-    }
-}
-
-// In MissionServer.c - Register the callback
-modded class MissionServer
-{
-    override void OnInit()
-    {
-        super.OnInit();
-        
-        // Register sound callback
-        SoundModZoneCallback callback = new SoundModZoneCallback();
-        PlayerZoneController.RegisterZoneEventCallback(callback);
-    }
-}
-
-// Client-side RPC handler and sound playing (in MissionGameplay.c)
-modded class MissionGameplay
-{
-    // RPC handler for zone enter sound
-    void PlayZoneEnterSound(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
-    {
-        Param1<string> data;
-        if (!ctx.Read(data))
-            return;
-        
-        string zoneName = data.param1;
-        
-        // Get the local player
-        PlayerBase player = GetGame().GetPlayer();
-        if (!player)
-            return;
-        
-        // Play sound at player's position
-        // Adjust the sound path to your actual sound file location
-        string soundPath = "MySoundMod_SoundZoneEnter.ogg";
-        vector playerPos = player.GetPosition();
-        
-        // Play 3D sound at player position
-        SEffectManager.PlaySound(soundPath, playerPos);
-        
-        // Alternative: Play 2D sound (no position)
-        // SEffectManager.PlaySoundOnObject(soundPath, player);
-        
-        Print("[SoundMod] Playing enter sound for zone: " + zoneName);
-    }
-    
-    // RPC handler for zone exit sound
-    void PlayZoneExitSound(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
-    {
-        Param1<string> data;
-        if (!ctx.Read(data))
-            return;
-        
-        string zoneName = data.param1;
-        
-        // Get the local player
-        PlayerBase player = GetGame().GetPlayer();
-        if (!player)
-            return;
-        
-        // Play sound at player's position
-        string soundPath = "MySoundMod_SoundZoneExit.ogg";
-        vector playerPos = player.GetPosition();
-        
-        SEffectManager.PlaySound(soundPath, playerPos);
-        
-        Print("[SoundMod] Playing exit sound for zone: " + zoneName);
-    }
-    
-    override void OnInit()
-    {
-        super.OnInit();
-        
-        // Register RPCs for sound playback
-        GetRPCManager().AddRPC("MySoundMod", "PlayZoneEnterSound", this, SingleplayerExecutionType.Client);
-        GetRPCManager().AddRPC("MySoundMod", "PlayZoneExitSound", this, SingleplayerExecutionType.Client);
     }
 }
 ```
 
-**Alternative: Simple Example (if you have direct sound access)**
-
-If your mod has direct access to play sounds on the server or uses a different sound system:
+#### Step 3: Register Callback in MissionServer.c (Server-side)
 
 ```cpp
-class SoundModZoneCallback : ZoneEventCallback
+// MissionServer.c
+modded class MissionServer extends MissionBase
 {
-    override void OnZoneEnter(PlayerBase player, ZoneBase zone)
-    {
-        if (!player || !zone)
-            return;
-        
-        string zoneName = zone.GetName();
-        
-        // Check for specific zone name
-        if (zoneName == "Sound Zone")
-        {
-            // Play sound - adjust this to your mod's sound system
-            // Example: player.PlaySound("sound_zone_enter", 0);
-            // Or: GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Call(PlaySoundForPlayer, player, "sound_zone_enter");
-            
-            Print("[SoundMod] Playing sound for zone: " + zoneName);
-        }
-    }
-    
-    override void OnZoneExit(PlayerBase player, ZoneBase zone)
-    {
-        if (!player || !zone)
-            return;
-        
-        if (zone.GetName() == "Sound Zone")
-        {
-            // Play exit sound
-            Print("[SoundMod] Playing exit sound");
-        }
-    }
+	private ref ZoneSoundCallback m_ZoneSoundCallback;
+	
+	override void OnInit()
+	{
+		super.OnInit();
+		
+		// Register zone event callback for sound playback
+		m_ZoneSoundCallback = new ZoneSoundCallback();
+		PlayerZoneController.RegisterZoneEventCallback(m_ZoneSoundCallback);
+		
+		Print("[MySoundMod] Zone sound callback registered successfully.");
+	}
 }
 ```
+
+#### Step 4: Handle RPCs and Play Sounds (Client-side)
+
+```cpp
+// MissionGameplay.c
+modded class MissionGameplay extends MissionBase
+{
+	override void OnInit()
+	{
+		super.OnInit();
+		
+		// Register RPCs for sound playback
+		GetRPCManager().AddRPC("MySoundMod", "PlayZoneEnterSound", this, SingleplayerExecutionType.Client);
+		GetRPCManager().AddRPC("MySoundMod", "PlayZoneExitSound", this, SingleplayerExecutionType.Client);
+		
+		Print("[MySoundMod] RPC handlers registered successfully.");
+	}
+	
+	// RPC handler for zone enter sound
+	void PlayZoneEnterSound(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
+	{
+		Param1<string> data;
+		if (!ctx.Read(data))
+			return;
+		
+		string zoneName = data.param1;
+		
+		// Get the local player (use safe casting)
+		PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
+		if (!player)
+			return;
+		
+		// Play sound at player's position
+		// IMPORTANT: Use the SoundSet name (ends with _SoundSet), not the file path
+		string soundPath = "MySoundMod_SoundZoneEnter_SoundSet";
+		vector playerPos = player.GetPosition();
+		
+		// Play 3D sound at player position
+		SEffectManager.PlaySound(soundPath, playerPos);
+		
+		Print("[MySoundMod] Playing enter sound for zone: " + zoneName);
+	}
+	
+	// RPC handler for zone exit sound
+	void PlayZoneExitSound(CallType type, ParamsReadContext ctx, PlayerIdentity sender, Object target)
+	{
+		Param1<string> data;
+		if (!ctx.Read(data))
+			return;
+		
+		string zoneName = data.param1;
+		
+		// Get the local player (use safe casting)
+		PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
+		if (!player)
+			return;
+		
+		// Play sound at player's position
+		string soundPath = "MySoundMod_SoundZoneExit_SoundSet";
+		vector playerPos = player.GetPosition();
+		
+		// Play 3D sound at player position
+		SEffectManager.PlaySound(soundPath, playerPos);
+		
+		Print("[MySoundMod] Playing exit sound for zone: " + zoneName);
+	}
+}
+```
+
+#### Complete File Structure
+
+```
+MySoundMod/
+├── config.cpp                    (Contains CfgSoundShaders and CfgSoundSets)
+├── sounds/
+│   ├── zone_enter.ogg           (Your sound file)
+│   └── zone_exit.ogg            (Your sound file)
+└── scripts/
+    └── 5_Mission/
+        ├── MissionServer.c       (Register callback)
+        ├── MissionGameplay.c     (RPC handlers)
+        └── ZoneSoundCallback.c   (Callback implementation)
+```
+
+#### Key Points
+
+1. **Sound Configuration**: Use `CfgSoundShaders` and `CfgSoundSets`, not `CfgSounds`
+2. **SoundSet Naming**: SoundSet names must end with `_SoundSet` suffix
+3. **Sound Path**: Use the SoundSet name (e.g., `"MySoundMod_SoundZoneEnter_SoundSet"`), not the file path
+4. **Safe Casting**: Always use `PlayerBase.Cast()` when getting the player
+5. **Ref Keyword**: Use `ref` for callback member variables in MissionServer
+6. **Zone Filtering**: Check zone name in the callback if you only want sounds for specific zones
+
+This implementation has been tested and works correctly with NinjinsPvPPvE.
 
 ### Example 2: Custom Map Drawing
 
