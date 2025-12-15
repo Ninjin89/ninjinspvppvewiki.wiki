@@ -1,0 +1,738 @@
+# NinjinsPvPPvE Callbacks API Documentation
+
+This document provides a comprehensive guide to using the NinjinsPvPPvE Callbacks API for integrating your mod with zone events, player state changes, exit timers, and map drawing.
+
+## Table of Contents
+
+1. [Overview](#overview)
+2. [Zone Event Callbacks](#zone-event-callbacks)
+3. [Player State Change Callbacks](#player-state-change-callbacks)
+4. [Exit Timer Callbacks](#exit-timer-callbacks)
+5. [Zone Drawing Callbacks](#zone-drawing-callbacks)
+6. [Integration Guide for Unsupported Map Mods](#integration-guide-for-unsupported-map-mods)
+7. [Complete Examples](#complete-examples)
+
+---
+
+## Overview
+
+The NinjinsPvPPvE mod provides a callback system that allows other mods to hook into zone-related events without modifying the core mod code. This API is designed to be:
+
+- **Non-intrusive**: Your mod doesn't need to modify NinjinsPvPPvE files
+- **Event-driven**: React to zone events as they happen
+- **Per-player**: All callbacks receive the specific player instance
+- **Universal**: Works with all supported map mods (and unsupported ones with integration)
+
+### Available Callback Types
+
+1. **ZoneEventCallback** - Fires when players enter/exit zones
+2. **PlayerStateChangeCallback** - Fires when players transition between PvP/PvE/Raid/SafeZone states
+3. **ExitTimerCallback** - Fires when exit timers start, update, or expire
+4. **ZoneDrawingCallback** - Allows drawing custom zones on the map
+
+---
+
+## Zone Event Callbacks
+
+Zone event callbacks fire whenever a player enters or exits any zone, regardless of zone type.
+
+### Interface
+
+```cpp
+class ZoneEventCallback
+{
+    // Called when a player enters any zone
+    // @param player - The player entering the zone
+    // @param zone - The zone being entered
+    void OnZoneEnter(PlayerBase player, ZoneBase zone) {}
+    
+    // Called when a player exits any zone
+    // @param player - The player exiting the zone
+    // @param zone - The zone being exited
+    void OnZoneExit(PlayerBase player, ZoneBase zone) {}
+}
+```
+
+### Registration
+
+**Server-side only** (zone events are server-side):
+
+```cpp
+// In your mod's initialization (e.g., MissionServer.c)
+class MyZoneCallback : ZoneEventCallback
+{
+    override void OnZoneEnter(PlayerBase player, ZoneBase zone)
+    {
+        if (!player || !zone)
+            return;
+        
+        string zoneName = zone.GetName();
+        string playerName = "Unknown";
+        if (player.GetIdentity())
+            playerName = player.GetIdentity().GetName();
+        
+        // Your custom logic here (e.g., play sound, send notification)
+        Print("[MyMod] " + playerName + " entered zone: " + zoneName);
+    }
+    
+    override void OnZoneExit(PlayerBase player, ZoneBase zone)
+    {
+        if (!player || !zone)
+            return;
+        
+        // Your custom logic here
+    }
+}
+
+// Register the callback
+void MyModInit()
+{
+    MyZoneCallback myCallback = new MyZoneCallback();
+    PlayerZoneController.RegisterZoneEventCallback(myCallback);
+}
+```
+
+### Unregistration
+
+```cpp
+PlayerZoneController.UnregisterZoneEventCallback(myCallback);
+```
+
+### Use Cases
+
+- **Sound Mods**: Play zone-specific sounds when players enter/exit
+- **Notification Systems**: Send custom notifications to players
+- **Statistics Tracking**: Log zone entry/exit events
+- **Custom UI**: Update UI elements based on zone changes
+
+---
+
+## Player State Change Callbacks
+
+Player state change callbacks fire when players transition between different zone states (PvP, PvE, Raid, SafeZone).
+
+### Interface
+
+```cpp
+class PlayerStateChangeCallback
+{
+    void OnPlayerEnteredPvP(PlayerBase player) {}
+    void OnPlayerExitedPvP(PlayerBase player) {}
+    void OnPlayerEnteredPvE(PlayerBase player) {}
+    void OnPlayerExitedPvE(PlayerBase player) {}
+    void OnPlayerEnteredRaid(PlayerBase player) {}
+    void OnPlayerExitedRaid(PlayerBase player) {}
+    void OnPlayerEnteredSafeZone(PlayerBase player) {}
+    void OnPlayerExitedSafeZone(PlayerBase player) {}
+}
+```
+
+### Registration
+
+**Server-side only**:
+
+```cpp
+class MyStateCallback : PlayerStateChangeCallback
+{
+    override void OnPlayerEnteredPvP(PlayerBase player)
+    {
+        if (!player)
+            return;
+        
+        // Your custom logic here
+        // Example: Enable PvP-specific features
+        Print("[MyMod] Player entered PvP zone");
+    }
+    
+    override void OnPlayerExitedPvP(PlayerBase player)
+    {
+        if (!player)
+            return;
+        
+        // Your custom logic here
+    }
+    
+    // Implement all other methods...
+}
+
+void MyModInit()
+{
+    MyStateCallback myCallback = new MyStateCallback();
+    PlayerZoneController.RegisterPlayerStateChangeCallback(myCallback);
+}
+```
+
+### Use Cases
+
+- **UI Mods**: Update HUD elements based on current zone state
+- **Sound Mods**: Play state-specific background music or sounds
+- **Gameplay Mods**: Enable/disable features based on zone state
+- **Anti-Cheat**: Monitor state transitions for suspicious behavior
+
+---
+
+## Exit Timer Callbacks
+
+Exit timer callbacks fire when exit timers start, update (each tick), or expire for players leaving zones.
+
+### Interface
+
+```cpp
+class ExitTimerCallback
+{
+    // Called when an exit timer starts
+    // @param player - The player the timer is for
+    // @param zoneType - The zone type (ZONE_TYPE_PVP, ZONE_TYPE_PVE, ZONE_TYPE_RAID, ZONE_TYPE_SAFEZONE)
+    // @param duration - The duration of the timer in seconds
+    void OnExitTimerStarted(PlayerBase player, int zoneType, float duration) {}
+    
+    // Called when an exit timer expires
+    // @param player - The player the timer expired for
+    // @param zoneType - The zone type
+    void OnExitTimerExpired(PlayerBase player, int zoneType) {}
+    
+    // Called when an exit timer updates (each tick)
+    // @param player - The player the timer is for
+    // @param zoneType - The zone type
+    // @param remainingTime - The remaining time in seconds
+    void OnExitTimerUpdated(PlayerBase player, int zoneType, float remainingTime) {}
+}
+```
+
+### Zone Type Constants
+
+```cpp
+ZONE_TYPE_PVP       // PvP zone
+ZONE_TYPE_PVE       // PvE zone
+ZONE_TYPE_RAID      // Raid zone
+ZONE_TYPE_SAFEZONE  // SafeZone
+```
+
+### Registration
+
+**Server-side only**:
+
+```cpp
+class MyTimerCallback : ExitTimerCallback
+{
+    override void OnExitTimerStarted(PlayerBase player, int zoneType, float duration)
+    {
+        if (!player)
+            return;
+        
+        // Your custom logic here
+        // Example: Show timer UI to player
+        Print("[MyMod] Exit timer started: " + duration + " seconds");
+    }
+    
+    override void OnExitTimerUpdated(PlayerBase player, int zoneType, float remainingTime)
+    {
+        if (!player)
+            return;
+        
+        // Your custom logic here
+        // Example: Update timer display
+    }
+    
+    override void OnExitTimerExpired(PlayerBase player, int zoneType)
+    {
+        if (!player)
+            return;
+        
+        // Your custom logic here
+        // Example: Play sound, show notification
+        Print("[MyMod] Exit timer expired!");
+    }
+}
+
+void MyModInit()
+{
+    MyTimerCallback myCallback = new MyTimerCallback();
+    PlayerZoneController.RegisterExitTimerCallback(myCallback);
+}
+```
+
+### Use Cases
+
+- **UI Mods**: Display custom exit timer countdown
+- **Sound Mods**: Play tick sounds or warning sounds
+- **Notification Systems**: Send timer updates to players
+- **Gameplay Mods**: Trigger actions when timers expire
+
+---
+
+## Zone Drawing Callbacks
+
+Zone drawing callbacks allow you to draw custom zones, shapes, and labels on the map. This works with all map mods that integrate with MapDrawer.
+
+### Interface
+
+```cpp
+class ZoneDrawingCallback
+{
+    // Called before zones are drawn - mods can draw their own zones here
+    // @param mapDrawer - The MapDrawer instance providing access to drawing methods
+    // @param zones - Array of all zones that will be drawn
+    void OnBeforeZonesDrawn(MapDrawer mapDrawer, array<ref ZoneBase> zones) {}
+    
+    // Called after zones are drawn - mods can draw overlays or additional content here
+    // @param mapDrawer - The MapDrawer instance providing access to drawing methods
+    // @param zones - Array of all zones that were drawn
+    void OnAfterZonesDrawn(MapDrawer mapDrawer, array<ref ZoneBase> zones) {}
+}
+```
+
+### Drawing Methods
+
+The `MapDrawer` instance provides the following methods:
+
+#### DrawCircle
+
+```cpp
+void DrawCircle(
+    vector pos,              // World position (center of circle)
+    float radius,            // Radius in meters
+    int color,              // ARGB color (e.g., ARGB(255, 255, 0, 0) for red)
+    bool drawStrike = false, // Whether to draw strike lines
+    bool hideWhenNested = true, // Whether to hide when nested in other zones
+    int priority = 1        // Drawing priority (higher = drawn on top)
+)
+```
+
+#### DrawPolygon
+
+```cpp
+void DrawPolygon(
+    array<vector> vertices,  // Array of world positions forming the polygon
+    int color,              // ARGB color
+    bool drawStrike = false, // Whether to draw strike lines
+    bool hideWhenNested = true, // Whether to hide when nested in other zones
+    int priority = 1        // Drawing priority (higher = drawn on top)
+)
+```
+
+#### DrawLabel
+
+```cpp
+void DrawLabel(
+    vector worldPos,        // World position where to draw the label
+    string label,           // Text to display
+    int color,              // ARGB color
+    float offsetYPixels = 0, // Vertical offset in pixels (optional)
+    vector customOffsetMeters = "0 0 0" // Custom offset in meters (optional)
+)
+```
+
+### Registration
+
+**Client-side only** (map drawing happens on client):
+
+```cpp
+class MyDrawingCallback : ZoneDrawingCallback
+{
+    override void OnBeforeZonesDrawn(MapDrawer mapDrawer, array<ref ZoneBase> zones)
+    {
+        if (!mapDrawer || !zones)
+            return;
+        
+        // Draw your custom zones before default zones
+        // Example: Draw a custom circle
+        vector customPos = "5000 0 5000";
+        float radius = 300.0;
+        int color = ARGB(255, 0, 255, 0); // Green
+        mapDrawer.DrawCircle(customPos, radius, color, false, false, 5);
+    }
+    
+    override void OnAfterZonesDrawn(MapDrawer mapDrawer, array<ref ZoneBase> zones)
+    {
+        if (!mapDrawer || !zones)
+            return;
+        
+        // Draw overlays or additional content after default zones
+        // Example: Draw a label
+        vector labelPos = "5000 0 5000";
+        mapDrawer.DrawLabel(labelPos, "My Custom Zone", ARGB(255, 255, 255, 255));
+    }
+}
+
+// Register on client side (e.g., in MissionGameplay.c or map menu Init)
+void MyModClientInit()
+{
+    MyDrawingCallback myCallback = new MyDrawingCallback();
+    MapDrawer.RegisterZoneDrawingCallback(myCallback);
+}
+```
+
+### Color Format
+
+Colors use ARGB format: `ARGB(alpha, red, green, blue)`
+
+- **Alpha**: 0-255 (transparency, 255 = fully opaque)
+- **Red**: 0-255
+- **Green**: 0-255
+- **Blue**: 0-255
+
+Examples:
+- `ARGB(255, 255, 0, 0)` - Red
+- `ARGB(255, 0, 255, 0)` - Green
+- `ARGB(255, 0, 0, 255)` - Blue
+- `ARGB(255, 255, 255, 0)` - Yellow
+- `ARGB(255, 255, 255, 255)` - White
+- `ARGB(128, 255, 0, 0)` - Semi-transparent red
+
+### Use Cases
+
+- **Custom Zone Visualization**: Draw additional zones not in the config
+- **Event Zones**: Draw temporary zones for events
+- **Admin Tools**: Draw custom markers for admins
+- **Map Overlays**: Add custom information to the map
+
+---
+
+## Integration Guide for Unsupported Map Mods
+
+If you're using a map mod that isn't natively supported by NinjinsPvPPvE, you can integrate it yourself to enable zone drawing and callbacks.
+
+### Step 1: Find the Map Menu Class
+
+Identify the class name of your map mod's menu. Common patterns:
+- `*MapMenu`
+- `*MapForm`
+- `*MapUI`
+
+### Step 2: Create Integration File
+
+Create a new file in your mod (or modify the map mod if you have access):
+
+```cpp
+// Example: MyCustomMap.c
+modded class MyCustomMapMenu  // Replace with your map menu class name
+{
+    private ref MapDrawer m_MapDrawer;
+    private CanvasWidget m_DrawCanvas;
+    private MapWidget m_MapWidget;
+    private float m_LastZoneRequestTime = 0;
+    private const float ZONE_REQUEST_COOLDOWN = 10.0;
+    
+    override Widget Init()  // Or OnInit(), or whatever initialization method exists
+    {
+        super.Init();  // Call parent initialization
+        
+        // Find the MapWidget - adjust widget name as needed
+        m_MapWidget = MapWidget.Cast(layoutRoot.FindAnyWidget("Map"));
+        // Alternative widget names to try:
+        // - "Map_Widget"
+        // - "map_widget"
+        // - "MapWidget"
+        
+        if (!m_MapWidget)
+        {
+            NinjinsPvPPvE.LogWarning("[MyCustomMap] ERROR: MapWidget not found.");
+            return layoutRoot;
+        }
+        
+        // Clean up any existing canvas
+        CanvasWidget oldCanvas = CanvasWidget.Cast(m_MapWidget.FindAnyWidget("ninjindrawCanvas"));
+        if (oldCanvas)
+        {
+            oldCanvas.Unlink();
+            oldCanvas = null;
+        }
+        
+        // Reset any existing MapDrawer instance
+        MapDrawer.ResetInstance(m_MapWidget);
+        
+        // Create the drawing canvas
+        Widget canvasLayout = GetGame().GetWorkspace().CreateWidgets(
+            "NinjinsPvPPvE/gui/layouts/NinjinsMapCanvasOnly.layout", 
+            m_MapWidget
+        );
+        
+        if (!canvasLayout)
+        {
+            NinjinsPvPPvE.LogWarning("[MyCustomMap] ERROR: Failed to load canvas layout.");
+            return layoutRoot;
+        }
+        
+        // Get the canvas widget
+        m_DrawCanvas = CanvasWidget.Cast(canvasLayout.FindAnyWidget("ninjindrawCanvas"));
+        if (!m_DrawCanvas)
+        {
+            NinjinsPvPPvE.LogWarning("[MyCustomMap] ERROR: drawCanvas not found in layout.");
+            return layoutRoot;
+        }
+        
+        // Initialize MapDrawer
+        m_MapDrawer = MapDrawer.GetInstance(m_MapWidget, m_DrawCanvas);
+        if (!m_MapDrawer)
+        {
+            NinjinsPvPPvE.LogWarning("[MyCustomMap] ERROR: Failed to initialize MapDrawer.");
+        }
+        
+        return layoutRoot;
+    }
+    
+    override void OnShow()  // Or whatever method is called when map opens
+    {
+        super.OnShow();
+        
+        // Request zones from server (with cooldown)
+        float currentTime = GetGame().GetTickTime();
+        float timeSinceLastRequest = currentTime - m_LastZoneRequestTime;
+        if (timeSinceLastRequest > ZONE_REQUEST_COOLDOWN)
+        {
+            GetRPCManager().SendRPC("NinjinsPvPPvE", "RequestZones", NULL, true, null);
+            m_LastZoneRequestTime = currentTime;
+        }
+        
+        // Update zones on map
+        if (!m_MapDrawer)
+            return;
+            
+        MissionGameplay mission = MissionGameplay.Cast(GetGame().GetMission());
+        if (!mission)
+            return;
+            
+        array<ref ZoneBase> zones = mission.GetCachedZones();
+        if (zones && zones.Count() > 0)
+        {
+            bool drawLabels = g_MainConfig && g_MainConfig.DrawNamesOnZones;
+            m_MapDrawer.UpdateZones(zones, drawLabels);
+        }
+    }
+    
+    override void Update(float timeslice)  // Or OnUpdate(), etc.
+    {
+        super.Update(timeslice);
+        
+        // Trigger map updates
+        if (m_MapDrawer && m_MapDrawer.HasValidWidget())
+        {
+            m_MapDrawer.TriggerUpdate();
+        }
+    }
+    
+    override void OnHide()  // Or OnClose(), etc.
+    {
+        super.OnHide();
+        
+        // Clean up
+        MapDrawer.ResetInstance(m_MapWidget);
+        m_MapDrawer = null;
+        m_DrawCanvas = null;
+    }
+}
+```
+
+### Step 3: Key Points
+
+1. **Widget Name**: The MapWidget name may vary. Common names:
+   - `"Map"`
+   - `"Map_Widget"`
+   - `"map_widget"`
+   - `"MapWidget"`
+
+2. **Method Names**: The method names may differ:
+   - `Init()` vs `OnInit()`
+   - `OnShow()` vs `Show()`
+   - `Update()` vs `OnUpdate()`
+   - `OnHide()` vs `OnClose()` vs `Close()`
+
+3. **Layout Path**: The canvas layout path is always:
+   ```
+   "NinjinsPvPPvE/gui/layouts/NinjinsMapCanvasOnly.layout"
+   ```
+
+4. **RPC Call**: To request zones from server:
+   ```cpp
+   GetRPCManager().SendRPC("NinjinsPvPPvE", "RequestZones", NULL, true, null);
+   ```
+
+### Step 4: Testing
+
+1. Open your map mod
+2. Check the RPT log for any errors
+3. Zones should appear on the map
+4. Your drawing callbacks should fire
+
+### Troubleshooting
+
+**Problem**: MapWidget not found
+- **Solution**: Check the widget hierarchy in your map mod's layout file
+- Use `FindAnyWidget()` with different widget names
+- Check if the widget is created dynamically
+
+**Problem**: Canvas not drawing
+- **Solution**: Ensure the canvas layout is loaded correctly
+- Check that `m_DrawCanvas` is not null
+- Verify `UpdateZones()` is being called
+
+**Problem**: Zones not appearing
+- **Solution**: Ensure `RequestZones` RPC is being sent
+- Check that `mission.GetCachedZones()` returns zones
+- Verify `UpdateZones()` is called after zones are received
+
+---
+
+## Complete Examples
+
+### Example 1: Sound Mod Integration
+
+```cpp
+// SoundMod.c
+class SoundModZoneCallback : ZoneEventCallback
+{
+    override void OnZoneEnter(PlayerBase player, ZoneBase zone)
+    {
+        if (!player || !zone)
+            return;
+        
+        string zoneName = zone.GetName();
+        
+        // Play sound only for the entering player
+        if (player == GetGame().GetPlayer())
+        {
+            // Your sound playing code here
+            Print("[SoundMod] Playing zone enter sound for: " + zoneName);
+        }
+    }
+    
+    override void OnZoneExit(PlayerBase player, ZoneBase zone)
+    {
+        if (!player || !zone)
+            return;
+        
+        if (player == GetGame().GetPlayer())
+        {
+            // Your sound playing code here
+            Print("[SoundMod] Playing zone exit sound");
+        }
+    }
+}
+
+// In MissionServer.c
+void SoundModInit()
+{
+    SoundModZoneCallback callback = new SoundModZoneCallback();
+    PlayerZoneController.RegisterZoneEventCallback(callback);
+}
+```
+
+### Example 2: Custom Map Drawing
+
+```cpp
+// CustomMapOverlay.c
+class CustomMapOverlayCallback : ZoneDrawingCallback
+{
+    override void OnAfterZonesDrawn(MapDrawer mapDrawer, array<ref ZoneBase> zones)
+    {
+        if (!mapDrawer || !zones)
+            return;
+        
+        // Draw a custom event zone
+        vector eventCenter = "6000 0 6000";
+        float eventRadius = 500.0;
+        int eventColor = ARGB(200, 255, 165, 0); // Orange, semi-transparent
+        
+        mapDrawer.DrawCircle(eventCenter, eventRadius, eventColor, true, false, 10);
+        mapDrawer.DrawLabel(eventCenter, "Event Zone", ARGB(255, 255, 255, 255));
+        
+        // Draw a custom polygon
+        array<vector> polygonVertices = {
+            "5500 0 5500",
+            "5500 0 6500",
+            "6500 0 6500",
+            "6500 0 5500"
+        };
+        int polyColor = ARGB(180, 0, 255, 255); // Cyan, more transparent
+        mapDrawer.DrawPolygon(polygonVertices, polyColor, false, false, 8);
+    }
+}
+
+// In MissionGameplay.c or map menu Init
+void CustomMapOverlayInit()
+{
+    CustomMapOverlayCallback callback = new CustomMapOverlayCallback();
+    MapDrawer.RegisterZoneDrawingCallback(callback);
+}
+```
+
+### Example 3: UI Mod with State Changes
+
+```cpp
+// UIMod.c
+class UIModStateCallback : PlayerStateChangeCallback
+{
+    override void OnPlayerEnteredPvP(PlayerBase player)
+    {
+        if (!player || player != GetGame().GetPlayer())
+            return;
+        
+        // Update UI to show PvP mode
+        // Your UI update code here
+        Print("[UIMod] PvP mode activated!");
+    }
+    
+    override void OnPlayerExitedPvP(PlayerBase player)
+    {
+        if (!player || player != GetGame().GetPlayer())
+            return;
+        
+        // Update UI to show normal mode
+        Print("[UIMod] PvP mode deactivated!");
+    }
+    
+    // Implement other methods...
+}
+
+// In MissionServer.c
+void UIModInit()
+{
+    UIModStateCallback callback = new UIModStateCallback();
+    PlayerZoneController.RegisterPlayerStateChangeCallback(callback);
+}
+```
+
+---
+
+## Best Practices
+
+1. **Always Check for Null**: Validate `player`, `zone`, and `mapDrawer` parameters before use
+
+2. **Server vs Client**: 
+   - Zone events, state changes, and timers are **server-side**
+   - Map drawing is **client-side**
+
+3. **Performance**: 
+   - Don't perform heavy operations in callbacks
+   - Use timers or queues for expensive operations
+   - Cache frequently accessed data
+
+4. **Error Handling**: 
+   - Wrap callback logic in try-catch if needed
+   - Log errors for debugging
+
+5. **Unregistration**: 
+   - Unregister callbacks when your mod unloads to prevent memory leaks
+
+6. **Thread Safety**: 
+   - Callbacks are called from the main game thread
+   - No special synchronization needed
+
+---
+
+## Support
+
+For issues or questions:
+- Check the mod's main documentation
+- Review the example implementations in the mod's source code
+- Check the RPT logs for error messages
+
+---
+
+## Version Information
+
+This API is available in NinjinsPvPPvE version 1.0.0 and later.
+
+Last updated: 2025-12-15
+
