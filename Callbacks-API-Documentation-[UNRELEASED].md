@@ -847,8 +847,9 @@ This example shows how to play a sound when a player enters/exits a specific zon
 
 #### Step 1: Configure Sounds in config.cpp
 
+**File**: `MySoundMod/config.cpp`
+
 ```cpp
-// config.cpp
 class CfgSoundShaders
 {
 	class MySoundMod_SoundShader_ZoneEnter
@@ -897,8 +898,9 @@ class CfgSoundSets
 
 #### Step 2: Create Zone Callback (Server-side)
 
+**File**: `MySoundMod/scripts/5_Mission/ZoneSoundCallback.c`
+
 ```cpp
-// ZoneSoundCallback.c
 class ZoneSoundCallback : ZoneEventCallback
 {
     override void OnZoneEnter(PlayerBase player, ZoneBase zone)
@@ -955,8 +957,9 @@ class ZoneSoundCallback : ZoneEventCallback
 
 #### Step 3: Register Callback in MissionServer.c (Server-side)
 
+**File**: `MySoundMod/scripts/5_Mission/MissionServer.c`
+
 ```cpp
-// MissionServer.c
 modded class MissionServer extends MissionBase
 {
 	private ref ZoneSoundCallback m_ZoneSoundCallback;
@@ -976,8 +979,9 @@ modded class MissionServer extends MissionBase
 
 #### Step 4: Handle RPCs and Play Sounds (Client-side)
 
+**File**: `MySoundMod/scripts/5_Mission/missionGameplay.c`
+
 ```cpp
-// MissionGameplay.c
 modded class MissionGameplay extends MissionBase
 {
 	override void OnInit()
@@ -1046,16 +1050,24 @@ modded class MissionGameplay extends MissionBase
 
 ```
 MySoundMod/
-├── config.cpp                    (Contains CfgSoundShaders and CfgSoundSets)
+├── config.cpp                              (Contains CfgSoundShaders and CfgSoundSets)
 ├── sounds/
-│   ├── zone_enter.ogg           (Your sound file)
-│   └── zone_exit.ogg            (Your sound file)
+│   ├── zone_enter.ogg                      (Your sound file)
+│   └── zone_exit.ogg                      (Your sound file)
 └── scripts/
     └── 5_Mission/
-        ├── MissionServer.c       (Register callback)
-        ├── MissionGameplay.c     (RPC handlers)
-        └── ZoneSoundCallback.c   (Callback implementation)
+        ├── MissionServer.c                 (Server-side: Register callback)
+        ├── missionGameplay.c               (Client-side: RPC handlers)
+        └── ZoneSoundCallback.c             (Server-side: Callback implementation)
 ```
+
+**File Locations Summary:**
+- `config.cpp` - Root of mod directory
+- `sounds/zone_enter.ogg` - Sound files directory
+- `sounds/zone_exit.ogg` - Sound files directory
+- `scripts/5_Mission/MissionServer.c` - Server-side initialization
+- `scripts/5_Mission/missionGameplay.c` - Client-side RPC handlers
+- `scripts/5_Mission/ZoneSoundCallback.c` - Server-side callback class
 
 #### Key Points
 
