@@ -1,6 +1,6 @@
 # ItemRules Configuration Documentation
 
-This document provides comprehensive documentation for all ItemRules settings available in the ItemRules.c file with JSON examples.
+1This document provides comprehensive documentation for all ItemRules settings available in the ItemRules.c file with JSON examples.
 
 ## Overview
 
